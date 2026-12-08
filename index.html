@@ -1,384 +1,71 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Venüs Bowling - QR Menü</title>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root { --primary: #7b4d9b; --accent: #fa0050; --bg: #f8f9fa; --text: #1a1a1a; --gray: #707070; }
-        * { box-sizing: border-box; font-family: 'Open Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 120px; }
+Tam olarak kurulması gereken sistem bu. Bence Venüs Bowling için uzun vadede en doğru karar, kendi dijital sipariş kanalımıza sahip olmak.
 
-        .header-container { 
-            background: white; padding: 30px 20px 20px 20px; text-align: center; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 1px solid #f0f0f0;
-        }
-        .header-container img { max-width: 220px; height: auto; display: block; margin: 0 auto; }
-        .status-badge {
-            display: inline-block; margin-top: 15px; background: #e8f5e9; color: #2e7d32;
-            padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1px solid #c8e6c9;
-        }
+**Yemeksepeti, Trendyol Yemek gibi platformlara bağımlı olmayacağız.** Müşteri doğrudan Venüs ile iletişim kuracak.
 
-        .cat-nav { position: sticky; top: 0; background: white; display: flex; overflow-x: auto; padding: 12px 15px; gap: 20px; border-bottom: 1px solid #eee; z-index: 1000; scrollbar-width: none; }
-        .cat-nav::-webkit-scrollbar { display: none; }
-        .cat-item { white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--gray); cursor: pointer; border-bottom: 3px solid transparent; padding-bottom: 5px; transition: 0.3s; }
-        .cat-item.active { color: var(--primary); border-bottom-color: var(--primary); }
+## **Venüs Bowling sipariş sistemi**
 
-        .container { max-width: 700px; margin: auto; }
-        .section-box { background: white; margin-top: 12px; padding: 15px; border-radius: 0; }
-        .section-title { font-size: 18px; font-weight: 800; color: #333; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 10px; }
-        
-        .product-card { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #f0f0f0; cursor: pointer; }
-        .product-card:last-child { border: none; }
-        .p-info { flex: 1; padding-right: 12px; }
-        .p-name { font-size: 15px; font-weight: 700; margin: 0; color: #111; }
-        .p-desc { font-size: 12px; color: var(--gray); margin: 5px 0; line-height: 1.4; }
-        .p-price { font-size: 16px; font-weight: 700; color: #000; margin-top: 6px; }
+# **Tek menü, iki sipariş kanalı**
 
-        .p-img-box { position: relative; width: 95px; height: 95px; }
-        .p-img { width: 95px; height: 95px; border-radius: 12px; object-fit: cover; background: #eee; }
-        .add-btn { position: absolute; bottom: -5px; right: -5px; background: white; color: var(--accent); border: 1px solid #ddd; width: 30px; height: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+[Lune Yazılım](https://images.openai.com/static-rsc-4/JbhF3Bpk7LKl6REFf-wtR2JHVn657etXLmclYs3ef2SZqurfik-PF8K9emIaHhOzFR-58W9loEnQReuV3by_94p-n2Ht2zoKqmcbVYgrwlG6ZvILHo7GD7PkKCrde7ZigDDSvH7zLegCvQffOyPs2zv1YDXQ0_G9nsCfYszf1kE?purpose=inline)
 
-        .cart-bar { position: fixed; bottom: 20px; left: 15px; right: 15px; background: var(--accent); color: white; padding: 18px 25px; border-radius: 15px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px rgba(250,0,80,0.3); z-index: 1500; cursor: pointer; transition: 0.3s; }
+**1. Evden sipariş**
 
-        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; z-index: 2000; align-items: flex-end; justify-content: center; }
-        .modal-box { background: white; width: 100%; max-width: 550px; border-radius: 25px 25px 0 0; padding: 25px; animation: slideUp 0.3s ease-out; max-height: 90vh; overflow-y: auto; }
-        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-        
-        textarea, input[type="text"] { width: 100%; border: 1px solid #ddd; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 14px; outline: none; }
-        textarea { height: 80px; }
-        .btn-confirm { width: 100%; background: var(--accent); color: white; border: none; padding: 16px; border-radius: 15px; font-weight: 700; font-size: 16px; cursor: pointer; }
-        .btn-final { width: 100%; background: #27ae60; color: white; border: none; padding: 18px; border-radius: 15px; font-weight: 700; font-size: 17px; margin-top: 15px; cursor: pointer; }
+- QR kod okutulur.
+- Menü açılır.
+- Ürünler sepete eklenir.
+- Adres ve telefon girilir.
+- WhatsApp siparişi gönderilir.
 
-        .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #f2f2f2; }
-        .remove-btn { color: #eb4d4b; font-size: 13px; font-weight: 700; cursor: pointer; padding: 5px; }
+[How to Build a Restaurant Ordering App That Drives Repeat Orders](https://images.openai.com/static-rsc-4/vn1vkISBeyLytmSumeWWHBDa1m6EbvN9svNo5iygO4sTK-ErZauXUlEZxjxHCEcJaHFgweqV6gtYUVHva32cYzRX2am6Ffjyu78NSRObWQSW5Mgf0Zc2A02pjI7oxwRF5hBzkDsz1jfEgFpdD5bjM3OG19KL7egAYm-Z2mWASwc?purpose=inline)
 
-        .callout {
-            margin: 12px 15px 0; padding: 12px 14px; background:#fff;
-            border-radius:12px; font-size:12px; color:#555; text-align:center;
-            box-shadow:0 2px 8px rgba(0,0,0,.04);
-        }
-    </style>
-</head>
-<body>
+**2. İşletmede sipariş**
 
-<div class="header-container">
-    <img src="https://i.imgur.com/JdlJSWi_d.jpeg?maxwidth=520&shape=thumb&fidelity=high" alt="Venüs Bowling Logo">
-    <div class="status-badge">● Restoran Açık</div>
-</div>
-<div class="callout">📱 Masanızdan siparişinizi seçin, sepetinizi kontrol edin ve WhatsApp üzerinden gönderin.</div>
+- Masadaki QR kod okutulur.
+- Masa numarası otomatik tanınır.
+- Menüden ürün seçilir.
+- WhatsApp siparişi gönderilir.
+- Sipariş masa numarasıyla gelir.
 
-<div class="cat-nav" id="main-nav">
-    <div class="cat-item active" data-cat="ozsut" onclick="go('ozsut')">Özsüt</div>
-    <div class="cat-item" data-cat="penneler" onclick="go('penneler')">Makarnalar</div>
-    <div class="cat-item" data-cat="tavuk" onclick="go('tavuk')">Tavuk Menü</div>
-    <div class="cat-item" data-cat="aperatif" onclick="go('aperatif')">Aperatif & Burger</div>
-    <div class="cat-item" data-cat="izgara" onclick="go('izgara')">Izgara & Mantı</div>
-    <div class="cat-item" data-cat="salata" onclick="go('salata')">Salatalar</div>
-    <div class="cat-item" data-cat="tatli" onclick="go('tatli')">Tatlılar</div>
-    <div class="cat-item" data-cat="icecekler" onclick="go('icecekler')">İçecekler</div>
-</div>
+## **İlk ana dosyayı hazırladım**
 
-<div class="container">
-    <div class="section-box" id="section-ozsut"><div class="section-title">Özsüt Menüsü</div><div id="list-ozsut"></div></div>
-    <div class="section-box" id="section-penneler"><div class="section-title">Penneler (Makarnalar)</div><div id="list-penneler"></div></div>
-    <div class="section-box" id="section-tavuk"><div class="section-title">Tavuk Menüleri</div><div id="list-tavuk"></div></div>
-    <div class="section-box" id="section-aperatif"><div class="section-title">Burgerler & Aperatifler</div><div id="list-aperatif"></div></div>
-    <div class="section-box" id="section-izgara"><div class="section-title">Izgara & Mantı</div><div id="list-izgara"></div></div>
-    <div class="section-box" id="section-salata"><div class="section-title">Salatalar</div><div id="list-salata"></div></div>
-    <div class="section-box" id="section-tatli"><div class="section-title">Tatlılar</div><div id="list-tatli"></div></div>
-    <div class="section-box" id="section-icecekler"><div class="section-title">Soğuk İçecekler</div><div id="list-icecekler"></div></div>
-</div>
+GitHub'a aktarılmaya hazır
 
-<div class="modal" id="modal-note">
-    <div class="modal-box">
-        <h3 id="m-title" style="margin:0">Ürün Adı</h3>
-        <p style="font-size:13px; color:gray; margin-top:5px;">İstediğiniz bir değişiklik var mı?</p>
-        <textarea id="m-note" placeholder="Örn: Soğan olmasın, sosu bol olsun..."></textarea>
-        <button class="btn-confirm" onclick="addToCartFinal()">Sepete Ekle</button>
-        <button onclick="closeModal('modal-note')" style="width:100%; background:none; color:gray; border:none; margin-top:10px; cursor:pointer;">Vazgeç</button>
-    </div>
-</div>
+Venüs Bowling – index.html dosyasını al⁠
 
-<div class="modal" id="modal-cart">
-    <div class="modal-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0; font-size:22px;">Siparişini Kontrol Et 🛒</h2>
-            <button onclick="closeModal('modal-cart')" style="border:none; background:none; font-size:24px; cursor:pointer;">✕</button>
-        </div>
-        <input type="text" id="table-number" placeholder="Masa Numarası Veya Adınız (Örn: Masa 4)">
-        <div id="cart-check-list"></div>
-        <div style="margin-top:20px; border-top:2px solid #f8f8f8; padding-top:15px;">
-            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:22px;">
-                <span>Toplam:</span>
-                <span id="final-price">0,00 ₺</span>
-            </div>
-            <button class="btn-final" onclick="sendToWhatsApp()">Siparişi Onayla ve Gönder</button>
-        </div>
-    </div>
-</div>
+Bu sürümde:
 
-<div class="cart-bar" id="cart-bar" onclick="openCartModal()">
-    <div style="font-weight:700;">Siparişi Gözden Geçir (<span id="cart-qty">0</span>)</div>
-    <div id="cart-total" style="font-weight:800; font-size:18px;">0,00 ₺</div>
-</div>
+- İlk dosyadaki 35 ürün kaydı ve mevcut görsel bağlantıları aktarıldı.
+- İştah açıcı kırmızı, turuncu ve krem renk paleti kullanıldı.
+- Ürün arama ve kategori filtreleme eklendi.
+- Sepet, adet artırma ve azaltma eklendi.
+- Ürün notları eklendi.
+- Evden sipariş için adres, isim ve telefon alanları eklendi.
+- Masa ve pist siparişi için QR parametreleri eklendi.
+- WhatsApp mesajı otomatik hazırlanıyor.
 
-<script>
-    const menuData = {
-        ozsut: [
-            // UNLU MAMULLER
-            {n:"Simit", p:45, d:"Unlu Mamuller", i:""},
-            {n:"Açma (Sade / Zeytinli)", p:50, d:"Unlu Mamuller", i:""},
-            {n:"Ev Poğaçası (Sade / Kaşarlı / Peynirli / Zeytinli / Dereotlu)", p:50, d:"Unlu Mamuller", i:""},
-            {n:"Kruvasan", p:175, d:"Unlu Mamuller", i:""},
-            {n:"Çikolatalı Kruvasan", p:215, d:"Unlu Mamuller", i:""},
-            {n:"Kruvasan Sandviç", p:250, d:"Unlu Mamuller", i:""},
-            {n:"Parça Çikolatalı Kurabiye", p:135, d:"Unlu Mamuller", i:""},
-            {n:"Beyaz Parça Çikolatalı Kurabiye", p:135, d:"Unlu Mamuller", i:""},
-            {n:"Brownie", p:290, d:"Unlu Mamuller", i:""},
-            {n:"Chocolate Trio Cookie", p:165, d:"Unlu Mamuller", i:""},
-            {n:"Espresso Brownie Cookie", p:165, d:"Unlu Mamuller", i:""},
-            {n:"Red Velvet Cookie", p:165, d:"Unlu Mamuller", i:""},
-            {n:"Tereyağlı Su Böreği", p:260, d:"Unlu Mamuller (Porsiyon)", i:""},
-            {n:"Tuzlu Atıştırmalıklar", p:200, d:"Maydanozlu Peynirli Poğaça, Peynirli Oval Poğaça, Patatesli Ay Poğaça, Zeytinli Rulo", i:""},
-            {n:"Tatlı Atıştırmalıklar", p:220, d:"Tarçınlı Kurabiye, Elmalı Kurabiye, Selanik Kurabiyesi, Yoğun Çikolatalı Kurabiye", i:""},
-            {n:"Mini Ekler", p:250, d:"Unlu Mamuller (Porsiyon)", i:""},
+JavaScript sözdizimini de kontrol ettim.
 
-            // DONDURMALAR
-            {n:"Dondurma Çeşitleri (Top)", p:130, d:"Süper Vanilyalı, Çikolatalı, Kaymaklı, Üzüm Ceviz, Karadutlu, Çilekli Sorbe, Limonlu Sorbe, Krokani, Karamelli, Sakızlı, Muzlu, Kavunlu, Bal-Bademli, Börtlenli Sorbe, Neli, Vişneli Sorbe, Frambuazlı Sorbe, Antep Fıstıklı", i:""},
-            {n:"Küp Dondurma Çeşitleri", p:500, d:"Küp Muz, Küp Vişne Çikolata, Küp Karamel Krokan, Küp Sundae, Küp Karadut Sakız, Küp Çilek", i:""},
-            {n:"Banana Split", p:500, d:"Dondurma Çeşitleri", i:""},
-            {n:"Yuppi", p:500, d:"Dondurma Çeşitleri", i:""},
-            {n:"Waffle", p:500, d:"Dondurma Çeşitleri", i:""},
-            {n:"3 Top Dondurmalı Waffle", p:880, d:"Dondurma Çeşitleri", i:""},
+## **QR kod bağlantı sistemi**
 
-            // SICAK İÇECEKLER
-            {n:"Bardak Çay (170 ml)", p:85, d:"Sıcak İçecekler", i:""},
-            {n:"Fincan Çay (255 ml)", p:95, d:"Sıcak İçecekler", i:""},
-            {n:"Bitki Çayı (255 ml)", p:190, d:"Yeşil Çay, Ihlamur, Adaçayı, Kuşburnu, Nane-Limon", i:""},
-            {n:"Türk Kahvesi (75 ml)", p:165, d:"Yanında 115 ml su ile ikram edilir", i:""},
-            {n:"Double Türk Kahvesi (255 ml)", p:215, d:"Yanında 115 ml su ile ikram edilir", i:""},
-            {n:"Damla Sakızlı Türk Kahvesi (75 ml)", p:175, d:"Yanında 115 ml su ile ikram edilir", i:""},
+Sitenin yayındaki adresini `SİTE_ADRESİ` olarak düşünelim.
 
-            // SOĞUK İÇECEKLER
-            {n:"Taze Sıkma Portakal Suyu (345 ml)", p:265, d:"Soğuk İçecekler", i:""},
-            {n:"Limonata (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Karadut Suyu (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Frenk Üzümü Suyu (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Böğürtlen Suyu (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Gazlı İçecekler (330 ml)", p:150, d:"Soğuk İçecekler", i:""},
-            {n:"Ayran (200 ml)", p:105, d:"Soğuk İçecekler", i:""},
-            {n:"Su (500 ml)", p:40, d:"Soğuk İçecekler", i:""},
-            {n:"Soda (200 ml)", p:85, d:"Soğuk İçecekler", i:""},
-            {n:"Meyveli Soda (200 ml)", p:105, d:"Soğuk İçecekler", i:""},
-            {n:"Churchill (345 ml)", p:120, d:"Soğuk İçecekler", i:""},
-            {n:"Şeftalili Soğuk Çay (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Mangolu Soğuk Çay (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Çilekli Hibiscus (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Lime Fizz (300 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Çark Fizz (300 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Cool Lime (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Karpuzlu Limonata (345 ml)", p:270, d:"Soğuk İçecekler", i:""},
-            {n:"Smoothie (385 ml)", p:270, d:"Çilekli, Ahududulu, Yaban Mersinli", i:""},
-            {n:"Milkshake (385 ml)", p:270, d:"Vanilyalı, Çikolatalı, Çilekli, Muzlu", i:""},
-            {n:"Frozen (385 ml)", p:270, d:"Limonlu, Karpuz Çilek, Ananaslı", i:""},
+| QR kod         | Bağlantı        |
+| -------------- | --------------- |
+| Ev siparişi    | `?kanal=ev`     |
+| Gel-al         | `?kanal=gel-al` |
+| Masa 1         | `?masa=1`       |
+| Masa 2         | `?masa=2`       |
+| Masa 10        | `?masa=10`      |
+| Bowling Pist 1 | `?pist=1`       |
 
-            // MATCHA
-            {n:"Matcha Latte (255 ml)", p:270, d:"Matcha", i:""},
-            {n:"Iced Matcha Latte (345 ml)", p:270, d:"Matcha", i:""},
-            {n:"Çilekli Iced Matcha Latte (345 ml)", p:300, d:"Matcha", i:""},
-            {n:"Vanilyalı Iced Matcha Latte (345 ml)", p:300, d:"Matcha", i:""},
-            {n:"Karpuzlu Iced Matcha (345 ml)", p:300, d:"Matcha", i:""},
+Bütün QR kodlar aynı menüyü açacak; sadece siparişin nereden geldiği değişecek.
 
-            // ESPRESSO KLASİKLERİ
-            {n:"Espresso Single (30 ml)", p:140, d:"Espresso Klasikleri", i:""},
-            {n:"Espresso Double (60 ml)", p:175, d:"Espresso Klasikleri", i:""},
-            {n:"Espresso Con Panna (45 ml)", p:175, d:"Espresso Klasikleri", i:""},
-            {n:"Espresso Macchiato (45 ml)", p:175, d:"Espresso Klasikleri", i:""},
-            {n:"Cappuccino (255 ml)", p:230, d:"Espresso Klasikleri", i:""},
-            {n:"Caffè Latte (255 ml)", p:230, d:"Espresso Klasikleri", i:""},
-            {n:"Flat White (210 ml)", p:230, d:"Espresso Klasikleri", i:""},
-            {n:"Latte Macchiato (270 ml)", p:230, d:"Espresso Klasikleri", i:""},
-            {n:"Caffè Mocha (385 ml)", p:245, d:"Espresso Klasikleri", i:""},
-            {n:"Caffè Americano (255 ml)", p:180, d:"Espresso Klasikleri", i:""},
-            {n:"Filtre Kahve (255 ml)", p:180, d:"Espresso Klasikleri", i:""},
-            {n:"Iced Cappuccino (385 ml)", p:265, d:"Espresso Klasikleri", i:""},
-            {n:"Iced Americano (385 ml)", p:265, d:"Espresso Klasikleri", i:""},
-            {n:"Ristretto Cream Macchiato (255 ml)", p:270, d:"Espresso Klasikleri", i:""},
-            {n:"Iced Karamelize Bisküvili Latte (255 ml)", p:270, d:"Espresso Klasikleri", i:""},
-            {n:"Caramel Shine Latte (255 ml)", p:270, d:"Espresso Klasikleri", i:""},
+## **Önemli bir teknik tercih**
 
-            // SICAK SPESİYALLER
-            {n:"Cookie Ccino (385 ml)", p:270, d:"Sıcak Spesiyaller", i:""},
-            {n:"Salted Caramel Latte (270 ml)", p:270, d:"Sıcak Spesiyaller", i:""},
-            {n:"White Chocolate Mocha (385 ml)", p:270, d:"Sıcak Spesiyaller", i:""},
-            {n:"Affogato (100 ml)", p:270, d:"Sıcak Spesiyaller", i:""},
-            {n:"Chai Tea Latte (270 ml)", p:230, d:"Sıcak Spesiyaller", i:""},
+Menü değişikliklerini GitHub üzerinden yapacağız. Önceki yönetici panelindeki `localStorage` yöntemi, ürün değişikliklerini diğer müşterilere aktarmıyordu. Bu nedenle merkezi olmayan yönetici düzenleme özelliğini müşteri sürümünden çıkardım.
 
-            // SOĞUK SPESİYALLER
-            {n:"Frappé Latte (385 ml)", p:270, d:"Soğuk Spesiyaller", i:""},
-            {n:"Iced Latte (385 ml)", p:270, d:"Soğuk Spesiyaller", i:""},
-            {n:"Iced Caffè Mocha (385 ml)", p:270, d:"Soğuk Spesiyaller", i:""},
-            {n:"Iced Caramel Mocha (385 ml)", p:270, d:"Soğuk Spesiyaller", i:""},
-            {n:"Özsüt Cookie Frappé (385 ml)", p:270, d:"Soğuk Spesiyaller", i:""},
-            {n:"Özsüt Salted Caramel Frappé (385 ml)", p:270, d:"Soğuk Spesiyaller", i:""},
-            {n:"Lespresso (345 ml)", p:270, d:"Soğuk Spesiyaller", i:""}
-        ],
-        penneler: [
-            {n:"Tavuklu Penne", p:290, d:"Tavuk Fleto, Sebzeler, Venüs Sos, Barilla Penne", i:"https://i.imgur.com/ZeeomJh_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Sebzeli Penne", p:260, d:"Yeşil/Kırmızı Biber, Mantar, Venüs Sos, Barilla Penne", i:"https://i.imgur.com/ZeeomJh_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Köri Soslu Penne", p:230, d:"Köri Sos, Venüs Sos, Barilla Penne", i:"https://i.imgur.com/ZeeomJh_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-        ],
-        tavuk: [
-            {n:"Barbekü Soslu Tavuk Menü", p:350, d:"Barbekü Tavuk + Mevsim Salata + Makarna + İçecek", i:"https://i.imgur.com/WHTo1TA_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Köri Soslu Tavuk Menü", p:350, d:"Köri Soslu Tavuk + Mevsim Salata + Makarna + İçecek", i:"https://i.imgur.com/WHTo1TA_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Tavuk Sote Menü", p:350, d:"Tavuk Sote + Mevsim Salata + Makarna + İçecek", i:"https://i.imgur.com/WHTo1TA_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Çıtır Tavuklu Menü", p:350, d:"Çıtır Tavuk-Salata-Makarna", i:"https://i.imgur.com/TuUada6_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Kekik Soslu Tavuk Menü", p:350, d:"Tavuk-Salata-Makarna", i:"https://i.imgur.com/WHTo1TA_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"}
-        ],
-        aperatif: [
-            {n:"Hamburger Menü", p:320, d:"Ev Yapımı Köfte + Patates Cipsi + İçecek", i:"https://i.imgur.com/Tl0hZh1_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Venüs Burger Menü", p:350, d:"Özel Mantar Soslu Burger + Cips + İçecek", i:"https://i.imgur.com/Tl0hZh1_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Acılı Venüs Burger Menü", p:350, d:"Acı Soslu Mantarlı Burger + Cips + İçecek", i:"https://i.imgur.com/Tl0hZh1_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Cheeseburger Menü", p:350, d:"Peynirli Burger + Cips + İçecek", i:"https://i.imgur.com/Tl0hZh1_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Chicken Burger Menü", p:270, d:"Çıtır Tavuklu Burger + Cips + İçecek", i:"https://i.imgur.com/KCwz9px_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Tire Tost Menü", p:260, d:"Tost + Cips + Sütaş Ayran", i:"https://i.imgur.com/FrAGAtA.jpeg"},
-            {n:"Cips (300 gr)", p:170, d:"Patates Patates Cipsi", i:"https://i.imgur.com/YyKqNQj.jpeg"}
-        ],
-        izgara: [
-            {n:"Izgara Köfte", p:380, d:"Ev yapımı Köfte, Cips, Salata", i:"https://i.imgur.com/UbGRGFI.jpeg"},
-            {n:"Ev Yapımı Mantı", p:270, d:"Süzme Yoğurt ve Özel Sos", i:"https://i.imgur.com/vK5Xua3.jpeg"}
-        ],
-        salata: [
-            {n:"Akdeniz Salata", p:190, d:"Taze Yeşillikler, Beyaz Peynir", i:"https://i.imgur.com/JIuEpuL_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"},
-            {n:"Tavuklu Salata", p:260, d:"Çıtır Tavuk Parçaları, Yeşillik", i:"https://i.imgur.com/NwUjlEN_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"}
-        ],
-        tatli: [
-            {n:"Fıstık Rüyası", p:160, d:"Antep Fıstıklı Vazgeçilmez Tat", i:"https://i.imgur.com/5gkPmL3.jpg"},
-            {n:"Devil's Fudge Cake", p:150, d:"Çikolatalı ve tarçınlı pandispanya çikolatalı krema", i:"https://i.imgur.com/RibxkWn.jpg"},
-            {n:"Frambuazlı Cheesecake", p:150, d:"Vazgeçilmez Frambuaz Lezzet", i:"https://i.imgur.com/tO32QQq.jpg"},
-            {n:"Mozaik Pasta", p:140, d:"Gerçek çikolata ve bisküvi", i:"https://i.imgur.com/xlZeOZb_d.jpeg?maxwidth=520&shape=thumb&fidelity=high"}
-        ],
-        icecekler: [
-            {n:"Coca-Cola (33 cl.)", p:80, d:"Kutu İçecek", i:"https://i.imgur.com/PYKU9ly.jpeg"},
-            {n:"Coca-Cola Zero Sugar", p:80, d:"Kutu İçecek", i:"https://i.imgur.com/Yx5vhtQ.jpeg"},
-            {n:"Cappy Vişne (33 cl.)", p:80, d:"Kutu İçecek", i:"https://i.imgur.com/mZvHR4z.jpeg"},
-            {n:"Cappy Şeftali (33 cl.)", p:80, d:"Kutu İçecek", i:"https://i.imgur.com/50pqzjn.jpeg"},
-            {n:"Cappy Kayısı (33 cl.)", p:80, d:"Kutu İçecek", i:"https://i.imgur.com/6OKxLOl.jpeg"},
-            {n:"Cappy Karışık (33 cl.)", p:80, d:"Kutu İçecek", i:"https://i.imgur.com/D5DdL2B.jpeg"},
-            {n:"Fuse Tea Şeftali (33 cl.)", p:80, d:"Kutu İçecek", i:"https://i.imgur.com/dFn7oyh.jpeg"},
-            {n:"Fuse Tea Limon (33 cl.)", p:80, d:"Kutu İçecek", i:"https://i.imgur.com/HfFpBuv.jpeg"},
-            {n:"Soda (20 cl.)", p:40, d:"Cam Şişe", i:"https://i.imgur.com/CVSdyzM.jpeg"},
-            {n:"Mandalinalı Soda", p:50, d:"Cam Şişe", i:"https://i.imgur.com/LiuGJxW.jpeg"},
-            {n:"Elmalı Soda", p:50, d:"Cam Şişe", i:"https://i.imgur.com/bGc492U.jpeg"},
-            {n:"Limonlu Soda", p:50, d:"Cam Şişe", i:"https://i.imgur.com/rO6lo3x.jpeg"}
-        ]
-    };
+GitHub'da `index.html` dosyasını bu yeni içerikle değiştirip Commit Changes yapacağız. Vercel bağlantısı varsa yayın otomatik güncellenecek.
 
-    let cart = []; 
-    let tempItem = null;
+WhatsApp numarası eski dosyadaki `905374271737` olarak korundu; yayına almadan önce teyit etmeliyiz.
 
-    function renderItems() {
-        for(let cat in menuData) {
-            const list = document.getElementById('list-' + cat);
-            if(!list) continue;
-            list.innerHTML = "";
-            menuData[cat].forEach(item => {
-                const itemString = JSON.stringify(item.n).replace(/"/g, '&quot;');
-                list.innerHTML += `
-                    <div class="product-card" onclick="openNoteModal(${itemString}, ${item.p})">
-                        <div class="p-info">
-                            <p class="p-name">${item.n}</p>
-                            <p class="p-desc">${item.d}</p>
-                            <p class="p-price">${item.p},00 ₺</p>
-                        </div>
-                        <div class="p-img-box">
-                            <img class="p-img" src="${item.i}" onerror="this.onerror=null; this.style.visibility='hidden';">
-                            <div class="add-btn">+</div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-    }
-
-    function openNoteModal(n, p) { 
-        tempItem = {n, p}; 
-        document.getElementById('m-title').innerText = n; 
-        document.getElementById('modal-note').style.display = 'flex'; 
-    }
-
-    function closeModal(id) { 
-        document.getElementById(id).style.display = 'none'; 
-        if(id === 'modal-note') document.getElementById('m-note').value = ''; 
-    }
-    
-    function addToCartFinal() {
-        if(!tempItem) return;
-        cart.push({id: Date.now(), ...tempItem, note: document.getElementById('m-note').value});
-        updateUI();
-        closeModal('modal-note');
-    }
-
-    function updateUI() {
-        const total = cart.reduce((s, i) => s + i.p, 0);
-        document.getElementById('cart-qty').innerText = cart.length;
-        document.getElementById('cart-total').innerText = total.toFixed(2) + " ₺";
-        document.getElementById('cart-bar').style.display = cart.length > 0 ? 'flex' : 'none';
-    }
-
-    function openCartModal() {
-        const checkList = document.getElementById('cart-check-list');
-        checkList.innerHTML = "";
-        cart.forEach(item => {
-            checkList.innerHTML += `
-                <div class="cart-row">
-                    <div style="flex:1">
-                        <div style="font-weight:700;">${item.n}</div>
-                        <div style="font-size:12px; color:var(--accent);">${item.note ? '📝 ' + item.note : ''}</div>
-                        <div style="font-weight:700; margin-top:4px;">${item.p},00 ₺</div>
-                    </div>
-                    <div class="remove-btn" onclick="removeItem(${item.id})">Kaldır</div>
-                </div>
-            `;
-        });
-        document.getElementById('final-price').innerText = cart.reduce((s, i) => s + i.p, 0).toFixed(2) + " ₺";
-        document.getElementById('modal-cart').style.display = 'flex';
-    }
-
-    function removeItem(id) {
-        cart = cart.filter(i => i.id !== id);
-        updateUI();
-        if(cart.length === 0) closeModal('modal-cart');
-        else openCartModal();
-    }
-
-    function go(id) {
-        const section = document.getElementById("section-" + id) || document.getElementById(id);
-        if (!section) return;
-        window.scrollTo({ top: section.offsetTop - 120, behavior: "smooth" });
-        
-        document.querySelectorAll(".cat-item").forEach(i => i.classList.remove("active"));
-        const navItem = document.querySelector(`.cat-item[data-cat="${id}"]`);
-        if (navItem) navItem.classList.add("active");
-    }
-
-    function sendToWhatsApp() {
-        const tableNum = document.getElementById('table-number').value.trim() || 'Belirtilmedi';
-        let txt = "*VENÜS BOWLING SİPARİŞİ*\n--------------------------\n";
-        txt += `*Masa / İsim:* ${tableNum}\n--------------------------\n`;
-        
-        cart.forEach((item, i) => {
-            txt += `*${i+1}. ${item.n}* (${item.p}₺)\n`;
-            if(item.note) txt += `   _Not: ${item.note}_\n`;
-        });
-        
-        txt += `\n*Toplam: ${cart.reduce((s, i) => s + i.p, 0).toFixed(2)} ₺*\n--------------------------`;
-        window.open(`https://wa.me/905374271737?text=${encodeURIComponent(txt)}`, '_blank');
-    }
-
-    renderItems();
-</script>
-</body>
-</html>
+**Şimdi en önemli adım:** GitHub'daki Venüs Bowling Repository adresini gönder. Birlikte doğru `index.html` dosyasına yerleştirelim. Sonrasında gerçek internet adresin üzerinden bütün masa QR kodlarını hazırlayabiliriz.
