@@ -19,6 +19,10 @@
             display: inline-block; margin-top: 10px; background: #e8f5e9; color: #2e7d32;
             padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1px solid #c8e6c9;
         }
+        .location-pill {
+            display: inline-block; margin-top: 8px; margin-left: 6px; background: #f3e8ff; color: var(--primary);
+            padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1px solid #e0c8f7;
+        }
 
         .cat-nav { position: sticky; top: 0; background: white; display: flex; overflow-x: auto; padding: 12px 15px; gap: 15px; border-bottom: 1px solid #eee; z-index: 1000; scrollbar-width: none; }
         .cat-nav::-webkit-scrollbar { display: none; }
@@ -61,6 +65,16 @@
         textarea, input[type="text"], input[type="number"], select { width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 10px; margin: 6px 0; font-size: 14px; outline: none; }
         textarea { height: 70px; }
 
+        .mode-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+        .mode-tab {
+            flex: 1; padding: 9px; border-radius: 10px; border: 1px solid #ddd;
+            background: #f8f9fa; font-weight: 700; font-size: 13px; cursor: pointer;
+        }
+        .mode-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .lock-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0; }
+        .lock-btn { padding: 8px 10px; border-radius: 8px; border: 1px solid #ddd; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
         .btn-confirm { width: 100%; background: var(--accent); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; }
         .btn-final { width: 100%; background: #27ae60; color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 16px; margin-top: 10px; cursor: pointer; }
         .btn-admin { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; }
@@ -82,9 +96,13 @@
         .btn-edit { background: #f39c12; color: white; }
         .btn-del { background: #e74c3c; color: white; }
         .btn-move { background: #3498db; color: white; }
+        .btn-copy { background: #16a085; color: white; }
 
         .stock-toggle { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; background: #f0f0f0; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
         .stock-toggle input { cursor: pointer; margin: 0; }
+
+        .qr-preview-box { text-align: center; background: #f8f9fa; border: 1px solid #eee; border-radius: 12px; padding: 12px; margin-top: 8px; }
+        .qr-preview-box img { width: 170px; height: 170px; border-radius: 8px; background: white; padding: 6px; }
 
         .callout { margin: 10px 15px 0; padding: 10px; background:#fff; border-radius:10px; font-size:12px; color:#555; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.04); }
         .empty-state { text-align: center; color: #888; font-size: 13px; padding: 28px 15px; background: white; margin-top: 12px; }
@@ -94,9 +112,12 @@
 
 <div class="header-container">
     <img src="https://i.imgur.com/JdlJSWi_d.jpeg?maxwidth=520&shape=thumb&fidelity=high" alt="Venüs Bowling Logo" onclick="handleLogoClick()">
-    <div class="status-badge">● Restoran Açık</div>
+    <div>
+        <div class="status-badge">● Restoran Açık</div>
+        <div class="location-pill" id="header-location-pill">Genel Menü</div>
+    </div>
 </div>
-<div class="callout">📱 Masanızdan siparişinizi seçin, sepetinizi kontrol edin ve WhatsApp üzerinden gönderin.</div>
+<div class="callout" id="callout-text">📱 Masanızdan veya pistinizden siparişinizi seçin, sepetinizi kontrol edin ve WhatsApp üzerinden gönderin.</div>
 
 <div class="cat-nav" id="main-nav"></div>
 <div class="search-wrap">
@@ -126,7 +147,24 @@
             <h2 style="margin:0; font-size:20px;">Sipariş Kontrolü 🛒</h2>
             <button onclick="closeModal('modal-cart')" style="border:none; background:none; font-size:22px; cursor:pointer;">✕</button>
         </div>
-        <input type="text" id="table-number" placeholder="Masa Numarası Veya Adınız (Örn: Masa 4)">
+
+        <div class="mode-tabs">
+            <button type="button" class="mode-tab active" id="tab-masa" onclick="setOrderMode('masa')">Masa / Pist</button>
+            <button type="button" class="mode-tab" id="tab-paket" onclick="setOrderMode('paket')">Ev / Paket</button>
+        </div>
+
+        <div id="order-masa-fields">
+            <div class="lock-row">
+                <input type="text" id="table-number" placeholder="Masa veya Pist (Örn: İç Masa 4, Balkon 15, Bowling 2)" style="margin:0;">
+                <button type="button" class="lock-btn" id="btn-toggle-lock" onclick="toggleLocationLock()" style="display:none;">Kilidi Aç</button>
+            </div>
+        </div>
+
+        <div id="order-paket-fields" style="display:none;">
+            <input type="text" id="customer-name" placeholder="Ad Soyad & Telefon *">
+            <textarea id="customer-address" placeholder="Açık Teslimat Adresi *"></textarea>
+        </div>
+
         <div id="cart-check-list"></div>
         <div style="margin-top:15px; border-top:2px solid #f8f8f8; padding-top:10px;">
             <div style="display:flex; justify-content:space-between; font-weight:800; font-size:20px;">
@@ -153,7 +191,23 @@
             <input type="file" id="json-file-input" accept="application/json,.json" style="display:none" onchange="importMenuJSON(event)">
         </div>
 
-        <h4>📂 Kategori Sıralamasını Değiştir</h4>
+        <h4>🔗 Masa / Pist / Paket QR Link Üretici</h4>
+        <div style="display:flex; gap:8px;">
+            <select id="qr-group-select" onchange="renderQrList()" style="margin:0;">
+                <option value="ic">İç Masa (1 - 10)</option>
+                <option value="balkon">Balkon (11 - 24)</option>
+                <option value="bowling">Bowling (1 - 6)</option>
+                <option value="paket">Ev / Paket QR</option>
+            </select>
+        </div>
+        <div id="admin-qr-list" style="max-height:170px; overflow-y:auto; background:#fdfdfd; border:1px solid #eee; padding:6px; border-radius:8px; margin-top:8px;"></div>
+        <div class="qr-preview-box" id="qr-preview-box" style="display:none;">
+            <div id="qr-preview-label" style="font-weight:700; font-size:13px; margin-bottom:6px;"></div>
+            <img id="qr-preview-img" src="" alt="QR Kod">
+            <div id="qr-preview-url" style="font-size:11px; color:#666; word-break:break-all; margin-top:6px;"></div>
+        </div>
+
+        <h4 style="margin-top:15px;">📂 Kategori Sıralamasını Değiştir</h4>
         <div id="admin-cat-list" style="max-height: 150px; overflow-y: auto; background: #fdfdfd; border: 1px solid #eee; padding: 5px; border-radius: 8px;"></div>
 
         <h4 style="margin-top:15px;">➕ Yeni Ürün Ekle / Düzenle</h4>
@@ -310,6 +364,9 @@
     let cart = [];
     let tempItem = null;
     let searchQuery = '';
+    let orderMode = 'masa';
+    let qrLockedLocation = '';
+    let isLocationLocked = false;
     let logoClickCount = 0;
     let logoClickTimer = null;
 
@@ -323,6 +380,82 @@
 
     function normalizeTR(str = '') {
         return String(str).toLocaleLowerCase('tr-TR').trim();
+    }
+
+    function formatMasaLabel(rawMasa) {
+        const cleaned = String(rawMasa || '').trim();
+        const num = parseInt(cleaned.replace(/\D/g, ''), 10);
+        if (!isNaN(num)) {
+            if (num >= 1 && num <= 10) return `İç Masa ${num}`;
+            if (num >= 11 && num <= 24) return `Balkon ${num}`;
+        }
+        return cleaned;
+    }
+
+    function initQrContext() {
+        const params = new URLSearchParams(window.location.search);
+        const tip = (params.get('tip') || '').toLowerCase();
+        const pist = params.get('pist');
+        const masa = params.get('masa');
+
+        const pill = document.getElementById('header-location-pill');
+        const callout = document.getElementById('callout-text');
+        const tableInput = document.getElementById('table-number');
+        const lockBtn = document.getElementById('btn-toggle-lock');
+
+        if (tip === 'paket' || tip === 'ev') {
+            orderMode = 'paket';
+            pill.textContent = 'Ev / Paket Sipariş';
+            callout.textContent = '🛵 Paket / ev siparişinizi seçin; adres ve iletişim bilginizi girip WhatsApp üzerinden gönderin.';
+        } else if (pist) {
+            const pistNum = parseInt(pist, 10);
+            const label = !isNaN(pistNum) ? `Bowling ${pistNum}` : `Bowling ${pist}`;
+            orderMode = 'masa';
+            qrLockedLocation = label;
+            isLocationLocked = true;
+            tableInput.value = label;
+            tableInput.readOnly = true;
+            lockBtn.style.display = 'inline-block';
+            pill.textContent = label;
+            callout.textContent = `🎳 ${label} QR menüsü aktif. Siparişiniz doğrudan bu piste yönlendirilir.`;
+        } else if (masa) {
+            const label = formatMasaLabel(masa);
+            orderMode = 'masa';
+            qrLockedLocation = label;
+            isLocationLocked = true;
+            tableInput.value = label;
+            tableInput.readOnly = true;
+            lockBtn.style.display = 'inline-block';
+            pill.textContent = label;
+            callout.textContent = `🍽️ ${label} QR menüsü aktif. Siparişiniz doğrudan bu masaya yönlendirilir.`;
+        } else {
+            orderMode = 'masa';
+            pill.textContent = 'Genel Menü';
+        }
+        syncOrderModeUI();
+    }
+
+    function syncOrderModeUI() {
+        document.getElementById('tab-masa').classList.toggle('active', orderMode === 'masa');
+        document.getElementById('tab-paket').classList.toggle('active', orderMode === 'paket');
+        document.getElementById('order-masa-fields').style.display = orderMode === 'masa' ? 'block' : 'none';
+        document.getElementById('order-paket-fields').style.display = orderMode === 'paket' ? 'block' : 'none';
+    }
+
+    function setOrderMode(mode) {
+        orderMode = mode;
+        syncOrderModeUI();
+    }
+
+    function toggleLocationLock() {
+        const input = document.getElementById('table-number');
+        const btn = document.getElementById('btn-toggle-lock');
+        isLocationLocked = !isLocationLocked;
+        input.readOnly = isLocationLocked;
+        btn.textContent = isLocationLocked ? 'Kilidi Aç' : 'Kilitle';
+        if (isLocationLocked && qrLockedLocation) {
+            input.value = qrLockedLocation;
+        }
     }
 
     function saveMenuToStorage() {
@@ -406,6 +539,73 @@
 
         renderAdminCategoryList();
         renderAdminProductList();
+        renderQrList();
+    }
+
+    function buildQrUrl(entry) {
+        const base = `${window.location.origin}${window.location.pathname}`;
+        if (entry.param === 'tip') return `${base}?tip=paket`;
+        return `${base}?${entry.param}=${encodeURIComponent(entry.value)}`;
+    }
+
+    function getQrEntriesByGroup(group) {
+        if (group === 'ic') {
+            return Array.from({ length: 10 }, (_, idx) => {
+                const n = idx + 1;
+                return { label: `İç Masa ${n}`, param: 'masa', value: String(n) };
+            });
+        }
+        if (group === 'balkon') {
+            return Array.from({ length: 14 }, (_, idx) => {
+                const n = idx + 11;
+                return { label: `Balkon ${n}`, param: 'masa', value: String(n) };
+            });
+        }
+        if (group === 'bowling') {
+            return Array.from({ length: 6 }, (_, idx) => {
+                const n = idx + 1;
+                return { label: `Bowling ${n}`, param: 'pist', value: String(n) };
+            });
+        }
+        return [{ label: 'Ev / Paket Sipariş', param: 'tip', value: 'paket' }];
+    }
+
+    function renderQrList() {
+        const group = document.getElementById('qr-group-select')?.value || 'ic';
+        const list = document.getElementById('admin-qr-list');
+        if (!list) return;
+        const entries = getQrEntriesByGroup(group);
+        list.innerHTML = '';
+
+        entries.forEach(entry => {
+            const url = buildQrUrl(entry);
+            list.innerHTML += `
+                <div class="admin-item-row">
+                    <span><b>${escapeHtml(entry.label)}</b></span>
+                    <div class="admin-actions">
+                        <button type="button" class="admin-btn-sm btn-move" onclick="previewQrCode('${escapeHtml(entry.label)}', '${escapeHtml(url)}')">QR Gör</button>
+                        <button type="button" class="admin-btn-sm btn-copy" onclick="copyQrUrl('${escapeHtml(url)}')">Kopyala</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function previewQrCode(label, url) {
+        const box = document.getElementById('qr-preview-box');
+        const img = document.getElementById('qr-preview-img');
+        document.getElementById('qr-preview-label').textContent = label;
+        document.getElementById('qr-preview-url').textContent = url;
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
+        box.style.display = 'block';
+    }
+
+    function copyQrUrl(url) {
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(url).then(() => alert('Link kopyalandı.'));
+        } else {
+            prompt('QR Linki:', url);
+        }
     }
 
     function renderAdminCategoryList() {
@@ -441,6 +641,7 @@
             const pass = prompt("Yönetici Şifresini Girin:");
             if (pass === "1234") {
                 document.getElementById('modal-admin').style.display = 'flex';
+                renderQrList();
             } else if (pass !== null) {
                 alert("Hatalı Şifre!");
             }
@@ -621,6 +822,7 @@
     }
 
     function openCartModal() {
+        syncOrderModeUI();
         const checkList = document.getElementById('cart-check-list');
         checkList.innerHTML = "";
         cart.forEach(item => {
@@ -657,9 +859,23 @@
 
     function sendToWhatsApp() {
         if (cart.length === 0) return;
-        const tableNum = document.getElementById('table-number').value.trim() || 'Belirtilmedi';
+
         let txt = "*VENÜS BOWLING SİPARİŞİ*\n--------------------------\n";
-        txt += `*Masa / İsim:* ${tableNum}\n--------------------------\n`;
+        if (orderMode === 'paket') {
+            const customerName = document.getElementById('customer-name').value.trim();
+            const customerAddress = document.getElementById('customer-address').value.trim();
+            if (!customerName || !customerAddress) {
+                alert("Paket sipariş için Ad Soyad/Telefon ve Adres giriniz.");
+                return;
+            }
+            txt += `*Tip:* Ev / Paket\n*Müşteri:* ${customerName}\n*Adres:* ${customerAddress}\n`;
+        } else {
+            const rawTable = document.getElementById('table-number').value.trim() || 'Belirtilmedi';
+            const tableNum = formatMasaLabel(rawTable);
+            txt += `*Tip:* Salon / Pist\n*Konum:* ${tableNum}\n`;
+        }
+        txt += "--------------------------\n";
+
         cart.forEach((item, i) => {
             const qty = item.qty || 1;
             const lineTotal = Number(item.p || 0) * qty;
@@ -668,13 +884,17 @@
         });
         const total = cart.reduce((s, i) => s + Number(i.p || 0) * (i.qty || 1), 0);
         txt += `\n*Toplam: ${total.toFixed(2)} ₺*\n--------------------------`;
+
         window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(txt)}`, '_blank');
         cart = [];
-        document.getElementById('table-number').value = '';
+        if (!isLocationLocked) document.getElementById('table-number').value = '';
+        document.getElementById('customer-name').value = '';
+        document.getElementById('customer-address').value = '';
         updateUI();
         closeModal('modal-cart');
     }
 
+    initQrContext();
     initUI();
 </script>
 </body>
