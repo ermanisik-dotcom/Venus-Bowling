@@ -10,8 +10,8 @@
         * { box-sizing: border-box; font-family: 'Open Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 120px; }
 
-        .header-container { 
-            background: white; padding: 20px; text-align: center; 
+        .header-container {
+            background: white; padding: 20px; text-align: center;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 1px solid #f0f0f0;
         }
         .header-container img { max-width: 200px; height: auto; display: block; margin: 0 auto; cursor: pointer; }
@@ -28,7 +28,7 @@
         .container { max-width: 700px; margin: auto; }
         .section-box { background: white; margin-top: 12px; padding: 15px; }
         .section-title { font-size: 18px; font-weight: 800; color: #333; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 10px; }
-        
+
         .product-card { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f0f0f0; cursor: pointer; }
         .product-card:last-child { border: none; }
         .p-info { flex: 1; padding-right: 12px; }
@@ -36,7 +36,7 @@
         .p-desc { font-size: 12px; color: var(--gray); margin: 4px 0; line-height: 1.4; }
         .p-price { font-size: 15px; font-weight: 700; color: #000; margin-top: 4px; }
 
-        .p-img-box { position: relative; width: 80px; height: 80px; }
+        .p-img-box { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
         .p-img { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; background: #eee; }
         .add-btn { position: absolute; bottom: -5px; right: -5px; background: white; color: var(--accent); border: 1px solid #ddd; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
@@ -45,25 +45,25 @@
         .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; z-index: 2000; align-items: flex-end; justify-content: center; }
         .modal-box { background: white; width: 100%; max-width: 550px; border-radius: 25px 25px 0 0; padding: 20px; animation: slideUp 0.3s ease-out; max-height: 90vh; overflow-y: auto; }
         @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-        
+
         textarea, input[type="text"], input[type="number"], select { width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 10px; margin: 6px 0; font-size: 14px; outline: none; }
         textarea { height: 70px; }
-        
+
         .btn-confirm { width: 100%; background: var(--accent); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; }
         .btn-final { width: 100%; background: #27ae60; color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 16px; margin-top: 10px; cursor: pointer; }
         .btn-admin { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; }
+        .btn-io { background: #34495e; color: white; border: none; padding: 9px; border-radius: 8px; font-weight: 700; cursor: pointer; flex: 1; font-size: 12px; }
 
         .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f2f2f2; }
         .remove-btn { color: #eb4d4b; font-size: 13px; font-weight: 700; cursor: pointer; }
 
-        .admin-item-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 8px 0; font-size: 13px; }
-        .admin-actions { display: flex; gap: 5px; align-items: center; }
+        .admin-item-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 8px 0; font-size: 13px; gap: 8px; }
+        .admin-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
         .admin-btn-sm { padding: 4px 8px; border-radius: 5px; border: none; font-size: 11px; font-weight: 700; cursor: pointer; }
         .btn-edit { background: #f39c12; color: white; }
         .btn-del { background: #e74c3c; color: white; }
         .btn-move { background: #3498db; color: white; }
 
-        /* Stok Toggle CSS */
         .stock-toggle { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; background: #f0f0f0; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
         .stock-toggle input { cursor: pointer; margin: 0; }
 
@@ -120,14 +120,21 @@
         </div>
         <hr style="border:0; border-top:1px solid #eee; margin:10px 0;">
 
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <button class="btn-io" onclick="exportMenuJSON()">JSON İndir</button>
+            <button class="btn-io" onclick="document.getElementById('json-file-input').click()">JSON Yükle</button>
+            <input type="file" id="json-file-input" accept="application/json,.json" style="display:none" onchange="importMenuJSON(event)">
+        </div>
+
         <h4>📂 Kategori Sıralamasını Değiştir</h4>
         <div id="admin-cat-list" style="max-height: 150px; overflow-y: auto; background: #fdfdfd; border: 1px solid #eee; padding: 5px; border-radius: 8px;"></div>
 
         <h4 style="margin-top:15px;">➕ Yeni Ürün Ekle / Düzenle</h4>
+        <input type="hidden" id="admin-edit-cat">
         <input type="hidden" id="admin-edit-index">
         <select id="admin-cat-select"></select>
         <input type="text" id="admin-p-name" placeholder="Ürün Adı">
-        <input type="number" id="admin-p-price" placeholder="Fiyat (TL)">
+        <input type="number" id="admin-p-price" placeholder="Fiyat (TL)" step="0.01" min="0">
         <input type="text" id="admin-p-desc" placeholder="Açıklama / İçerik">
         <input type="text" id="admin-p-img" placeholder="Görsel Linki (Opsiyonel)">
         <button class="btn-admin" onclick="saveProduct()">Ürünü Kaydet</button>
@@ -145,6 +152,9 @@
 </div>
 
 <script>
+    const STORAGE_KEY = 'venus_menu_v6';
+    const WHATSAPP_PHONE = '905374271737';
+
     const DEFAULT_MENU = {
         categories: [
             { id: "penneler", name: "Makarnalar" },
@@ -253,14 +263,38 @@
         }
     };
 
-    let menuData = JSON.parse(localStorage.getItem('venus_menu_v6')) || DEFAULT_MENU;
+    function cloneDefault() {
+        return JSON.parse(JSON.stringify(DEFAULT_MENU));
+    }
+
+    function loadMenu() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return cloneDefault();
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed.categories) || !parsed.products) return cloneDefault();
+            return parsed;
+        } catch {
+            return cloneDefault();
+        }
+    }
+
+    let menuData = loadMenu();
     let cart = [];
     let tempItem = null;
     let logoClickCount = 0;
     let logoClickTimer = null;
 
+    function escapeHtml(str = '') {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
     function saveMenuToStorage() {
-        localStorage.setItem('venus_menu_v6', JSON.stringify(menuData));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
         initUI();
     }
 
@@ -268,31 +302,33 @@
         const nav = document.getElementById('main-nav');
         const container = document.getElementById('main-container');
         const adminSelect = document.getElementById('admin-cat-select');
-        
+
         nav.innerHTML = "";
         container.innerHTML = "";
         adminSelect.innerHTML = "";
 
         menuData.categories.forEach((cat, index) => {
-            nav.innerHTML += `<div class="cat-item ${index===0?'active':''}" data-cat="${cat.id}" onclick="go('${cat.id}')">${cat.name}</div>`;
-            adminSelect.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
+            nav.innerHTML += `<div class="cat-item ${index===0?'active':''}" data-cat="${escapeHtml(cat.id)}" onclick="go('${escapeHtml(cat.id)}')">${escapeHtml(cat.name)}</div>`;
+            adminSelect.innerHTML += `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</option>`;
 
             let productsHTML = "";
             const items = menuData.products[cat.id] || [];
-            
-            // Yalnızca STOKTA OLAN ürünleri filtrele ve göster
+
             items.forEach((item) => {
                 if (item.available !== false) {
-                    const itemString = JSON.stringify(item.n).replace(/"/g, '&quot;');
+                    const imgTag = item.i
+                        ? `<img class="p-img" src="${escapeHtml(item.i)}" alt="${escapeHtml(item.n)}" onerror="this.style.display='none';">`
+                        : `<div class="p-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#888;">Görsel Yok</div>`;
+
                     productsHTML += `
-                        <div class="product-card" onclick="openNoteModal(${itemString}, ${item.p})">
+                        <div class="product-card" onclick="openNoteModal(${JSON.stringify(item.n).replace(/"/g, '&quot;')}, ${Number(item.p) || 0})">
                             <div class="p-info">
-                                <p class="p-name">${item.n}</p>
-                                <p class="p-desc">${item.d}</p>
-                                <p class="p-price">${item.p},00 ₺</p>
+                                <p class="p-name">${escapeHtml(item.n)}</p>
+                                <p class="p-desc">${escapeHtml(item.d || '')}</p>
+                                <p class="p-price">${Number(item.p).toFixed(2).replace('.', ',')} ₺</p>
                             </div>
                             <div class="p-img-box">
-                                <img class="p-img" src="${item.i}" onerror="this.onerror=null; this.style.visibility='hidden';">
+                                ${imgTag}
                                 <div class="add-btn">+</div>
                             </div>
                         </div>
@@ -301,8 +337,8 @@
             });
 
             container.innerHTML += `
-                <div class="section-box" id="section-${cat.id}">
-                    <div class="section-title">${cat.name}</div>
+                <div class="section-box" id="section-${escapeHtml(cat.id)}">
+                    <div class="section-title">${escapeHtml(cat.name)}</div>
                     <div>${productsHTML || '<p style="font-size:12px; color:gray;">Bu kategoride aktif ürün bulunmamaktadır.</p>'}</div>
                 </div>
             `;
@@ -311,14 +347,13 @@
         renderAdminProductList();
     }
 
-    /* KATEGORİ SIRALAMA İŞLEMLERİ */
     function renderAdminCategoryList() {
         const catList = document.getElementById('admin-cat-list');
         catList.innerHTML = "";
         menuData.categories.forEach((cat, index) => {
             catList.innerHTML += `
                 <div class="admin-item-row">
-                    <span><b>${index + 1}.</b> ${cat.name}</span>
+                    <span><b>${index + 1}.</b> ${escapeHtml(cat.name)}</span>
                     <div class="admin-actions">
                         ${index > 0 ? `<button class="admin-btn-sm btn-move" onclick="moveCategory(${index}, -1)">⬆️</button>` : ''}
                         ${index < menuData.categories.length - 1 ? `<button class="admin-btn-sm btn-move" onclick="moveCategory(${index}, 1)">⬇️</button>` : ''}
@@ -331,15 +366,12 @@
     function moveCategory(index, direction) {
         const targetIndex = index + direction;
         if (targetIndex < 0 || targetIndex >= menuData.categories.length) return;
-        
         const temp = menuData.categories[index];
         menuData.categories[index] = menuData.categories[targetIndex];
         menuData.categories[targetIndex] = temp;
-
         saveMenuToStorage();
     }
 
-    /* LOGO TIKLAMA İLE YÖNETİCİ PANELİ AÇMA (5 TIK) */
     function handleLogoClick() {
         logoClickCount++;
         clearTimeout(logoClickTimer);
@@ -362,15 +394,22 @@
         const price = parseFloat(document.getElementById('admin-p-price').value);
         const desc = document.getElementById('admin-p-desc').value.trim();
         const img = document.getElementById('admin-p-img').value.trim();
+        const editCat = document.getElementById('admin-edit-cat').value;
         const editIdx = document.getElementById('admin-edit-index').value;
 
-        if (!name || isNaN(price)) { alert("Lütfen ürün adı ve geçerli bir fiyat girin!"); return; }
+        if (!name || isNaN(price) || price < 0) {
+            alert("Lütfen ürün adı ve geçerli bir fiyat girin!");
+            return;
+        }
 
         if (!menuData.products[catId]) menuData.products[catId] = [];
 
-        if (editIdx !== "") {
-            const isAvail = menuData.products[catId][editIdx].available !== false;
-            menuData.products[catId][editIdx] = { n: name, p: price, d: desc, i: img, available: isAvail };
+        if (editIdx !== "" && editCat && menuData.products[editCat]?.[editIdx]) {
+            const prev = menuData.products[editCat][editIdx];
+            const isAvail = prev.available !== false;
+            menuData.products[editCat].splice(Number(editIdx), 1);
+            menuData.products[catId].push({ n: name, p: price, d: desc, i: img, available: isAvail });
+            document.getElementById('admin-edit-cat').value = "";
             document.getElementById('admin-edit-index').value = "";
         } else {
             menuData.products[catId].push({ n: name, p: price, d: desc, i: img, available: true });
@@ -388,18 +427,18 @@
         const list = document.getElementById('admin-product-list');
         list.innerHTML = "";
         for (let catId in menuData.products) {
-            menuData.products[catId].forEach((item, index) => {
+            (menuData.products[catId] || []).forEach((item, index) => {
                 const isChecked = item.available !== false ? 'checked' : '';
                 list.innerHTML += `
                     <div class="admin-item-row">
-                        <span style="${item.available === false ? 'text-decoration:line-through; color:gray;' : ''}"><b>${item.n}</b> - ${item.p}₺</span>
+                        <span style="${item.available === false ? 'text-decoration:line-through; color:gray;' : ''}"><b>${escapeHtml(item.n)}</b> - ${Number(item.p)}₺</span>
                         <div class="admin-actions">
                             <label class="stock-toggle">
-                                <input type="checkbox" ${isChecked} onchange="toggleStock('${catId}', ${index})">
+                                <input type="checkbox" ${isChecked} onchange="toggleStock('${escapeHtml(catId)}', ${index})">
                                 Var
                             </label>
-                            <button class="admin-btn-sm btn-edit" onclick="editProduct('${catId}', ${index})">Düzenle</button>
-                            <button class="admin-btn-sm btn-del" onclick="deleteProduct('${catId}', ${index})">Sil</button>
+                            <button class="admin-btn-sm btn-edit" onclick="editProduct('${escapeHtml(catId)}', ${index})">Düzenle</button>
+                            <button class="admin-btn-sm btn-del" onclick="deleteProduct('${escapeHtml(catId)}', ${index})">Sil</button>
                         </div>
                     </div>
                 `;
@@ -407,20 +446,22 @@
         }
     }
 
-    /* STOK VAR/YOK TOGGLE İŞLEMİ */
     function toggleStock(catId, index) {
-        const item = menuData.products[catId][index];
-        item.available = (item.available === false) ? true : false;
+        const item = menuData.products[catId]?.[index];
+        if (!item) return;
+        item.available = item.available === false ? true : false;
         saveMenuToStorage();
     }
 
     function editProduct(catId, index) {
-        const item = menuData.products[catId][index];
+        const item = menuData.products[catId]?.[index];
+        if (!item) return;
         document.getElementById('admin-cat-select').value = catId;
         document.getElementById('admin-p-name').value = item.n;
         document.getElementById('admin-p-price').value = item.p;
-        document.getElementById('admin-p-desc').value = item.d;
-        document.getElementById('admin-p-img').value = item.i;
+        document.getElementById('admin-p-desc').value = item.d || '';
+        document.getElementById('admin-p-img').value = item.i || '';
+        document.getElementById('admin-edit-cat').value = catId;
         document.getElementById('admin-edit-index').value = index;
     }
 
@@ -433,27 +474,68 @@
 
     function resetMenuToDefault() {
         if (confirm("Tüm değişiklikler sıfırlanıp varsayılan tam menüye dönülecektir. Onaylıyor musunuz?")) {
-            localStorage.removeItem('venus_menu_v6');
-            menuData = DEFAULT_MENU;
+            localStorage.removeItem(STORAGE_KEY);
+            menuData = cloneDefault();
             saveMenuToStorage();
         }
     }
 
-    /* MÜŞTERİ SEPET VE İŞLEMLERİ */
-    function openNoteModal(n, p) { tempItem = {n, p}; document.getElementById('m-title').innerText = n; document.getElementById('modal-note').style.display = 'flex'; }
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; if(id === 'modal-note') document.getElementById('m-note').value = ''; }
-    
+    function exportMenuJSON() {
+        const blob = new Blob([JSON.stringify(menuData, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `venus-menu-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    }
+
+    function importMenuJSON(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const parsed = JSON.parse(String(reader.result || ''));
+                if (!Array.isArray(parsed.categories) || !parsed.products || typeof parsed.products !== 'object') {
+                    alert("Geçersiz JSON formatı: categories ve products gerekli.");
+                    return;
+                }
+                menuData = parsed;
+                saveMenuToStorage();
+                alert("Menü JSON içe aktarıldı.");
+            } catch {
+                alert("JSON dosyası okunamadı.");
+            }
+            event.target.value = '';
+        };
+        reader.readAsText(file, 'utf-8');
+    }
+
+    function openNoteModal(n, p) {
+        tempItem = { n, p };
+        document.getElementById('m-title').innerText = n;
+        document.getElementById('modal-note').style.display = 'flex';
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+        if (id === 'modal-note') document.getElementById('m-note').value = '';
+    }
+
     function addToCartFinal() {
-        if(!tempItem) return;
-        cart.push({id: Date.now(), ...tempItem, note: document.getElementById('m-note').value});
+        if (!tempItem) return;
+        cart.push({ id: Date.now() + Math.random(), ...tempItem, note: document.getElementById('m-note').value.trim() });
         updateUI();
         closeModal('modal-note');
     }
 
     function updateUI() {
-        const total = cart.reduce((s, i) => s + i.p, 0);
+        const total = cart.reduce((s, i) => s + Number(i.p || 0), 0);
         document.getElementById('cart-qty').innerText = cart.length;
-        document.getElementById('cart-total').innerText = total.toFixed(2) + " ₺";
+        document.getElementById('cart-total').innerText = total.toFixed(2).replace('.', ',') + " ₺";
         document.getElementById('cart-bar').style.display = cart.length > 0 ? 'flex' : 'none';
     }
 
@@ -464,22 +546,23 @@
             checkList.innerHTML += `
                 <div class="cart-row">
                     <div style="flex:1">
-                        <div style="font-weight:700;">${item.n}</div>
-                        <div style="font-size:12px; color:var(--accent);">${item.note ? '📝 ' + item.note : ''}</div>
-                        <div style="font-weight:700; margin-top:4px;">${item.p},00 ₺</div>
+                        <div style="font-weight:700;">${escapeHtml(item.n)}</div>
+                        <div style="font-size:12px; color:var(--accent);">${item.note ? '📝 ' + escapeHtml(item.note) : ''}</div>
+                        <div style="font-weight:700; margin-top:4px;">${Number(item.p).toFixed(2).replace('.', ',')} ₺</div>
                     </div>
                     <div class="remove-btn" onclick="removeItem(${item.id})">Kaldır</div>
                 </div>
             `;
         });
-        document.getElementById('final-price').innerText = cart.reduce((s, i) => s + i.p, 0).toFixed(2) + " ₺";
+        const total = cart.reduce((s, i) => s + Number(i.p || 0), 0);
+        document.getElementById('final-price').innerText = total.toFixed(2).replace('.', ',') + " ₺";
         document.getElementById('modal-cart').style.display = 'flex';
     }
 
     function removeItem(id) {
         cart = cart.filter(i => i.id !== id);
         updateUI();
-        if(cart.length === 0) closeModal('modal-cart');
+        if (cart.length === 0) closeModal('modal-cart');
         else openCartModal();
     }
 
@@ -493,15 +576,21 @@
     }
 
     function sendToWhatsApp() {
+        if (cart.length === 0) return;
         const tableNum = document.getElementById('table-number').value.trim() || 'Belirtilmedi';
         let txt = "*VENÜS BOWLING SİPARİŞİ*\n--------------------------\n";
         txt += `*Masa / İsim:* ${tableNum}\n--------------------------\n`;
         cart.forEach((item, i) => {
             txt += `*${i+1}. ${item.n}* (${item.p}₺)\n`;
-            if(item.note) txt += `   _Not: ${item.note}_\n`;
+            if (item.note) txt += `   _Not: ${item.note}_\n`;
         });
-        txt += `\n*Toplam: ${cart.reduce((s, i) => s + i.p, 0).toFixed(2)} ₺*\n--------------------------`;
-        window.open(`https://wa.me/905374271737?text=${encodeURIComponent(txt)}`, '_blank');
+        const total = cart.reduce((s, i) => s + Number(i.p || 0), 0);
+        txt += `\n*Toplam: ${total.toFixed(2)} ₺*\n--------------------------`;
+        window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(txt)}`, '_blank');
+        cart = [];
+        document.getElementById('table-number').value = '';
+        updateUI();
+        closeModal('modal-cart');
     }
 
     initUI();
