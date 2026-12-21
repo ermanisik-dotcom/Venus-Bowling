@@ -72,8 +72,16 @@
         }
         .mode-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-        .lock-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0; }
-        .lock-btn { padding: 8px 10px; border-radius: 8px; border: 1px solid #ddd; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .qr-locked-banner {
+            background: #f3e8ff; border: 1px solid #dfc3fa; color: var(--primary);
+            padding: 12px 14px; border-radius: 12px; font-weight: 800; font-size: 14px;
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+        }
+        .gps-btn {
+            width: 100%; background: #eef6ff; color: #1d5fa7; border: 1px solid #bdd9fa;
+            padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; margin: 6px 0;
+        }
+        .gps-status { font-size: 12px; color: #2e7d32; font-weight: 700; margin-bottom: 6px; }
 
         .btn-confirm { width: 100%; background: var(--accent); color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; }
         .btn-final { width: 100%; background: #27ae60; color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 16px; margin-top: 10px; cursor: pointer; }
@@ -148,21 +156,38 @@
             <button onclick="closeModal('modal-cart')" style="border:none; background:none; font-size:22px; cursor:pointer;">✕</button>
         </div>
 
-        <div class="mode-tabs">
+        <div id="mode-tabs-wrap" class="mode-tabs">
             <button type="button" class="mode-tab active" id="tab-masa" onclick="setOrderMode('masa')">Masa / Pist</button>
             <button type="button" class="mode-tab" id="tab-paket" onclick="setOrderMode('paket')">Ev / Paket</button>
         </div>
 
         <div id="order-masa-fields">
-            <div class="lock-row">
-                <input type="text" id="table-number" placeholder="Masa veya Pist (Örn: İç Masa 4, Balkon 15, Bowling 2)" style="margin:0;">
-                <button type="button" class="lock-btn" id="btn-toggle-lock" onclick="toggleLocationLock()" style="display:none;">Kilidi Aç</button>
+            <div class="qr-locked-banner" id="qr-locked-banner" style="display:none;">
+                <span id="qr-locked-label">📍 İç Masa 1</span>
+                <span style="font-size:11px; opacity:0.8;">QR Otomatik</span>
+            </div>
+            <div id="manual-masa-wrap">
+                <select id="table-select" onchange="onManualTableChange()">
+                    <option value="">Masa / Pist Seçin (Opsiyonel)</option>
+                </select>
             </div>
         </div>
 
         <div id="order-paket-fields" style="display:none;">
-            <input type="text" id="customer-name" placeholder="Ad Soyad & Telefon *">
-            <textarea id="customer-address" placeholder="Açık Teslimat Adresi *"></textarea>
+            <div class="mode-tabs" style="margin-bottom:6px;">
+                <button type="button" class="mode-tab active" id="subtab-gelal" onclick="setPaketSubMode('gelal')">Gel-Al</button>
+                <button type="button" class="mode-tab" id="subtab-kurye" onclick="setPaketSubMode('kurye')">Kurye / Konum</button>
+            </div>
+            <input type="text" id="customer-name" placeholder="Kısa İsim (Opsiyonel - Örn: Ahmet)">
+            <div id="kurye-location-wrap" style="display:none;">
+                <button type="button" class="gps-btn" onclick="captureGpsLocation()">📍 Tek Dokunuşla Konumumu Ekle</button>
+                <div class="gps-status" id="gps-status" style="display:none;"></div>
+                <div style="display:flex; gap:8px;">
+                    <input type="text" id="customer-building-no" placeholder="Bina No *">
+                    <input type="text" id="customer-apartment-no" placeholder="Daire No *">
+                </div>
+                <input type="text" id="customer-short-note" placeholder="Kısa Tarif (Opsiyonel - Kat/Apartman Adı)">
+            </div>
         </div>
 
         <div id="cart-check-list"></div>
@@ -171,7 +196,7 @@
                 <span>Toplam:</span>
                 <span id="final-price">0,00 ₺</span>
             </div>
-            <button class="btn-final" onclick="sendToWhatsApp()">Siparişi Onayla ve Gönder</button>
+            <button class="btn-final" id="btn-final-send" onclick="sendToWhatsApp()">Siparişi Onayla ve Gönder</button>
         </div>
     </div>
 </div>
@@ -234,6 +259,7 @@
 
 <script>
     const STORAGE_KEY = 'venus_menu_v6';
+    const PROFILE_KEY = 'venus_customer_profile_v1';
     const WHATSAPP_PHONE = '905374271737';
 
     const DEFAULT_MENU = {
@@ -365,8 +391,9 @@
     let tempItem = null;
     let searchQuery = '';
     let orderMode = 'masa';
+    let paketSubMode = 'gelal';
     let qrLockedLocation = '';
-    let isLocationLocked = false;
+    let gpsLink = '';
     let logoClickCount = 0;
     let logoClickTimer = null;
 
@@ -392,7 +419,45 @@
         return cleaned;
     }
 
+    function populateTableSelect() {
+        const select = document.getElementById('table-select');
+        if (!select) return;
+        const options = [
+            ...Array.from({ length: 10 }, (_, i) => `İç Masa ${i + 1}`),
+            ...Array.from({ length: 14 }, (_, i) => `Balkon ${i + 11}`),
+            ...Array.from({ length: 6 }, (_, i) => `Bowling ${i + 1}`)
+        ];
+        options.forEach(label => {
+            const opt = document.createElement('option');
+            opt.value = label;
+            opt.textContent = label;
+            select.appendChild(opt);
+        });
+    }
+
+    function loadSavedProfile() {
+        try {
+            const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+            if (p.name) document.getElementById('customer-name').value = p.name;
+            if (p.buildingNo) document.getElementById('customer-building-no').value = p.buildingNo;
+            if (p.apartmentNo) document.getElementById('customer-apartment-no').value = p.apartmentNo;
+            if (p.note) document.getElementById('customer-short-note').value = p.note;
+        } catch {}
+    }
+
+    function saveProfile() {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify({
+            name: document.getElementById('customer-name').value.trim(),
+            buildingNo: document.getElementById('customer-building-no').value.trim(),
+            apartmentNo: document.getElementById('customer-apartment-no').value.trim(),
+            note: document.getElementById('customer-short-note').value.trim()
+        }));
+    }
+
     function initQrContext() {
+        populateTableSelect();
+        loadSavedProfile();
+
         const params = new URLSearchParams(window.location.search);
         const tip = (params.get('tip') || '').toLowerCase();
         const pist = params.get('pist');
@@ -400,34 +465,36 @@
 
         const pill = document.getElementById('header-location-pill');
         const callout = document.getElementById('callout-text');
-        const tableInput = document.getElementById('table-number');
-        const lockBtn = document.getElementById('btn-toggle-lock');
+        const banner = document.getElementById('qr-locked-banner');
+        const bannerLabel = document.getElementById('qr-locked-label');
+        const manualWrap = document.getElementById('manual-masa-wrap');
+        const modeTabsWrap = document.getElementById('mode-tabs-wrap');
 
         if (tip === 'paket' || tip === 'ev') {
             orderMode = 'paket';
             pill.textContent = 'Ev / Paket Sipariş';
-            callout.textContent = '🛵 Paket / ev siparişinizi seçin; adres ve iletişim bilginizi girip WhatsApp üzerinden gönderin.';
+            callout.textContent = '🛵 Paket sipariş: Gel-Al ile tek tıkla veya Kurye ile konum + Bina/Daire No gönder.';
         } else if (pist) {
             const pistNum = parseInt(pist, 10);
             const label = !isNaN(pistNum) ? `Bowling ${pistNum}` : `Bowling ${pist}`;
             orderMode = 'masa';
             qrLockedLocation = label;
-            isLocationLocked = true;
-            tableInput.value = label;
-            tableInput.readOnly = true;
-            lockBtn.style.display = 'inline-block';
             pill.textContent = label;
-            callout.textContent = `🎳 ${label} QR menüsü aktif. Siparişiniz doğrudan bu piste yönlendirilir.`;
+            callout.textContent = `🎳 ${label} aktif — masa numarası girmeye gerek yok, doğrudan mutfağa gider.`;
+            banner.style.display = 'flex';
+            bannerLabel.textContent = `📍 ${label}`;
+            manualWrap.style.display = 'none';
+            modeTabsWrap.style.display = 'none';
         } else if (masa) {
             const label = formatMasaLabel(masa);
             orderMode = 'masa';
             qrLockedLocation = label;
-            isLocationLocked = true;
-            tableInput.value = label;
-            tableInput.readOnly = true;
-            lockBtn.style.display = 'inline-block';
             pill.textContent = label;
-            callout.textContent = `🍽️ ${label} QR menüsü aktif. Siparişiniz doğrudan bu masaya yönlendirilir.`;
+            callout.textContent = `🍽️ ${label} aktif — masa numarası girmeye gerek yok, doğrudan mutfağa gider.`;
+            banner.style.display = 'flex';
+            bannerLabel.textContent = `📍 ${label}`;
+            manualWrap.style.display = 'none';
+            modeTabsWrap.style.display = 'none';
         } else {
             orderMode = 'masa';
             pill.textContent = 'Genel Menü';
@@ -440,6 +507,7 @@
         document.getElementById('tab-paket').classList.toggle('active', orderMode === 'paket');
         document.getElementById('order-masa-fields').style.display = orderMode === 'masa' ? 'block' : 'none';
         document.getElementById('order-paket-fields').style.display = orderMode === 'paket' ? 'block' : 'none';
+        updateSendButtonLabel();
     }
 
     function setOrderMode(mode) {
@@ -447,15 +515,47 @@
         syncOrderModeUI();
     }
 
-    function toggleLocationLock() {
-        const input = document.getElementById('table-number');
-        const btn = document.getElementById('btn-toggle-lock');
-        isLocationLocked = !isLocationLocked;
-        input.readOnly = isLocationLocked;
-        btn.textContent = isLocationLocked ? 'Kilidi Aç' : 'Kilitle';
-        if (isLocationLocked && qrLockedLocation) {
-            input.value = qrLockedLocation;
+    function setPaketSubMode(sub) {
+        paketSubMode = sub;
+        document.getElementById('subtab-gelal').classList.toggle('active', sub === 'gelal');
+        document.getElementById('subtab-kurye').classList.toggle('active', sub === 'kurye');
+        document.getElementById('kurye-location-wrap').style.display = sub === 'kurye' ? 'block' : 'none';
+        updateSendButtonLabel();
+    }
+
+    function updateSendButtonLabel() {
+        const btn = document.getElementById('btn-final-send');
+        if (orderMode === 'masa') {
+            btn.textContent = qrLockedLocation ? `${qrLockedLocation} İçin Gönder` : 'Mutfağa Gönder';
+        } else {
+            btn.textContent = paketSubMode === 'gelal' ? 'Gel-Al Siparişi Gönder' : 'Kurye Siparişi Gönder';
         }
+    }
+
+    function captureGpsLocation() {
+        const status = document.getElementById('gps-status');
+        if (!navigator.geolocation) {
+            alert('Bu cihazda konum paylaşımı desteklenmiyor.');
+            return;
+        }
+        status.style.display = 'block';
+        status.textContent = 'Konum alınıyor...';
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                const { latitude, longitude } = pos.coords;
+                gpsLink = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+                status.textContent = '✓ Konum eklendi (Bina No ve Daire No yeterli)';
+            },
+            () => {
+                status.textContent = 'Konum alınamadı; Bina No ve Daire No ile devam edebilirsiniz.';
+            },
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    }
+
+    function onManualTableChange() {
+        const val = document.getElementById('table-select').value;
+        if (val) document.getElementById('header-location-pill').textContent = val;
     }
 
     function saveMenuToStorage() {
@@ -862,17 +962,26 @@
 
         let txt = "*VENÜS BOWLING SİPARİŞİ*\n--------------------------\n";
         if (orderMode === 'paket') {
+            saveProfile();
             const customerName = document.getElementById('customer-name').value.trim();
-            const customerAddress = document.getElementById('customer-address').value.trim();
-            if (!customerName || !customerAddress) {
-                alert("Paket sipariş için Ad Soyad/Telefon ve Adres giriniz.");
-                return;
+            const shortNote = document.getElementById('customer-short-note').value.trim();
+            txt += `*Tip:* Paket (${paketSubMode === 'gelal' ? 'Gel-Al' : 'Kurye'})\n`;
+            if (customerName) txt += `*İsim:* ${customerName}\n`;
+            if (paketSubMode === 'kurye') {
+                const buildingNo = document.getElementById('customer-building-no').value.trim();
+                const apartmentNo = document.getElementById('customer-apartment-no').value.trim();
+                if (!buildingNo || !apartmentNo) {
+                    alert("Lütfen Bina No ve Daire No giriniz!");
+                    return;
+                }
+                if (gpsLink) txt += `*Konum:* ${gpsLink}\n`;
+                txt += `*Bina No:* ${buildingNo}\n*Daire No:* ${apartmentNo}\n`;
+                if (shortNote) txt += `*Tarif:* ${shortNote}\n`;
             }
-            txt += `*Tip:* Ev / Paket\n*Müşteri:* ${customerName}\n*Adres:* ${customerAddress}\n`;
         } else {
-            const rawTable = document.getElementById('table-number').value.trim() || 'Belirtilmedi';
-            const tableNum = formatMasaLabel(rawTable);
-            txt += `*Tip:* Salon / Pist\n*Konum:* ${tableNum}\n`;
+            const selected = document.getElementById('table-select').value;
+            const tableNum = qrLockedLocation || formatMasaLabel(selected) || 'Genel (Masa Seçilmedi)';
+            txt += `*Masa / Pist:* ${tableNum}\n`;
         }
         txt += "--------------------------\n";
 
@@ -887,9 +996,6 @@
 
         window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(txt)}`, '_blank');
         cart = [];
-        if (!isLocationLocked) document.getElementById('table-number').value = '';
-        document.getElementById('customer-name').value = '';
-        document.getElementById('customer-address').value = '';
         updateUI();
         closeModal('modal-cart');
     }
