@@ -1,71 +1,229 @@
-Tam olarak kurulması gereken sistem bu. Bence Venüs Bowling için uzun vadede en doğru karar, kendi dijital sipariş kanalımıza sahip olmak.
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venüs Bowling Menü</title>
 
-**Yemeksepeti, Trendyol Yemek gibi platformlara bağımlı olmayacağız.** Müşteri doğrudan Venüs ile iletişim kuracak.
+<style>
+body {
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
 
-## **Venüs Bowling sipariş sistemi**
+header {
+text-align:center;
+padding:20px;
+font-size:24px;
+font-weight:bold;
+background:linear-gradient(90deg,#000,#1a1a1a);
+border-bottom:1px solid #333;
+}
 
-# **Tek menü, iki sipariş kanalı**
+.categories {
+display:flex;
+overflow-x:auto;
+gap:10px;
+padding:10px;
+background:#111;
+}
 
-[Lune Yazılım](https://images.openai.com/static-rsc-4/JbhF3Bpk7LKl6REFf-wtR2JHVn657etXLmclYs3ef2SZqurfik-PF8K9emIaHhOzFR-58W9loEnQReuV3by_94p-n2Ht2zoKqmcbVYgrwlG6ZvILHo7GD7PkKCrde7ZigDDSvH7zLegCvQffOyPs2zv1YDXQ0_G9nsCfYszf1kE?purpose=inline)
+.categories button {
+background:#222;
+color:#fff;
+border:none;
+padding:10px 15px;
+border-radius:20px;
+white-space:nowrap;
+}
 
-**1. Evden sipariş**
+.section-title {
+padding:15px;
+font-size:18px;
+font-weight:bold;
+color:#ffcc00;
+}
 
-- QR kod okutulur.
-- Menü açılır.
-- Ürünler sepete eklenir.
-- Adres ve telefon girilir.
-- WhatsApp siparişi gönderilir.
+.product {
+background:#1a1a1a;
+margin:12px;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
 
-[How to Build a Restaurant Ordering App That Drives Repeat Orders](https://images.openai.com/static-rsc-4/vn1vkISBeyLytmSumeWWHBDa1m6EbvN9svNo5iygO4sTK-ErZauXUlEZxjxHCEcJaHFgweqV6gtYUVHva32cYzRX2am6Ffjyu78NSRObWQSW5Mgf0Zc2A02pjI7oxwRF5hBzkDsz1jfEgFpdD5bjM3OG19KL7egAYm-Z2mWASwc?purpose=inline)
+.product img {
+width:100%;
+height:180px;
+object-fit:cover;
+}
 
-**2. İşletmede sipariş**
+.product-content {
+padding:12px;
+}
 
-- Masadaki QR kod okutulur.
-- Masa numarası otomatik tanınır.
-- Menüden ürün seçilir.
-- WhatsApp siparişi gönderilir.
-- Sipariş masa numarasıyla gelir.
+.product h3 {
+margin:5px 0;
+}
 
-## **İlk ana dosyayı hazırladım**
+.product p {
+font-size:13px;
+color:#bbb;
+}
 
-GitHub'a aktarılmaya hazır
+.product button {
+width:100%;
+padding:12px;
+background:#ffcc00;
+color:black;
+border:none;
+border-radius:8px;
+font-weight:bold;
+}
 
-Venüs Bowling – index.html dosyasını al⁠
+.cart-bar {
+position:fixed;
+bottom:0;
+width:100%;
+background:#ffcc00;
+color:black;
+padding:15px;
+text-align:center;
+font-weight:bold;
+font-size:18px;
+}
+</style>
+</head>
 
-Bu sürümde:
+<body>
 
-- İlk dosyadaki 35 ürün kaydı ve mevcut görsel bağlantıları aktarıldı.
-- İştah açıcı kırmızı, turuncu ve krem renk paleti kullanıldı.
-- Ürün arama ve kategori filtreleme eklendi.
-- Sepet, adet artırma ve azaltma eklendi.
-- Ürün notları eklendi.
-- Evden sipariş için adres, isim ve telefon alanları eklendi.
-- Masa ve pist siparişi için QR parametreleri eklendi.
-- WhatsApp mesajı otomatik hazırlanıyor.
+<header>🎳 VENÜS BOWLING</header>
 
-JavaScript sözdizimini de kontrol ettim.
+<div class="categories">
+<button onclick="go('popular')">🔥 Çok Satan</button>
+<button onclick="go('menu')">🎳 Menü</button>
+<button onclick="go('pasta')">🍝</button>
+<button onclick="go('burger')">🍔</button>
+<button onclick="go('tatli')">🍰</button>
+</div>
 
-## **QR kod bağlantı sistemi**
+<!-- POPULAR -->
+<div id="popular">
+<div class="section-title">🔥 En Çok Satanlar</div>
 
-Sitenin yayındaki adresini `SİTE_ADRESİ` olarak düşünelim.
+<div class="product">
+<img src="https://source.unsplash.com/600x400/?burger">
+<div class="product-content">
+<h3>Venüs Burger Menü – 320₺</h3>
+<button onclick="add('Venüs Burger Menü',320)">Sepete Ekle</button>
+</div>
+</div>
 
-| QR kod         | Bağlantı        |
-| -------------- | --------------- |
-| Ev siparişi    | `?kanal=ev`     |
-| Gel-al         | `?kanal=gel-al` |
-| Masa 1         | `?masa=1`       |
-| Masa 2         | `?masa=2`       |
-| Masa 10        | `?masa=10`      |
-| Bowling Pist 1 | `?pist=1`       |
+<div class="product">
+<img src="https://source.unsplash.com/600x400/?pasta">
+<div class="product-content">
+<h3>Tavuklu Penne – 290₺</h3>
+<button onclick="add('Tavuklu Penne',290)">Sepete Ekle</button>
+</div>
+</div>
 
-Bütün QR kodlar aynı menüyü açacak; sadece siparişin nereden geldiği değişecek.
+</div>
 
-## **Önemli bir teknik tercih**
+<!-- MENÜ -->
+<div id="menu">
+<div class="section-title">🎳 Bowling Menüleri</div>
 
-Menü değişikliklerini GitHub üzerinden yapacağız. Önceki yönetici panelindeki `localStorage` yöntemi, ürün değişikliklerini diğer müşterilere aktarmıyordu. Bu nedenle merkezi olmayan yönetici düzenleme özelliğini müşteri sürümünden çıkardım.
+<div class="product">
+<img src="https://source.unsplash.com/600x400/?fastfood">
+<div class="product-content">
+<h3>2 Kişilik Menü – 650₺</h3>
+<p>2 Burger + 2 içecek + patates</p>
+<button onclick="add('2 Kişilik Menü',650)">Sepete Ekle</button>
+</div>
+</div>
 
-GitHub'da `index.html` dosyasını bu yeni içerikle değiştirip Commit Changes yapacağız. Vercel bağlantısı varsa yayın otomatik güncellenecek.
+</div>
 
-WhatsApp numarası eski dosyadaki `905374271737` olarak korundu; yayına almadan önce teyit etmeliyiz.
+<!-- PENNE -->
+<div id="pasta">
+<div class="section-title">🍝 Penneler</div>
 
-**Şimdi en önemli adım:** GitHub'daki Venüs Bowling Repository adresini gönder. Birlikte doğru `index.html` dosyasına yerleştirelim. Sonrasında gerçek internet adresin üzerinden bütün masa QR kodlarını hazırlayabiliriz.
+<div class="product">
+<img src="https://source.unsplash.com/600x400/?penne">
+<div class="product-content">
+<h3>Tavuklu Penne – 290₺</h3>
+<p>Özel Venüs soslu</p>
+<button onclick="add('Tavuklu Penne',290)">Sepete Ekle</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://source.unsplash.com/600x400/?cream-pasta">
+<div class="product-content">
+<h3>Kremalı Penne – 230₺</h3>
+<button onclick="add('Kremalı Penne',230)">Sepete Ekle</button>
+</div>
+</div>
+
+</div>
+
+<!-- BURGER -->
+<div id="burger">
+<div class="section-title">🍔 Burger Menü</div>
+
+<div class="product">
+<img src="https://source.unsplash.com/600x400/?cheeseburger">
+<div class="product-content">
+<h3>Cheeseburger Menü – 320₺</h3>
+<button onclick="add('Cheeseburger Menü',320)">Sepete Ekle</button>
+</div>
+</div>
+
+</div>
+
+<!-- TATLI -->
+<div id="tatli">
+<div class="section-title">🍰 Tatlılar</div>
+
+<div class="product">
+<img src="https://source.unsplash.com/600x400/?cake">
+<div class="product-content">
+<h3>San Sebastian – 160₺</h3>
+<button onclick="add('San Sebastian',160)">Sepete Ekle</button>
+</div>
+</div>
+
+</div>
+
+<div class="cart-bar" onclick="send()">
+🛒 Sipariş Ver (0₺)
+</div>
+
+<script>
+let cart=[];
+let total=0;
+
+function add(name,price){
+cart.push(name);
+total+=price;
+document.querySelector(".cart-bar").innerText="🛒 Sipariş Ver ("+total+"₺)";
+}
+
+function send(){
+let msg="Merhaba siparişim:%0A";
+cart.forEach(i=>msg+="- "+i+"%0A");
+msg+="Toplam: "+total+"₺%0AAdres:";
+window.open("https://wa.me/905XXXXXXXXX?text="+msg);
+}
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
+
+ 
