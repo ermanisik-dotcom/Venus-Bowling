@@ -99,8 +99,8 @@
         .qty-val { min-width: 18px; text-align: center; font-weight: 800; font-size: 14px; }
 
         .admin-item-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 8px 0; font-size: 13px; gap: 8px; }
-        .admin-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
-        .admin-btn-sm { padding: 4px 8px; border-radius: 5px; border: none; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .admin-actions { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+        .admin-btn-sm { padding: 4px 7px; border-radius: 5px; border: none; font-size: 11px; font-weight: 700; cursor: pointer; }
         .btn-edit { background: #f39c12; color: white; }
         .btn-del { background: #e74c3c; color: white; }
         .btn-move { background: #3498db; color: white; }
@@ -232,8 +232,12 @@
             <div id="qr-preview-url" style="font-size:11px; color:#666; word-break:break-all; margin-top:6px;"></div>
         </div>
 
-        <h4 style="margin-top:15px;">📂 Kategori Sıralamasını Değiştir</h4>
-        <div id="admin-cat-list" style="max-height: 150px; overflow-y: auto; background: #fdfdfd; border: 1px solid #eee; padding: 5px; border-radius: 8px;"></div>
+        <h4 style="margin-top:15px;">📂 Kategori Yönetimi (Ekle / Düzenle / Sil / Sırala)</h4>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" id="admin-new-cat-name" placeholder="Yeni kategori adı..." style="margin:0;">
+            <button type="button" class="admin-btn-sm btn-copy" style="white-space:nowrap; padding:0 12px;" onclick="addCategory()">+ Ekle</button>
+        </div>
+        <div id="admin-cat-list" style="max-height: 180px; overflow-y: auto; background: #fdfdfd; border: 1px solid #eee; padding: 5px; border-radius: 8px;"></div>
 
         <h4 style="margin-top:15px;">➕ Yeni Ürün Ekle / Düzenle</h4>
         <input type="hidden" id="admin-edit-cat">
@@ -245,8 +249,9 @@
         <input type="text" id="admin-p-img" placeholder="Görsel Linki (Opsiyonel)">
         <button class="btn-admin" onclick="saveProduct()">Ürünü Kaydet</button>
 
-        <h4 style="margin-top:20px;">📝 Stok Durumu & Ürün Yönetimi</h4>
-        <div id="admin-product-list" style="max-height: 220px; overflow-y: auto;"></div>
+        <h4 style="margin-top:20px;">📝 Stok Durumu, Sıralama & Ürün Yönetimi</h4>
+        <select id="admin-filter-cat" onchange="renderAdminProductList()" style="margin-bottom:8px;"></select>
+        <div id="admin-product-list" style="max-height: 240px; overflow-y: auto;"></div>
 
         <button onclick="resetMenuToDefault()" style="background:#e74c3c; color:white; border:none; padding:8px; border-radius:8px; width:100%; margin-top:15px; font-size:12px; cursor:pointer;">Varsayılan Menüye Sıfırla</button>
     </div>
@@ -581,16 +586,20 @@
         const nav = document.getElementById('main-nav');
         const container = document.getElementById('main-container');
         const adminSelect = document.getElementById('admin-cat-select');
+        const filterSelect = document.getElementById('admin-filter-cat');
+        const prevFilter = filterSelect?.value || 'all';
 
         nav.innerHTML = "";
         container.innerHTML = "";
         adminSelect.innerHTML = "";
+        if (filterSelect) filterSelect.innerHTML = `<option value="all">Tüm Kategoriler (Sıralama İçin Kategori Seç)</option>`;
 
         let totalShown = 0;
 
         menuData.categories.forEach((cat, index) => {
             nav.innerHTML += `<div class="cat-item ${index===0?'active':''}" data-cat="${escapeHtml(cat.id)}" onclick="go('${escapeHtml(cat.id)}')">${escapeHtml(cat.name)}</div>`;
             adminSelect.innerHTML += `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</option>`;
+            if (filterSelect) filterSelect.innerHTML += `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</option>`;
 
             let productsHTML = "";
             const items = menuData.products[cat.id] || [];
@@ -632,6 +641,10 @@
                 </div>
             `;
         });
+
+        if (filterSelect) {
+            filterSelect.value = menuData.categories.some(c => c.id === prevFilter) ? prevFilter : 'all';
+        }
 
         if (searchQuery && totalShown === 0) {
             container.innerHTML = `<div class="empty-state">“${escapeHtml(document.getElementById('menu-search').value.trim())}” için sonuç bulunamadı.</div>`;
@@ -708,6 +721,56 @@
         }
     }
 
+    function slugifyCatId(name) {
+        const base = String(name || '')
+            .toLocaleLowerCase('tr-TR')
+            .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+            .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+            .replace(/[^a-z0-9]+/g, '_')
+            .replace(/^_+|_+$/g, '') || 'kategori';
+        let id = base;
+        let i = 2;
+        while (menuData.categories.some(c => c.id === id)) {
+            id = `${base}_${i++}`;
+        }
+        return id;
+    }
+
+    function addCategory() {
+        const input = document.getElementById('admin-new-cat-name');
+        const name = input.value.trim();
+        if (!name) { alert("Lütfen bir kategori adı yazın."); return; }
+        const id = slugifyCatId(name);
+        menuData.categories.push({ id, name });
+        if (!menuData.products[id]) menuData.products[id] = [];
+        input.value = "";
+        saveMenuToStorage();
+    }
+
+    function editCategory(index) {
+        const cat = menuData.categories[index];
+        if (!cat) return;
+        const newName = prompt("Yeni kategori adını girin:", cat.name);
+        if (newName === null) return;
+        const trimmed = newName.trim();
+        if (!trimmed) { alert("Kategori adı boş olamaz."); return; }
+        cat.name = trimmed;
+        saveMenuToStorage();
+    }
+
+    function deleteCategory(index) {
+        const cat = menuData.categories[index];
+        if (!cat) return;
+        const count = (menuData.products[cat.id] || []).length;
+        const msg = count > 0
+            ? `"${cat.name}" kategorisi ve içindeki ${count} ürün silinecek. Emin misiniz?`
+            : `"${cat.name}" kategorisini silmek istediğinize emin misiniz?`;
+        if (!confirm(msg)) return;
+        delete menuData.products[cat.id];
+        menuData.categories.splice(index, 1);
+        saveMenuToStorage();
+    }
+
     function renderAdminCategoryList() {
         const catList = document.getElementById('admin-cat-list');
         catList.innerHTML = "";
@@ -716,8 +779,10 @@
                 <div class="admin-item-row">
                     <span><b>${index + 1}.</b> ${escapeHtml(cat.name)}</span>
                     <div class="admin-actions">
-                        ${index > 0 ? `<button class="admin-btn-sm btn-move" onclick="moveCategory(${index}, -1)">⬆️</button>` : ''}
-                        ${index < menuData.categories.length - 1 ? `<button class="admin-btn-sm btn-move" onclick="moveCategory(${index}, 1)">⬇️</button>` : ''}
+                        ${index > 0 ? `<button type="button" class="admin-btn-sm btn-move" onclick="moveCategory(${index}, -1)">⬆️</button>` : ''}
+                        ${index < menuData.categories.length - 1 ? `<button type="button" class="admin-btn-sm btn-move" onclick="moveCategory(${index}, 1)">⬇️</button>` : ''}
+                        <button type="button" class="admin-btn-sm btn-edit" onclick="editCategory(${index})">Düzenle</button>
+                        <button type="button" class="admin-btn-sm btn-del" onclick="deleteCategory(${index})">Sil</button>
                     </div>
                 </div>
             `;
@@ -730,6 +795,17 @@
         const temp = menuData.categories[index];
         menuData.categories[index] = menuData.categories[targetIndex];
         menuData.categories[targetIndex] = temp;
+        saveMenuToStorage();
+    }
+
+    function moveProduct(catId, index, direction) {
+        const list = menuData.products[catId];
+        if (!Array.isArray(list)) return;
+        const targetIndex = index + direction;
+        if (targetIndex < 0 || targetIndex >= list.length) return;
+        const temp = list[index];
+        list[index] = list[targetIndex];
+        list[targetIndex] = temp;
         saveMenuToStorage();
     }
 
@@ -769,8 +845,13 @@
         if (editIdx !== "" && editCat && menuData.products[editCat]?.[editIdx]) {
             const prev = menuData.products[editCat][editIdx];
             const isAvail = prev.available !== false;
-            menuData.products[editCat].splice(Number(editIdx), 1);
-            menuData.products[catId].push({ n: name, p: price, d: desc, i: img, available: isAvail });
+            const updated = { n: name, p: price, d: desc, i: img, available: isAvail };
+            if (editCat === catId) {
+                menuData.products[catId][Number(editIdx)] = updated;
+            } else {
+                menuData.products[editCat].splice(Number(editIdx), 1);
+                menuData.products[catId].push(updated);
+            }
             document.getElementById('admin-edit-cat').value = "";
             document.getElementById('admin-edit-index').value = "";
         } else {
@@ -787,25 +868,41 @@
 
     function renderAdminProductList() {
         const list = document.getElementById('admin-product-list');
+        const filterCat = document.getElementById('admin-filter-cat')?.value || 'all';
         list.innerHTML = "";
-        for (let catId in menuData.products) {
-            (menuData.products[catId] || []).forEach((item, index) => {
+
+        const catIds = filterCat === 'all'
+            ? menuData.categories.map(c => c.id)
+            : [filterCat];
+
+        catIds.forEach(catId => {
+            const items = menuData.products[catId] || [];
+            items.forEach((item, index) => {
                 const isChecked = item.available !== false ? 'checked' : '';
+                const upBtn = index > 0
+                    ? `<button type="button" class="admin-btn-sm btn-move" onclick="moveProduct('${escapeHtml(catId)}', ${index}, -1)">⬆️</button>`
+                    : '';
+                const downBtn = index < items.length - 1
+                    ? `<button type="button" class="admin-btn-sm btn-move" onclick="moveProduct('${escapeHtml(catId)}', ${index}, 1)">⬇️</button>`
+                    : '';
+
                 list.innerHTML += `
                     <div class="admin-item-row">
-                        <span style="${item.available === false ? 'text-decoration:line-through; color:gray;' : ''}"><b>${escapeHtml(item.n)}</b> - ${Number(item.p)}₺</span>
+                        <span style="${item.available === false ? 'text-decoration:line-through; color:gray;' : ''}"><b>${index + 1}. ${escapeHtml(item.n)}</b> - ${Number(item.p)}₺</span>
                         <div class="admin-actions">
+                            ${upBtn}
+                            ${downBtn}
                             <label class="stock-toggle">
                                 <input type="checkbox" ${isChecked} onchange="toggleStock('${escapeHtml(catId)}', ${index})">
                                 Var
                             </label>
-                            <button class="admin-btn-sm btn-edit" onclick="editProduct('${escapeHtml(catId)}', ${index})">Düzenle</button>
-                            <button class="admin-btn-sm btn-del" onclick="deleteProduct('${escapeHtml(catId)}', ${index})">Sil</button>
+                            <button type="button" class="admin-btn-sm btn-edit" onclick="editProduct('${escapeHtml(catId)}', ${index})">Düzenle</button>
+                            <button type="button" class="admin-btn-sm btn-del" onclick="deleteProduct('${escapeHtml(catId)}', ${index})">Sil</button>
                         </div>
                     </div>
                 `;
             });
-        }
+        });
     }
 
     function toggleStock(catId, index) {
