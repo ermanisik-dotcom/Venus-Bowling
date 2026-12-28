@@ -7,20 +7,20 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #eef2f5;
+      --bg: #d9e3cb;
       --sidebar: #263238;
       --sidebar-hover: #37474f;
       --panel: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
-      --border: #d5dde5;
+      --border: #cfd8c4;
       --accent: #0f766e;
       --accent-2: #0284c7;
       --warn: #d97706;
       --danger: #e11d48;
       --ok: #16a34a;
-      --open-bg: #fef3c7;
-      --open-border: #f59e0b;
+      --open-bg: #f37b7b;
+      --open-border: #dc4c4c;
       --sage: #e4edd8;
     }
 
@@ -64,7 +64,7 @@
     /* Ana Alan */
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
     .topbar {
-      background: #fff;
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
       display: flex;
@@ -88,12 +88,26 @@
     .status-pill.err { background: #ffe4e6; color: #9f1239; }
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .btn {
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 10px;
+      color: #334155;
+      background: rgba(255,255,255,0.65);
+      padding: 5px 8px;
+      border-radius: 4px;
       border: 1px solid var(--border);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+    .btn {
+      border: 1px solid #b8c4ae;
       background: #fff;
       color: var(--text);
       padding: 7px 12px;
-      border-radius: 6px;
+      border-radius: 4px;
       font-size: 13px;
       cursor: pointer;
       font-weight: 600;
@@ -118,7 +132,7 @@
     .config-bar.show { display: flex; }
     .config-bar input {
       padding: 7px 10px;
-      border: 1px solid var(--border);
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       font-size: 13px;
       min-width: 240px;
@@ -127,54 +141,60 @@
 
     /* Görünümler */
     .view { display: none; flex: 1; overflow: auto; padding: 14px 16px; }
-    .view.active { display: flex; flex-direction: column; gap: 14px; }
+    .view.active { display: flex; flex-direction: column; gap: 12px; }
 
     /* Sekmeler */
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .tab {
-      padding: 8px 15px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      border: 0;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: transparent;
+      border: 1px solid transparent;
       font-size: 13px;
       font-weight: 600;
-      color: #334155;
+      color: #475569;
       cursor: pointer;
     }
-    .tab.active { background: #1e293b; color: #fff; }
+    .tab:hover { background: rgba(255,255,255,0.5); }
+    .tab.active { background: #fff; color: #0f172a; border-color: var(--border); }
 
-    /* Masa / Hat Izgarası — Ekrana Yayılan Geniş & İri Kartlar */
+    /* Masa / Hat Izgarası — Yan Yana 5 Sütun */
     .tables-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
       width: 100%;
     }
     .table-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px 16px;
-      min-height: 122px;
+      background: #f8faf8;
+      border: 1px solid #cbd5c2;
+      border-radius: 3px;
+      padding: 20px 12px;
+      min-height: 104px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      transition: transform .08s, box-shadow .12s, border-color .12s;
+      transition: transform .08s, box-shadow .12s, background .12s;
       text-align: center;
     }
-    .table-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.08); border-color: #94a3b8; }
-    .table-card.open { background: var(--open-bg); border-color: var(--open-border); border-width: 2px; }
-    .table-name { font-size: 19px; font-weight: 700; color: #0f172a; letter-spacing: -0.2px; }
-    .table-zone { font-size: 12px; color: var(--muted); margin-top: 5px; font-weight: 500; }
-    .table-amount { font-size: 17px; font-weight: 800; color: #b45309; margin-top: 8px; }
-    .table-count { font-size: 12px; color: #92400e; margin-top: 2px; font-weight: 600; }
+    .table-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,0.08); background: #fff; }
+    .table-card.open { background: var(--open-bg); border-color: var(--open-border); color: #fff; }
+    .table-name { font-size: 17px; font-weight: 600; color: #334155; }
+    .table-card.open .table-name { color: #fff; font-weight: 700; }
+    .table-zone { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .table-card.open .table-zone { color: rgba(255,255,255,0.88); }
+    .table-amount { font-size: 14px; font-weight: 800; color: #fff; margin-top: 6px; }
+    .table-count { font-size: 11px; color: rgba(255,255,255,0.92); margin-top: 2px; }
 
+    @media (max-width: 1180px) {
+      .tables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 700px) {
-      .tables-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .table-card { min-height: 104px; padding: 14px 10px; }
-      .table-name { font-size: 16px; }
+      .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .table-card { min-height: 92px; padding: 14px 8px; }
+      .table-name { font-size: 15px; }
     }
 
     /* Garson / Masa Adisyon Ekranı */
@@ -191,7 +211,7 @@
     .panel {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -437,14 +457,21 @@
   <div class="main">
     <header class="topbar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <h2 id="pageTitle" style="font-size:17px;">Garson — Masalar / Hatlar</h2>
+        <div>
+          <h2 id="pageTitle" style="font-size:20px;font-weight:700;color:#0f172a;">Kasa</h2>
+          <div style="font-size:11px;color:#475569;">Ödeme almak veya adisyon açmak için masaya tıkla</div>
+        </div>
         <span id="connStatus" class="status-pill">Supabase ayarı girin</span>
       </div>
       <div class="top-actions">
-        <button class="btn teal" onclick="showView('active-items')">☑️ Aktif Ürünleri Yönet</button>
         <button class="btn primary" onclick="openMoveModal()">⇄ Taşı / Birleştir</button>
+        <button class="btn teal" onclick="showView('active-items')">☑️ Aktif Ürünleri Yönet</button>
         <button class="btn" onclick="toggleConfig()">⚙️ Supabase</button>
         <button class="btn" onclick="loadOrders()">↻ Yenile</button>
+        <div class="legend">
+          <span><i class="dot" style="background:#f37b7b;"></i> Açık Adisyon</span>
+          <span><i class="dot" style="background:#f8faf8;border:1px solid #94a3b8;"></i> Boş Masa</span>
+        </div>
       </div>
     </header>
 
@@ -455,7 +482,7 @@
       <button class="btn success" onclick="saveSupabaseConfig()">Bağlan ve Kaydet</button>
     </div>
 
-    <!-- 1. Garson: Masa / Hat Izgarası -->
+    <!-- 1. Garson / Kasa: Masa / Hat Izgarası (5 Sütun) -->
     <section id="view-tables" class="view active">
       <div id="zoneTabs" class="tabs"></div>
       <div id="tablesGrid" class="tables-grid"></div>
@@ -697,7 +724,7 @@
     let padBuffer = '';
 
     const TITLES = {
-      tables: 'Garson — Masalar / Hatlar',
+      tables: 'Kasa',
       waiter: 'Garson — Masa Adisyonu',
       cashier: 'Kasa — Tahsilat & Numpad',
       menu: 'Menü Ayarları — Kategori & Fiyat',
@@ -813,7 +840,6 @@
     function goCashierForSelected() { if (!selectedTableName) return; padBuffer = ''; showView('cashier'); }
     function openWaiterForSelected() { if (!selectedTableName) return; showView('waiter'); }
 
-    /* Garson Ekranı */
     function renderWaiter() {
       const ord = selectedTableName ? getOpenOrderForTable(selectedTableName) : null;
       document.getElementById('waiterTableTitle').textContent = selectedTableName || 'Masa seçin';
@@ -912,7 +938,6 @@
       await sb.from('orders').update({ total_amount: total }).eq('id', orderId);
     }
 
-    /* Kasa Ekranı */
     function renderCashier() {
       document.getElementById('selectedTableTitle').textContent = selectedTableName || 'Masa seçin';
       const ord = selectedTableName ? getOpenOrderForTable(selectedTableName) : null;
@@ -961,7 +986,6 @@
       showView('tables');
     }
 
-    /* Menü Ayarları */
     function renderMenuEditor() {
       document.getElementById('menuEditorContainer').innerHTML = menuData.map(cat => `
         <div class="menu-cat-card">
@@ -1027,7 +1051,6 @@
       renderMenuEditor();
     }
 
-    /* Aktif Ürünleri Yönet — Matris */
     function renderActiveMatrix() {
       document.getElementById('activeMatrix').innerHTML = menuData.map(cat => `
         <div class="matrix-col">
@@ -1041,16 +1064,13 @@
         </div>
       `).join('');
     }
-    function toggleItemActive(catId, itemId, checked) {
-      updateMenuItem(catId, itemId, 'is_active', checked);
-    }
+    function toggleItemActive(catId, itemId, checked) { updateMenuItem(catId, itemId, 'is_active', checked); }
     function setAllItemsActive(val) {
       menuData.forEach(c => (c.items || []).forEach(i => { i.is_active = val; }));
       saveMenuLocal();
       renderActiveMatrix();
     }
 
-    /* Opsiyonel Supabase Menü Senkronu */
     async function syncMenuToSupabase() {
       if (!sb) { alert('Yerel kayıt güncel. Supabase bağlantısı yok.'); return; }
       try {
@@ -1070,7 +1090,6 @@
       }
     }
 
-    /* Kapatılanlar */
     function renderClosed() {
       const closed = orders.filter(o => o.is_paid || o.status === 'kapatildi');
       document.getElementById('closedList').innerHTML = closed.length ? closed.map(o => `
@@ -1081,7 +1100,6 @@
       `).join('') : '<div style="color:var(--muted);font-size:13px;">Henüz kapatılan adisyon yok.</div>';
     }
 
-    /* Masa Düzenleyici */
     function openTableEditor() { renderTableEditorList(); document.getElementById('tableEditorModal').classList.add('show'); }
     function renderTableEditorList() {
       document.getElementById('tableEditorList').innerHTML = venueTables.map((t, i) => `
@@ -1111,7 +1129,6 @@
       renderTableEditorList(); renderTables();
     }
 
-    /* Taşı / Birleştir */
     function openMoveModal() {
       const openOrders = orders.filter(o => !o.is_paid && o.status !== 'kapatildi' && o.status !== 'iptal');
       if (!openOrders.length) { alert('Taşınacak açık adisyon yok.'); return; }
