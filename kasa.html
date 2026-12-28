@@ -715,6 +715,8 @@
 
     let sb = null;
     let realtimeChannel = null;
+    let realtimeTimer = null;
+    let pendingSyncCount = 0;
     let venueTables = JSON.parse(localStorage.getItem('vb_tables') || 'null') || DEFAULT_TABLES;
     let menuData = JSON.parse(localStorage.getItem('vb_menu') || 'null') || DEFAULT_MENU;
     let orders = [];
@@ -734,6 +736,7 @@
 
     const fmt = (n) => Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
     const saveMenuLocal = () => localStorage.setItem('vb_menu', JSON.stringify(menuData));
+    const tempId = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
     function setStatus(text, type = '') {
       const el = document.getElementById('connStatus');
@@ -779,15 +782,34 @@
       } catch (e) { setStatus('Hata: ' + e.message, 'err'); }
     }
 
+    function scheduleRealtimeReload(delayMs = 250) {
+      if (pendingSyncCount > 0) return;
+      clearTimeout(realtimeTimer);
+      realtimeTimer = setTimeout(() => {
+        if (pendingSyncCount === 0) loadOrders();
+      }, delayMs);
+    }
+
     function subscribeRealtime() {
       if (!sb) return;
       realtimeChannel = sb.channel('vb-pos-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadOrders())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'order_items' }, () => loadOrders())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => scheduleRealtimeReload(250))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'order_items' }, () => scheduleRealtimeReload(250))
         .subscribe((st) => {
           if (st === 'SUBSCRIBED') setStatus('● Canlı Bağlı (Supabase)', 'ok');
           else if (st === 'CHANNEL_ERROR') setStatus('Bağlı (yenileme modu)', 'err');
         });
+    }
+
+    function computeOrderTotal(ord) {
+      return (ord.order_items || []).reduce((s, i) => s + Number(i.qty || 0) * Number(i.unit_price || 0), 0);
+    }
+
+    function renderActiveViews() {
+      renderZones();
+      renderTables();
+      if (selectedTableName) { renderWaiter(); renderCashier(); }
+      renderClosed();
     }
 
     async function loadOrders() {
@@ -796,10 +818,7 @@
       if (error) { setStatus('Hata: ' + error.message, 'err'); return; }
       orders = data || [];
       setStatus('● Canlı Bağlı (Supabase)', 'ok');
-      renderZones();
-      renderTables();
-      if (selectedTableName) { renderWaiter(); renderCashier(); }
-      renderClosed();
+      renderActiveViews();
     }
 
     function getOpenOrderForTable(name) {
@@ -890,23 +909,69 @@
     async function addProductToOrder(name, price, qty = 1, note = '') {
       if (!selectedTableName) { alert('Önce masa seçin.'); return; }
       if (!sb) { alert('Önce Supabase bağlantısını yapın.'); return; }
+
+      const snapshotOrders = orders.map(o => ({ ...o, order_items: [...(o.order_items || [])] }));
+      const localOrderId = tempId('ord');
+      const localItemId = tempId('item');
+      const isNewOrder = !getOpenOrderForTable(selectedTableName);
+
       let ord = getOpenOrderForTable(selectedTableName);
       if (!ord) {
-        const { data, error } = await sb.from('orders').insert({
+        ord = {
+          id: localOrderId,
           tenant_slug: TENANT,
           order_type: selectedTableName.toLowerCase().includes('paket') || selectedTableName.toLowerCase().includes('yemek') ? 'paket' : 'masa',
           location_label: selectedTableName,
           status: 'bekliyor',
           is_paid: false,
-          total_amount: 0
-        }).select().single();
-        if (error) { alert('Adisyon açılamadı: ' + error.message); return; }
-        ord = data;
+          total_amount: 0,
+          created_at: new Date().toISOString(),
+          order_items: []
+        };
+        orders = [ord, ...orders];
       }
-      const { error: itemErr } = await sb.from('order_items').insert({ order_id: ord.id, product_name: name, qty, unit_price: price, note });
-      if (itemErr) { alert('Ürün eklenemedi: ' + itemErr.message); return; }
-      await recalcOrderTotal(ord.id);
-      await loadOrders();
+
+      const newItem = { id: localItemId, order_id: ord.id, product_name: name, qty, unit_price: price, note };
+      ord.order_items = [...(ord.order_items || []), newItem];
+      ord.total_amount = computeOrderTotal(ord);
+      renderActiveViews();
+
+      pendingSyncCount++;
+      try {
+        let serverOrderId = ord.id;
+        if (isNewOrder) {
+          const { data, error } = await sb.from('orders').insert({
+            tenant_slug: TENANT,
+            order_type: ord.order_type,
+            location_label: selectedTableName,
+            status: 'bekliyor',
+            is_paid: false,
+            total_amount: 0
+          }).select().single();
+          if (error) throw error;
+          serverOrderId = data.id;
+          ord.id = serverOrderId;
+          newItem.order_id = serverOrderId;
+        }
+
+        const { data: insertedItem, error: itemErr } = await sb.from('order_items')
+          .insert({ order_id: serverOrderId, product_name: name, qty, unit_price: price, note })
+          .select()
+          .single();
+        if (itemErr) throw itemErr;
+        newItem.id = insertedItem.id;
+
+        const serverTotal = await recalcOrderTotal(serverOrderId);
+        ord.total_amount = serverTotal;
+        setStatus('● Canlı Bağlı (Supabase)', 'ok');
+      } catch (e) {
+        orders = snapshotOrders;
+        renderActiveViews();
+        alert('Ürün eklenemedi: ' + e.message);
+      } finally {
+        pendingSyncCount = Math.max(0, pendingSyncCount - 1);
+        scheduleRealtimeReload(400);
+      }
     }
 
     function openCustomItemModal() {
@@ -923,19 +988,43 @@
       const price = Number(document.getElementById('customPrice').value || 0);
       const note = document.getElementById('customNote').value.trim();
       if (!name || price <= 0) { alert('Ürün adı ve fiyat girin.'); return; }
-      await addProductToOrder(name, price, qty, note);
       closeModal('customItemModal');
+      await addProductToOrder(name, price, qty, note);
     }
 
     async function deleteItem(itemId, orderId) {
-      await sb.from('order_items').delete().eq('id', itemId);
-      await recalcOrderTotal(orderId);
-      await loadOrders();
+      if (!sb) return;
+      const snapshotOrders = orders.map(o => ({ ...o, order_items: [...(o.order_items || [])] }));
+      const ord = orders.find(o => String(o.id) === String(orderId));
+      if (ord) {
+        ord.order_items = (ord.order_items || []).filter(i => String(i.id) !== String(itemId));
+        ord.total_amount = computeOrderTotal(ord);
+        renderActiveViews();
+      }
+
+      pendingSyncCount++;
+      try {
+        const { error } = await sb.from('order_items').delete().eq('id', itemId);
+        if (error) throw error;
+        const serverTotal = await recalcOrderTotal(orderId);
+        if (ord) ord.total_amount = serverTotal;
+      } catch (e) {
+        orders = snapshotOrders;
+        renderActiveViews();
+        alert('Ürün silinemedi: ' + e.message);
+      } finally {
+        pendingSyncCount = Math.max(0, pendingSyncCount - 1);
+        scheduleRealtimeReload(400);
+      }
     }
+
     async function recalcOrderTotal(orderId) {
-      const { data: items } = await sb.from('order_items').select('qty, unit_price').eq('order_id', orderId);
+      const { data: items, error } = await sb.from('order_items').select('qty, unit_price').eq('order_id', orderId);
+      if (error) throw error;
       const total = (items || []).reduce((s, i) => s + Number(i.qty) * Number(i.unit_price), 0);
-      await sb.from('orders').update({ total_amount: total }).eq('id', orderId);
+      const { error: upErr } = await sb.from('orders').update({ total_amount: total }).eq('id', orderId);
+      if (upErr) throw upErr;
+      return total;
     }
 
     function renderCashier() {
@@ -972,190 +1061,34 @@
     async function payOrder(method) {
       const ord = getOpenOrderForTable(selectedTableName);
       if (!ord) { alert('Açık adisyon yok.'); return; }
-      const { error } = await sb.from('orders').update({ is_paid: true, payment_method: method, status: 'odendi' }).eq('id', ord.id);
-      if (error) { alert('Tahsilat hatası: ' + error.message); return; }
+      const snapshotOrders = orders.map(o => ({ ...o, order_items: [...(o.order_items || [])] }));
+      ord.is_paid = true;
+      ord.payment_method = method;
+      ord.status = 'odendi';
       padBuffer = '';
-      await loadOrders();
+      renderActiveViews();
       showView('tables');
+
+      pendingSyncCount++;
+      try {
+        const { error } = await sb.from('orders').update({ is_paid: true, payment_method: method, status: 'odendi' }).eq('id', ord.id);
+        if (error) throw error;
+      } catch (e) {
+        orders = snapshotOrders;
+        renderActiveViews();
+        alert('Tahsilat hatası: ' + e.message);
+      } finally {
+        pendingSyncCount = Math.max(0, pendingSyncCount - 1);
+        scheduleRealtimeReload(400);
+      }
     }
+
     async function closeOrderWithoutPay() {
       const ord = getOpenOrderForTable(selectedTableName);
       if (!ord || !confirm('Adisyon ödeme alınmadan kapatılsın mı?')) return;
-      await sb.from('orders').update({ status: 'kapatildi' }).eq('id', ord.id);
-      await loadOrders();
+      const snapshotOrders = orders.map(o => ({ ...o, order_items: [...(o.order_items || [])] }));
+      ord.status = 'kapatildi';
+      renderActiveViews();
       showView('tables');
-    }
 
-    function renderMenuEditor() {
-      document.getElementById('menuEditorContainer').innerHTML = menuData.map(cat => `
-        <div class="menu-cat-card">
-          <div class="menu-cat-bar">
-            <strong>${cat.name}</strong>
-            <div style="display:flex;gap:6px;">
-              <button class="btn primary" style="padding:5px 10px;font-size:12px;" onclick="addMenuItem('${cat.id}')">+ Ürün Ekle</button>
-              <button class="btn" style="padding:5px 10px;font-size:12px;color:var(--danger);" onclick="deleteCategory('${cat.id}')">Kategoriyi Sil</button>
-            </div>
-          </div>
-          <table class="menu-table">
-            <thead><tr><th>Ürün Adı</th><th style="width:130px;">Fiyat (TL)</th><th style="width:80px;">Aktif</th><th style="width:70px;">Sil</th></tr></thead>
-            <tbody>
-              ${(cat.items || []).map(it => `
-                <tr>
-                  <td><input type="text" value="${it.name.replace(/"/g, '&quot;')}" onchange="updateMenuItem('${cat.id}','${it.id}','name',this.value)" /></td>
-                  <td><input type="number" step="0.01" value="${it.price}" onchange="updateMenuItem('${cat.id}','${it.id}','price',Number(this.value))" /></td>
-                  <td><input type="checkbox" ${it.is_active !== false ? 'checked' : ''} onchange="updateMenuItem('${cat.id}','${it.id}','is_active',this.checked)" /></td>
-                  <td><button class="btn" style="padding:3px 7px;font-size:11px;color:var(--danger);" onclick="deleteMenuItem('${cat.id}','${it.id}')">Sil</button></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `).join('');
-    }
-
-    function addCategory() {
-      const name = document.getElementById('newCatName').value.trim();
-      if (!name) return;
-      const id = 'cat-' + Date.now();
-      menuData.push({ id, name, items: [] });
-      openCatIds.add(id);
-      document.getElementById('newCatName').value = '';
-      saveMenuLocal();
-      renderMenuEditor();
-    }
-    function deleteCategory(catId) {
-      if (!confirm('Kategori silinsin mi?')) return;
-      menuData = menuData.filter(c => c.id !== catId);
-      saveMenuLocal();
-      renderMenuEditor();
-    }
-    function addMenuItem(catId) {
-      const cat = menuData.find(c => c.id === catId);
-      if (!cat) return;
-      cat.items.push({ id: 'i-' + Date.now(), name: 'Yeni Ürün', price: 0, is_active: true });
-      saveMenuLocal();
-      renderMenuEditor();
-    }
-    function updateMenuItem(catId, itemId, field, value) {
-      const cat = menuData.find(c => c.id === catId);
-      const it = cat?.items.find(x => x.id === itemId);
-      if (!it) return;
-      it[field] = value;
-      saveMenuLocal();
-    }
-    function deleteMenuItem(catId, itemId) {
-      const cat = menuData.find(c => c.id === catId);
-      if (!cat) return;
-      cat.items = cat.items.filter(x => x.id !== itemId);
-      saveMenuLocal();
-      renderMenuEditor();
-    }
-
-    function renderActiveMatrix() {
-      document.getElementById('activeMatrix').innerHTML = menuData.map(cat => `
-        <div class="matrix-col">
-          <h4><span>${cat.name}</span><small style="color:var(--muted);">${(cat.items || []).length}</small></h4>
-          ${(cat.items || []).map(it => `
-            <label class="check-row">
-              <input type="checkbox" ${it.is_active !== false ? 'checked' : ''} onchange="toggleItemActive('${cat.id}','${it.id}',this.checked)" />
-              <span>${it.name}</span>
-            </label>
-          `).join('')}
-        </div>
-      `).join('');
-    }
-    function toggleItemActive(catId, itemId, checked) { updateMenuItem(catId, itemId, 'is_active', checked); }
-    function setAllItemsActive(val) {
-      menuData.forEach(c => (c.items || []).forEach(i => { i.is_active = val; }));
-      saveMenuLocal();
-      renderActiveMatrix();
-    }
-
-    async function syncMenuToSupabase() {
-      if (!sb) { alert('Yerel kayıt güncel. Supabase bağlantısı yok.'); return; }
-      try {
-        for (let idx = 0; idx < menuData.length; idx++) {
-          const cat = menuData[idx];
-          await sb.from('menu_categories').upsert({ id: cat.id, tenant_slug: TENANT, name: cat.name, sort_order: idx });
-          for (const it of (cat.items || [])) {
-            await sb.from('menu_items').upsert({
-              id: it.id, tenant_slug: TENANT, category_id: cat.id,
-              name: it.name, price: Number(it.price || 0), is_active: it.is_active !== false
-            });
-          }
-        }
-        alert('Menü Supabase ile eşitlendi.');
-      } catch (e) {
-        alert('Menü yerel tarayıcıya kaydedildi (Supabase menu_categories/menu_items tabloları henüz yoksa sorun değil).');
-      }
-    }
-
-    function renderClosed() {
-      const closed = orders.filter(o => o.is_paid || o.status === 'kapatildi');
-      document.getElementById('closedList').innerHTML = closed.length ? closed.map(o => `
-        <div class="item-row">
-          <div><strong>${o.location_label}</strong><small>${o.payment_method || o.status} • ${new Date(o.created_at).toLocaleString('tr-TR')}</small></div>
-          <b>${fmt(o.total_amount)}</b>
-        </div>
-      `).join('') : '<div style="color:var(--muted);font-size:13px;">Henüz kapatılan adisyon yok.</div>';
-    }
-
-    function openTableEditor() { renderTableEditorList(); document.getElementById('tableEditorModal').classList.add('show'); }
-    function renderTableEditorList() {
-      document.getElementById('tableEditorList').innerHTML = venueTables.map((t, i) => `
-        <div class="item-row">
-          <span><b>${t.name}</b> <small>(${t.zone})</small></span>
-          <button class="btn" style="padding:3px 8px;color:var(--danger);" onclick="removeVenueTable(${i})">Sil</button>
-        </div>
-      `).join('');
-    }
-    function addVenueTable() {
-      const name = document.getElementById('newTableName').value.trim();
-      const zone = document.getElementById('newTableZone').value;
-      if (!name) return;
-      venueTables.push({ name, zone });
-      localStorage.setItem('vb_tables', JSON.stringify(venueTables));
-      document.getElementById('newTableName').value = '';
-      renderTableEditorList(); renderTables();
-    }
-    function removeVenueTable(i) {
-      venueTables.splice(i, 1);
-      localStorage.setItem('vb_tables', JSON.stringify(venueTables));
-      renderTableEditorList(); renderTables();
-    }
-    function resetDefaultTables() {
-      venueTables = [...DEFAULT_TABLES];
-      localStorage.setItem('vb_tables', JSON.stringify(venueTables));
-      renderTableEditorList(); renderTables();
-    }
-
-    function openMoveModal() {
-      const openOrders = orders.filter(o => !o.is_paid && o.status !== 'kapatildi' && o.status !== 'iptal');
-      if (!openOrders.length) { alert('Taşınacak açık adisyon yok.'); return; }
-      document.getElementById('moveFrom').innerHTML = openOrders.map(o => `<option value="${o.id}">${o.location_label} (${fmt(o.total_amount)})</option>`).join('');
-      document.getElementById('moveTo').innerHTML = venueTables.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
-      document.getElementById('moveModal').classList.add('show');
-    }
-    async function submitMoveOrder() {
-      const fromId = document.getElementById('moveFrom').value;
-      const toName = document.getElementById('moveTo').value;
-      const target = getOpenOrderForTable(toName);
-      if (!target) {
-        await sb.from('orders').update({ location_label: toName }).eq('id', fromId);
-      } else if (target.id !== fromId) {
-        await sb.from('order_items').update({ order_id: target.id }).eq('order_id', fromId);
-        await sb.from('orders').update({ status: 'kapatildi' }).eq('id', fromId);
-        await recalcOrderTotal(target.id);
-      }
-      closeModal('moveModal');
-      await loadOrders();
-    }
-
-    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
-
-    renderZones();
-    renderTables();
-    initSupabase();
-  </script>
-</body>
-</html>
+      pendingSyncCount
