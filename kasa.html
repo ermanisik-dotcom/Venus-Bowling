@@ -28,12 +28,8 @@
     body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; }
 
     .sidebar {
-      width: 205px;
-      background: var(--sidebar);
-      color: #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
+      width: 205px; background: var(--sidebar); color: #e2e8f0;
+      display: flex; flex-direction: column; flex-shrink: 0;
     }
     .brand { padding: 15px 14px; font-weight: 700; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .brand small { display: block; font-weight: 400; font-size: 11px; color: #94a3b8; margin-top: 3px; }
@@ -297,6 +293,7 @@
           <input id="newCatName" placeholder="Yeni kategori adı (örn: Özsüt Kampanyaları, İçecekler)" />
           <button class="btn success" onclick="addCategory()">+ Kategori Ekle</button>
           <button class="btn teal" onclick="showView('active-items')">☑️ Aktif Ürünleri Yönet</button>
+          <button class="btn warn" onclick="resetDefaultMenu()">Varsayılan Menüyü Yükle</button>
           <button class="btn" onclick="syncMenuToSupabase()">☁️ Supabase'e Eşitle</button>
         </div>
         <div id="menuEditorContainer"></div>
@@ -376,6 +373,7 @@
 
   <script>
     const TENANT = 'venus-bowling';
+    const MENU_VERSION = 'vb_menu_v2026_12_28';
     const ZONES = ['Tümü', 'Açık', 'İç Masa', 'Balkon', 'Bowling', 'Bilardo', 'Playstation', 'Yemeksepeti'];
 
     const DEFAULT_TABLES = [
@@ -389,27 +387,186 @@
     ];
 
     const DEFAULT_MENU = [
-      { id: 'cat-fav', name: 'Favori Ürünler', items: [
-        { id: 'i-su', name: 'Su', price: 25, is_active: true },
-        { id: 'i-cay', name: 'Bardak Çay', price: 40, is_active: true },
-        { id: 'i-tk', name: 'Türk Kahvesi', price: 100, is_active: true }
-      ]},
-      { id: 'cat-bowl', name: 'BOWLING', items: [
-        { id: 'i-b1', name: 'Bowling (Kişi Başı)', price: 200, is_active: true },
-        { id: 'i-b2', name: '1 Kişi İlave', price: 150, is_active: true }
-      ]},
-      { id: 'cat-bil', name: 'BİLARDO', items: [
-        { id: 'i-bil1', name: 'Bilardo Açılış', price: 180, is_active: true },
-        { id: 'i-bil2', name: 'Bilardo Eldiven', price: 60, is_active: true }
-      ]},
-      { id: 'cat-ps', name: 'PLAYSTATION', items: [
-        { id: 'i-ps1', name: 'Playstation Açılış', price: 160, is_active: true }
-      ]},
-      { id: 'cat-ozsut', name: 'Özsüt Kampanyaları', items: [
-        { id: 'i-oz1', name: 'Özsüt Fırın Sütlaç + Türk Kahvesi', price: 350, is_active: true },
-        { id: 'i-oz2', name: 'Özsüt Sufle + Türk Kahvesi', price: 400, is_active: true }
-      ]}
+      {
+        id: 'cat-fav', name: 'Favori Ürünler',
+        items: [
+          { id: 'i-su', name: 'Pınar Su', price: 25, is_active: true },
+          { id: 'i-cay', name: 'Bardak Çay', price: 40, is_active: true },
+          { id: 'i-tk', name: 'Türk Kahvesi', price: 100, is_active: true },
+          { id: 'i-bowl1', name: 'Bowling (Kişi Başı)', price: 200, is_active: true },
+          { id: 'i-bil1', name: 'Bilardo Açılış', price: 180, is_active: true },
+          { id: 'i-ps1', name: 'Playstation Açılış', price: 160, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-penne', name: 'PENNELER',
+        items: [
+          { id: 'p-1', name: 'Tavuklu Penne', price: 290, is_active: true },
+          { id: 'p-2', name: 'Tavuklu Sebzeli', price: 320, is_active: true },
+          { id: 'p-3', name: 'Sebzeli', price: 260, is_active: true },
+          { id: 'p-4', name: 'Kremalı', price: 230, is_active: true },
+          { id: 'p-5', name: 'Köri Soslu (Makarna)', price: 230, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-tavuk', name: 'TAVUK MENÜ',
+        items: [
+          { id: 't-1', name: 'Barbekü Soslu', price: 320, is_active: true },
+          { id: 't-2', name: 'Köri Soslu (Tavuk Menü)', price: 320, is_active: true },
+          { id: 't-3', name: 'Çıtır Tavuklu', price: 320, is_active: true },
+          { id: 't-4', name: 'Kekik Soslu', price: 320, is_active: true },
+          { id: 't-5', name: 'Tavuk Sote', price: 320, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-aperatif', name: 'APERATİFLER',
+        items: [
+          { id: 'a-1', name: 'Hamburger Menü', price: 400, is_active: true },
+          { id: 'a-2', name: 'Cheeseburger Menü', price: 410, is_active: true },
+          { id: 'a-3', name: 'Acılı Venüs Burger', price: 430, is_active: true },
+          { id: 'a-4', name: 'Tire Tost Menü', price: 300, is_active: true },
+          { id: 'a-5', name: 'Karışık Tost Menü', price: 330, is_active: true },
+          { id: 'a-6', name: 'Çıtır Tavuk', price: 320, is_active: true },
+          { id: 'a-7', name: 'Tire Tostu', price: 180, is_active: true },
+          { id: 'a-8', name: 'Kaşarlı Sucuklu Tire Tostu', price: 220, is_active: true },
+          { id: 'a-9', name: 'Menemen', price: 200, is_active: true },
+          { id: 'a-10', name: 'Sucuklu Yumurta', price: 190, is_active: true },
+          { id: 'a-11', name: 'Cips (300 gr)', price: 150, is_active: true },
+          { id: 'a-12', name: 'Mantı (250 gr mantı + 150 gr kase yoğurdu)', price: 300, is_active: true },
+          { id: 'a-13', name: 'Sigara Böreği (8 adet)', price: 150, is_active: true },
+          { id: 'a-14', name: 'Tire Şiş Köfte', price: 450, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-izgara', name: 'IZGARALAR',
+        items: [
+          { id: 'iz-1', name: 'Saç Kavurma', price: 500, is_active: true },
+          { id: 'iz-2', name: 'Izgara Köfte', price: 480, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-salata', name: 'SALATALAR',
+        items: [
+          { id: 's-1', name: 'Akdeniz Salata', price: 240, is_active: true },
+          { id: 's-2', name: 'Ton Balıklı Salata', price: 300, is_active: true },
+          { id: 's-3', name: 'Tavuklu Salata', price: 300, is_active: true },
+          { id: 's-4', name: 'Kızarmış Hellim Peynirli Salata', price: 280, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-soguk', name: 'SOĞUK İÇECEKLER',
+        items: [
+          { id: 'sg-1', name: 'Pınar Su', price: 25, is_active: true },
+          { id: 'sg-2', name: 'Soda', price: 50, is_active: true },
+          { id: 'sg-3', name: 'Meyveli Soda', price: 60, is_active: true },
+          { id: 'sg-4', name: 'İtalyan Soda', price: 60, is_active: true },
+          { id: 'sg-5', name: 'Cola - Fanta - Sprite', price: 90, is_active: true },
+          { id: 'sg-6', name: 'Churchill', price: 100, is_active: true },
+          { id: 'sg-7', name: 'Fuse Tea', price: 90, is_active: true },
+          { id: 'sg-8', name: 'Smoothie', price: 150, is_active: true },
+          { id: 'sg-9', name: 'Cappy Meyve Suyu', price: 90, is_active: true },
+          { id: 'sg-10', name: 'Ev Yapımı Limonata', price: 130, is_active: true },
+          { id: 'sg-11', name: 'Portakal Suyu', price: 120, is_active: true },
+          { id: 'sg-12', name: 'Muzlu Süt', price: 100, is_active: true },
+          { id: 'sg-13', name: 'Burn Enerji', price: 90, is_active: true },
+          { id: 'sg-14', name: 'Monster Enerji', price: 100, is_active: true },
+          { id: 'sg-15', name: 'Cool Lime', price: 120, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-frappe', name: 'FRAPPE',
+        items: [
+          { id: 'fr-1', name: 'Frappe Çikolata', price: 150, is_active: true },
+          { id: 'fr-2', name: 'Frappe Beyaz Çikolata', price: 150, is_active: true },
+          { id: 'fr-3', name: 'Frappe Karamel', price: 150, is_active: true },
+          { id: 'fr-4', name: 'Frappe Fındık', price: 150, is_active: true },
+          { id: 'fr-5', name: 'Frappe Cookie', price: 150, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-frozen', name: 'FROZEN',
+        items: [
+          { id: 'fz-1', name: 'Frozen Çilek', price: 150, is_active: true },
+          { id: 'fz-2', name: 'Frozen Muz', price: 150, is_active: true },
+          { id: 'fz-3', name: 'Frozen Kavun', price: 150, is_active: true },
+          { id: 'fz-4', name: 'Frozen Nane Limon', price: 150, is_active: true },
+          { id: 'fz-5', name: 'Frozen Karpuz', price: 150, is_active: true },
+          { id: 'fz-6', name: 'Frozen Şeftali', price: 150, is_active: true },
+          { id: 'fz-7', name: 'Frozen Mango', price: 150, is_active: true },
+          { id: 'fz-8', name: 'Frozen Çarkıfelek', price: 150, is_active: true },
+          { id: 'fz-9', name: 'Frozen Karpuz Çilek', price: 150, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-milkshake', name: 'MILKSHAKE',
+        items: [
+          { id: 'ms-1', name: 'Milkshake Çikolata', price: 150, is_active: true },
+          { id: 'ms-2', name: 'Milkshake Çilek', price: 150, is_active: true },
+          { id: 'ms-3', name: 'Milkshake Muz', price: 150, is_active: true },
+          { id: 'ms-4', name: 'Milkshake Vanilya', price: 150, is_active: true },
+          { id: 'ms-5', name: 'Milkshake Karamel', price: 150, is_active: true },
+          { id: 'ms-6', name: 'Milkshake Oreo', price: 150, is_active: true },
+          { id: 'ms-7', name: 'Milkshake Mango', price: 150, is_active: true },
+          { id: 'ms-8', name: 'Milkshake Şeftali', price: 150, is_active: true },
+          { id: 'ms-9', name: 'Milkshake Bisküvili', price: 150, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-bubble', name: 'BUBBLE TEA',
+        items: [
+          { id: 'bt-1', name: 'Bubble Tea Mango', price: 150, is_active: true },
+          { id: 'bt-2', name: 'Bubble Tea Çilek', price: 150, is_active: true },
+          { id: 'bt-3', name: 'Bubble Tea Karamel Mocha', price: 170, is_active: true },
+          { id: 'bt-4', name: 'Bubble Tea Çikolata Mocha', price: 170, is_active: true },
+          { id: 'bt-5', name: 'Bubble Tea Yeşil Elma', price: 150, is_active: true },
+          { id: 'bt-6', name: 'Bubble Tea Kırmızı Üzüm', price: 150, is_active: true },
+          { id: 'bt-7', name: 'Bubble Tea Blue Berry (Böğürtlen)', price: 150, is_active: true },
+          { id: 'bt-8', name: 'Bubble Tea Galaxy', price: 170, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-sicak', name: 'SICAK İÇECEKLER',
+        items: [
+          { id: 'si-1', name: 'Bardak Çay', price: 40, is_active: true },
+          { id: 'si-2', name: 'Fincan Çay', price: 60, is_active: true },
+          { id: 'si-3', name: 'Bitki Çayı (French Press)', price: 100, is_active: true },
+          { id: 'si-4', name: 'Türk Kahvesi', price: 100, is_active: true },
+          { id: 'si-5', name: 'Osmanlı Kahvesi', price: 100, is_active: true },
+          { id: 'si-6', name: 'Damla Sakızlı Kahve', price: 100, is_active: true },
+          { id: 'si-7', name: 'Sahlep', price: 130, is_active: true },
+          { id: 'si-8', name: 'Sıcak Çikolata', price: 130, is_active: true },
+          { id: 'si-9', name: 'Nescafe', price: 100, is_active: true },
+          { id: 'si-10', name: 'Sütlü Nescafe', price: 120, is_active: true },
+          { id: 'si-11', name: 'Espresso', price: 100, is_active: true },
+          { id: 'si-12', name: 'Cafe Latte', price: 120, is_active: true },
+          { id: 'si-13', name: 'Ice Latte', price: 130, is_active: true },
+          { id: 'si-14', name: 'Americano', price: 100, is_active: true },
+          { id: 'si-15', name: 'Ice Americano', price: 110, is_active: true },
+          { id: 'si-16', name: 'Cappuccino', price: 120, is_active: true },
+          { id: 'si-17', name: 'W. Cho Mocha', price: 130, is_active: true },
+          { id: 'si-18', name: 'Mocha', price: 130, is_active: true },
+          { id: 'si-19', name: 'Ice Mocha', price: 130, is_active: true },
+          { id: 'si-20', name: 'Karamel Mocha', price: 130, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-waffle', name: 'WAFFLE - FONDÜ',
+        items: [
+          { id: 'wf-1', name: 'Venüs Waffle', price: 0, is_active: false },
+          { id: 'wf-2', name: 'Venüs Fondü', price: 280, is_active: true }
+        ]
+      }
     ];
+
+    function loadInitialMenu() {
+      const savedVersion = localStorage.getItem('vb_menu_version');
+      if (savedVersion !== MENU_VERSION) {
+        localStorage.setItem('vb_menu_version', MENU_VERSION);
+        localStorage.setItem('vb_menu', JSON.stringify(DEFAULT_MENU));
+        return JSON.parse(JSON.stringify(DEFAULT_MENU));
+      }
+      return JSON.parse(localStorage.getItem('vb_menu') || 'null') || JSON.parse(JSON.stringify(DEFAULT_MENU));
+    }
 
     let sb = null;
     let realtimeChannel = null;
@@ -417,11 +574,11 @@
     let pendingSyncCount = 0;
     let menuDirty = true;
     let venueTables = JSON.parse(localStorage.getItem('vb_tables') || 'null') || DEFAULT_TABLES;
-    let menuData = JSON.parse(localStorage.getItem('vb_menu') || 'null') || DEFAULT_MENU;
+    let menuData = loadInitialMenu();
     let orders = [];
     let activeZone = 'Tümü';
     let selectedTableName = null;
-    let openCatIds = new Set(['cat-fav', 'cat-bowl']);
+    let openCatIds = new Set(['cat-fav', 'cat-penne', 'cat-soguk']);
     let padBuffer = '';
 
     const TITLES = {
@@ -434,7 +591,11 @@
     };
 
     const fmt = (n) => Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
-    const saveMenuLocal = () => { localStorage.setItem('vb_menu', JSON.stringify(menuData)); menuDirty = true; };
+    const saveMenuLocal = () => {
+      localStorage.setItem('vb_menu', JSON.stringify(menuData));
+      localStorage.setItem('vb_menu_version', MENU_VERSION);
+      menuDirty = true;
+    };
     const tempId = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
     function setStatus(text, type = '') {
@@ -481,7 +642,7 @@
       } catch (e) { setStatus('Hata: ' + e.message, 'err'); }
     }
 
-    function scheduleRealtimeReload(delayMs = 300) {
+    function scheduleRealtimeReload(delayMs = 280) {
       if (pendingSyncCount > 0) return;
       clearTimeout(realtimeTimer);
       realtimeTimer = setTimeout(() => { if (pendingSyncCount === 0) loadOrders(); }, delayMs);
@@ -490,8 +651,8 @@
     function subscribeRealtime() {
       if (!sb) return;
       realtimeChannel = sb.channel('vb-pos-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => scheduleRealtimeReload(300))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'order_items' }, () => scheduleRealtimeReload(300))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => scheduleRealtimeReload(280))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'order_items' }, () => scheduleRealtimeReload(280))
         .subscribe((st) => {
           if (st === 'SUBSCRIBED') setStatus('● Canlı Bağlı (Supabase)', 'ok');
           else if (st === 'CHANNEL_ERROR') setStatus('Bağlı (yenileme modu)', 'err');
@@ -808,6 +969,13 @@
           </table>
         </div>
       `).join('');
+    }
+
+    function resetDefaultMenu() {
+      if (!confirm('Varsayılan Venüs Bowling menüsü yüklensin mi?')) return;
+      menuData = JSON.parse(JSON.stringify(DEFAULT_MENU));
+      saveMenuLocal();
+      renderMenuEditor();
     }
 
     function addCategory() {
