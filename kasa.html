@@ -110,13 +110,7 @@
     .btn.danger { background: var(--close-btn); border-color: var(--close-btn); color: #fff; }
 
     /* Tuş Basma Renk & Hareket Efekti */
-    .pad-key,
-    .pad-pay,
-    .pad-close,
-    .btn,
-    .waiter-cat-btn,
-    .waiter-prod-btn,
-    .table-card {
+    .pad-key, .pad-pay, .pad-close, .btn, .waiter-cat-btn, .waiter-prod-btn, .table-card {
       transition: transform 0.08s ease, background-color 0.12s ease, box-shadow 0.12s ease;
     }
     .pad-key:active, .pad-key.is-pressed {
@@ -136,7 +130,7 @@
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
     }
 
-    /* Masa Taşıma Barı (Garson & Kasa ortak) */
+    /* Masa Taşıma Barı */
     .move-bar {
       display: none; flex-direction: column; gap: 8px;
       padding: 10px 14px; background: #d8dce0; border-bottom: 1px solid var(--border); flex-shrink: 0;
@@ -156,7 +150,7 @@
     .move-submit-btn { background: #149ec9; border: 0; color: #ffffff; padding: 9px 20px; border-radius: 2px; font-size: 14px; font-weight: 500; cursor: pointer; }
     .move-submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Masalar (Sabit 5 sütun, 114px kart boyutu) */
+    /* Masalar */
     .tables-topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-shrink: 0; }
     .page-h1 { font-size: 32px; font-weight: 400; color: #22282d; line-height: 1.15; }
     .page-sub { font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 3px; }
@@ -185,7 +179,7 @@
     .table-card.open .table-name, .table-card.waiting .table-name { color: #ffffff; font-weight: 500; }
     .table-sub { font-size: 13px; font-weight: 500; margin-top: 6px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
-    /* Kasa / Adisyon Birleşik Ekran */
+    /* Kasa / Adisyon */
     .pos-workspace { display: grid; grid-template-columns: 1.04fr 1fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
     .ticket-col { display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
     .ticket-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
@@ -243,7 +237,7 @@
     .pad-pay:hover { background: var(--pay-btn-hover); }
     .pad-close { background: var(--close-btn); border: 0; border-radius: 2px; color: #fff; font-size: 18px; font-weight: 400; cursor: pointer; grid-column: 4; grid-row: span 2; }
 
-    /* Garson & Hızlı Sipariş 3 Sütunlu Menü */
+    /* Garson & Hızlı Sipariş */
     .waiter-workspace { display: grid; grid-template-columns: minmax(320px, 0.92fr) minmax(220px, 0.56fr) minmax(280px, 0.88fr); gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
     .waiter-ticket-col { display: flex; flex-direction: column; min-height: 0; }
     .waiter-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
@@ -273,11 +267,16 @@
     .order-items-list { display: flex; flex-direction: column; gap: 6px; min-height: 54px; font-size: 15px; font-weight: 400; color: #2b333a; }
     .order-ready-btn { width: 84px; height: 38px; border: 0; border-radius: 2px; background: var(--print-btn); color: #22282d; font-size: 14px; font-weight: 400; cursor: pointer; }
 
-    /* Gün, Raporlar & Cari */
-    .day-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .day-kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 2px; padding: 14px 16px; }
-    .day-kpi-label { font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .day-kpi-val { font-size: 26px; font-weight: 400; color: var(--text); margin-top: 6px; font-variant-numeric: tabular-nums; }
+    /* Gün Ekranı Kartları */
+    .day-summary-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-top: 10px; }
+    .day-box-red { background: #ec6864; color: #ffffff; border-radius: 2px; padding: 20px 22px; min-height: 185px; display: flex; flex-direction: column; justify-content: space-between; }
+    .day-box-green { background: #43ab67; color: #ffffff; border-radius: 2px; padding: 20px 22px; min-height: 185px; display: flex; flex-direction: column; justify-content: space-between; }
+    .day-box-amount { font-size: 30px; font-weight: 400; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .day-box-sub { font-size: 14px; opacity: 0.95; margin-top: 4px; }
+    .day-box-foot { font-size: 13.5px; text-align: right; line-height: 1.45; font-variant-numeric: tabular-nums; }
+    .day-alert-pink { background: #f9d9d9; border-radius: 2px; padding: 34px 18px; text-align: center; color: #6e5a5a; font-size: 14px; margin-top: 10px; }
+    .day-alert-icon { display: inline-flex; width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid #b55454; color: #b55454; align-items: center; justify-content: center; font-size: 13px; margin-bottom: 8px; }
+
     .section-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .filter-select, .text-input { padding: 7px 10px; border: 1px solid var(--border); border-radius: 2px; background: #fff; font-size: 14px; font-weight: 400; color: var(--text); }
 
@@ -310,7 +309,7 @@
       .amount-big { font-size: 38px; }
       .pad-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; }
       .pad-pay, .pad-close { grid-column: span 3; grid-row: auto; min-height: 48px; }
-      .day-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .day-summary-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 102px; }
@@ -373,7 +372,7 @@
     </aside>
 
     <main class="main">
-      <!-- MASALAR (Garson / Kasa) -->
+      <!-- MASALAR -->
       <section id="view-tables" class="view active">
         <div class="tables-topbar">
           <div>
@@ -525,31 +524,47 @@
 
       <!-- GÜN -->
       <section id="view-day" class="view">
-        <div class="section-toolbar">
-          <div class="page-h1">Gün</div>
-          <div class="form-row">
-            <button class="btn" onclick="loadOrders()">Yenile</button>
-            <button class="btn danger" onclick="closeDayPrompt()">Gün Sonu Kapat</button>
+        <div class="card" style="padding:14px 18px 22px;">
+          <div id="dayTabs" style="display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap;">
+            <button class="tab active" data-daytab="summary" onclick="setDayTab('summary')">Özet</button>
+            <button class="tab" data-daytab="expenses" onclick="setDayTab('expenses')">Harcamalar</button>
+            <button class="tab" data-daytab="orders" onclick="setDayTab('orders')">Adisyonlar</button>
+            <button class="tab" data-daytab="payments" onclick="setDayTab('payments')">Ödemeler</button>
+            <button class="tab" data-daytab="products" onclick="setDayTab('products')">Ürün Raporu</button>
+            <button class="tab" data-daytab="staff" onclick="setDayTab('staff')">Personel Raporu</button>
           </div>
+          <div id="dayWrap"></div>
         </div>
-        <div id="dayWrap"></div>
       </section>
 
       <!-- RAPORLAR -->
       <section id="view-reports" class="view">
-        <div class="section-toolbar">
-          <div class="page-h1">Raporlar</div>
-          <div class="form-row">
-            <select id="reportMethodFilter" class="filter-select" onchange="renderReports()">
-              <option value="ALL">Tüm Ödemeler</option>
-              <option value="Nakit">Nakit</option>
-              <option value="Kredi Kartı">Kredi Kartı</option>
-              <option value="Diğer">Diğer</option>
-            </select>
-            <button class="btn success" onclick="exportCsv()">⬇ CSV</button>
+        <div class="card" style="padding:18px 20px;">
+          <div class="section-toolbar" style="border-bottom:0;padding-bottom:6px;margin-bottom:4px;">
+            <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+              <span class="page-h1" style="font-size:28px;">Satışlar</span>
+              <span id="reportsDayHint" class="page-sub" style="margin-top:0;">Tüm günler gösteriliyor (güne tıklayarak filtrele)</span>
+            </div>
+            <div class="form-row">
+              <button id="clearReportDaysBtn" class="btn" style="display:none;" onclick="clearSelectedReportDays()">Filtreyi Temizle</button>
+              <button class="btn success" onclick="exportSalesCsv()">⬇ İndir</button>
+            </div>
           </div>
+          <div id="salesReportWrap" style="overflow-x:auto;"></div>
         </div>
-        <div class="card" style="padding:0;"><div id="reportsWrap"></div></div>
+
+        <div class="card" style="padding:18px 20px;">
+          <div class="section-toolbar" style="border-bottom:0;padding-bottom:6px;margin-bottom:4px;">
+            <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+              <span class="page-h1" style="font-size:28px;">Ürün raporu</span>
+              <span id="productReportScope" class="page-sub" style="margin-top:0;">Tüm günler</span>
+            </div>
+            <div class="form-row">
+              <button class="btn success" onclick="exportProductCsv()">⬇ İndir</button>
+            </div>
+          </div>
+          <div id="productReportWrap" style="overflow-x:auto;"></div>
+        </div>
       </section>
 
       <!-- CARİ HESAPLAR -->
@@ -661,6 +676,12 @@
     localStorage.setItem('vb_device_id', deviceId);
     let devices = loadJson('vb_devices', [{ id: deviceId, platform: 'Bilgisayar', allowed: true }]);
 
+    let activeDayTab = 'summary';
+    let dayExpenses = loadJson('vb_day_expenses', []);
+    let dayOpenedAt = localStorage.getItem('vb_day_opened_at') || new Date().toISOString();
+    let selectedReportDayKeys = new Set();
+    let productSortDir = 'desc';
+
     const toggleConfigBar = () => configBar.classList.toggle('show');
     const toggleSettingsSub = () => settingsSub.classList.toggle('open');
     const openDrawer = () => { sidebar.classList.add('open'); drawerBackdrop.classList.add('show'); };
@@ -754,7 +775,7 @@
         saveJson('vb_orders', orders);
       }
       connStatus.textContent = 'Canlı'; connStatus.className = 'status-pill ok';
-      renderTables(); renderCashier(); renderWaiter(); renderQuickOrder(); renderOrders(); renderDay();
+      renderTables(); renderCashier(); renderWaiter(); renderQuickOrder(); renderOrders(); renderDay(); renderReports();
     }
 
     const getOpenOrder = (name) => orders.find(o => o.location_label === name && !o.is_paid && o.status !== 'kapatildi');
@@ -1011,13 +1032,9 @@
         const bulkSelectedAmt = bulkModeEnabled ? getBulkSelectedAmount(o, selectedTableName) : 0;
 
         let amt = 0;
-        if (padBuffer) {
-          amt = Math.min(rem, round2(Number(padBuffer || 0)));
-        } else if (bulkModeEnabled && bulkSelectedAmt > 0) {
-          amt = Math.min(rem, bulkSelectedAmt);
-        } else {
-          amt = rem;
-        }
+        if (padBuffer) amt = Math.min(rem, round2(Number(padBuffer || 0)));
+        else if (bulkModeEnabled && bulkSelectedAmt > 0) amt = Math.min(rem, bulkSelectedAmt);
+        else amt = rem;
         if (amt <= 0) return;
 
         o.payment_method = method;
@@ -1092,22 +1109,185 @@
       ordersWrap.innerHTML = list.length ? list.map((o, i) => `<article class="order-card"><div class="order-card-head"><div class="order-table-name">${o.location_label||'Masa'}</div><span class="order-code-badge">${getOrderCode(o,i)}</span></div><div class="order-items-list">${(o.order_items||[]).filter(it=>!it.is_cancelled).map(it=>`<div>• ${it.product_name}${Number(it.qty||1)>1?` x${it.qty}`:''}</div>`).join('')||'<div style="color:#6c757d;">• Kalem yok</div>'}</div><div><button class="order-ready-btn" onclick="markOrderReady('${o.id}')">${o.status==='hazir'?'Hazır ✓':'Hazır'}</button></div></article>`).join('') : '<div class="card" style="grid-column:1/-1;color:#6c757d;">Bekleyen sipariş bulunmuyor.</div>';
     }
 
+    /* GÜN */
+    function setDayTab(tab) {
+      activeDayTab = tab;
+      document.querySelectorAll('#dayTabs .tab').forEach(b => b.classList.toggle('active', b.dataset.daytab === tab));
+      renderDay();
+    }
+    function addDayExpense() {
+      const titleEl = document.getElementById('expTitle');
+      const amtEl = document.getElementById('expAmount');
+      const title = (titleEl?.value || '').trim();
+      const amount = round2(amtEl?.value || 0);
+      if (!title || amount <= 0) return;
+      dayExpenses.unshift({ id: 'exp-' + Date.now(), title, amount, created_at: new Date().toISOString() });
+      saveJson('vb_day_expenses', dayExpenses);
+      titleEl.value = ''; amtEl.value = '';
+      renderDay();
+    }
+    function deleteDayExpense(id) {
+      dayExpenses = dayExpenses.filter(e => e.id !== id);
+      saveJson('vb_day_expenses', dayExpenses);
+      renderDay();
+    }
     function renderDay() {
-      const open = orders.filter(o => !o.is_paid && o.status !== 'kapatildi');
-      const paid = orders.filter(o => o.is_paid);
-      const sumBy = (m) => paid.filter(o => o.payment_method === m).reduce((s,o) => s + Number(o.paid_amount || o.total_amount || 0), 0);
-      dayWrap.innerHTML = `<div class="day-kpi-grid"><div class="day-kpi-card"><div class="day-kpi-label">Açık Adisyon</div><div class="day-kpi-val">${fmt(open.reduce((s,o)=>s+Math.max(0,Number(o.total_amount||0)-Number(o.paid_amount||0)),0))}</div></div><div class="day-kpi-card"><div class="day-kpi-label">Nakit</div><div class="day-kpi-val">${fmt(sumBy('Nakit'))}</div></div><div class="day-kpi-card"><div class="day-kpi-label">Kredi Kartı</div><div class="day-kpi-val">${fmt(sumBy('Kredi Kartı'))}</div></div><div class="day-kpi-card"><div class="day-kpi-label">Toplam Satış</div><div class="day-kpi-val">${fmt(paid.reduce((s,o)=>s+Number(o.paid_amount || o.total_amount || 0),0))}</div></div></div>`;
+      const wrap = document.getElementById('dayWrap'); if (!wrap) return;
+      const openOrders = orders.filter(o => !o.is_paid && o.status !== 'kapatildi');
+      const paidOrders = orders.filter(o => o.is_paid || Number(o.paid_amount || 0) > 0);
+      const totalOrdersCount = orders.filter(o => o.status !== 'kapatildi').length;
+
+      const openAmount = round2(openOrders.reduce((s, o) => s + Math.max(0, round2(Number(o.total_amount || 0) - Number(o.paid_amount || 0) - Number(orderDiscounts[o.location_label] || 0))), 0));
+      const sumBy = (fn) => round2(paidOrders.filter(fn).reduce((s, o) => s + Number(o.paid_amount || o.total_amount || 0), 0));
+      const cashTotal = sumBy(o => (o.payment_method || '').toLowerCase().includes('nakit'));
+      const cardTotal = sumBy(o => (o.payment_method || '').toLowerCase().includes('kart') || (o.payment_method || '').toLowerCase().includes('kredi'));
+      const accountTotal = sumBy(o => (o.payment_method || '').toLowerCase().includes('cari'));
+      const otherTotal = round2(Math.max(0, sumBy(() => true) - cashTotal - cardTotal - accountTotal));
+      const salesTotal = round2(cashTotal + cardTotal + accountTotal + otherTotal);
+
+      const openedText = new Date(dayOpenedAt).toLocaleString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+      const sinceText = new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' }) + " 00:07'den beri";
+
+      if (activeDayTab === 'summary') {
+        const dayCloseBox = openOrders.length > 0
+          ? `<div class="day-alert-pink"><div class="day-alert-icon">!</div><div>Açık adisyonlar bulunduğu için gün sonu yapamazsınız.</div></div>`
+          : `<div class="card" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;"><span>Açık adisyon bulunmuyor. Gün sonu alabilirsiniz.</span><button class="btn danger" onclick="closeDayPrompt()">Gün Sonu Kapat</button></div>`;
+        wrap.innerHTML = `
+          <div class="page-h1" style="font-size:26px;">Gün özeti</div>
+          <div class="page-sub" style="margin-bottom:8px;">Açılış: ${openedText}</div>
+          <div class="day-summary-grid">
+            <div class="day-box-red"><div><div class="day-box-amount">${fmt(openAmount)}</div><div class="day-box-sub">Masalarda açık adisyon</div></div><div class="day-box-foot">Açık: ${openOrders.length} adisyon</div></div>
+            <div class="day-box-green"><div><div class="day-box-amount">${fmt(salesTotal)}</div><div class="day-box-sub">Toplam satış</div></div><div class="day-box-foot">Nakit: ${fmt(cashTotal)}<br/>Kredi kartı: ${fmt(cardTotal)}<br/>Cariye aktarılan: ${fmt(accountTotal)}<br/>Diğer: ${fmt(otherTotal)}</div></div>
+          </div>
+          <div class="page-h1" style="font-size:26px;margin-top:26px;">Gün sonu</div>
+          <div class="page-sub">Toplam: ${totalOrdersCount} adisyon</div>
+          ${dayCloseBox}
+          <div class="page-h1" style="font-size:26px;margin-top:26px;">Cari alınan ödemeler</div>
+          <div class="page-sub" style="margin-bottom:10px;">${sinceText}</div>
+          <div style="color:#4b5563;font-size:14px;">Ödeme yok.</div>`;
+        return;
+      }
+      if (activeDayTab === 'expenses') {
+        const expSum = round2(dayExpenses.reduce((s, e) => s + Number(e.amount || 0), 0));
+        wrap.innerHTML = `<div class="form-row" style="margin-bottom:12px;"><input id="expTitle" class="text-input" placeholder="Harcama açıklaması" style="flex:1;min-width:200px;" /><input id="expAmount" class="text-input" type="number" step="0.01" placeholder="Tutar (TL)" style="width:140px;" /><button class="btn success" onclick="addDayExpense()">+ Ekle</button></div><table class="data-table"><thead><tr><th>Açıklama</th><th style="text-align:right;">Tutar</th><th style="width:90px;">İşlem</th></tr></thead><tbody>${dayExpenses.length?dayExpenses.map(e=>`<tr><td>${e.title}</td><td style="text-align:right;">${fmt(e.amount)}</td><td><button class="btn danger" onclick="deleteDayExpense('${e.id}')">Sil</button></td></tr>`).join(''):'<tr><td colspan="3" style="color:#6c757d;text-align:center;padding:20px;">Harcama kaydı yok.</td></tr>'}<tr><td style="font-weight:500;">Toplam</td><td style="text-align:right;font-weight:500;">${fmt(expSum)}</td><td></td></tr></tbody></table>`;
+        return;
+      }
+      if (activeDayTab === 'orders') {
+        wrap.innerHTML = `<table class="data-table"><thead><tr><th>Masa</th><th>Durum</th><th style="text-align:right;">Tutar</th></tr></thead><tbody>${orders.map(o=>`<tr><td>${o.location_label||'-'}</td><td><span class="status-tag ${o.is_paid?'paid':'open'}">${o.is_paid?'Ödendi':o.status}</span></td><td style="text-align:right;">${fmt(o.total_amount)}</td></tr>`).join('')}</tbody></table>`;
+        return;
+      }
+      if (activeDayTab === 'payments') {
+        wrap.innerHTML = `<table class="data-table"><thead><tr><th>Masa</th><th>Yöntem</th><th style="text-align:right;">Ödenen</th></tr></thead><tbody>${paidOrders.length?paidOrders.map(o=>`<tr><td>${o.location_label||'-'}</td><td>${o.payment_method||'-'}</td><td style="text-align:right;">${fmt(o.paid_amount||o.total_amount)}</td></tr>`).join(''):'<tr><td colspan="3" style="color:#6c757d;text-align:center;padding:20px;">Ödeme yok.</td></tr>'}</tbody></table>`;
+        return;
+      }
+      if (activeDayTab === 'products') {
+        const map = new Map();
+        orders.forEach(o => {
+          [...(o.paid_items || []), ...(o.order_items || [])].forEach(it => {
+            if (it.is_cancelled) return;
+            const k = it.product_name || 'Ürün';
+            if (!map.has(k)) map.set(k, { name: k, qty: 0, total: 0 });
+            const p = map.get(k); p.qty += Number(it.qty || 1);
+            p.total = round2(p.total + (it.is_comp ? 0 : Number(it.qty || 1) * Number(it.unit_price || 0)));
+          });
+        });
+        const list = Array.from(map.values()).sort((a, b) => b.total - a.total);
+        wrap.innerHTML = `<table class="data-table"><thead><tr><th>Ürün</th><th style="text-align:right;">Adet</th><th style="text-align:right;">Toplam</th></tr></thead><tbody>${list.length?list.map(p=>`<tr><td>${p.name}</td><td style="text-align:right;">${p.qty}</td><td style="text-align:right;">${fmt(p.total)}</td></tr>`).join(''):'<tr><td colspan="3" style="color:#6c757d;text-align:center;padding:20px;">Ürün satışı yok.</td></tr>'}</tbody></table>`;
+        return;
+      }
+      if (activeDayTab === 'staff') {
+        wrap.innerHTML = `<table class="data-table"><thead><tr><th>Personel</th><th>Rol</th><th style="text-align:right;">İşlemdeki Adisyon</th></tr></thead><tbody>${staffList.map(s=>`<tr><td>${s.name}</td><td>${s.role||'Personel'}</td><td style="text-align:right;">${orders.length}</td></tr>`).join('')}</tbody></table>`;
+      }
     }
+
+    /* RAPORLAR */
+    function getDayWindowKey(isoStr) {
+      const d = new Date(isoStr || Date.now());
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function formatDayRangeLines(dayKey) {
+      const [y, m, d] = dayKey.split('-').map(Number);
+      const start = new Date(y, m - 1, d, 11, 0);
+      const end = new Date(y, m - 1, d + 1, 0, 5);
+      const opts = { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+      return `${start.toLocaleString('tr-TR', opts).replace(',', '')}<br/>${end.toLocaleString('tr-TR', opts).replace(',', '')}`;
+    }
+    function buildDailySalesRows() {
+      const paidOrders = orders.filter(o => o.is_paid || Number(o.paid_amount || 0) > 0);
+      const map = new Map();
+      paidOrders.forEach(o => {
+        const key = getDayWindowKey(o.created_at);
+        if (!map.has(key)) map.set(key, { key, cash: 0, card: 0, other: 0, total: 0, expense: 0 });
+        const row = map.get(key);
+        const amt = round2(o.paid_amount || o.total_amount || 0);
+        const method = (o.payment_method || '').toLowerCase();
+        if (method.includes('nakit')) row.cash = round2(row.cash + amt);
+        else if (method.includes('kart') || method.includes('kredi')) row.card = round2(row.card + amt);
+        else row.other = round2(row.other + amt);
+        row.total = round2(row.total + amt);
+      });
+      return Array.from(map.values()).sort((a, b) => a.key.localeCompare(b.key));
+    }
+    function toggleReportDay(dayKey) { if (selectedReportDayKeys.has(dayKey)) selectedReportDayKeys.delete(dayKey); else selectedReportDayKeys.add(dayKey); renderReports(); }
+    function clearSelectedReportDays() { selectedReportDayKeys.clear(); renderReports(); }
+    function toggleProductSort() { productSortDir = productSortDir === 'desc' ? 'asc' : 'desc'; renderProductReport(); }
+
     function renderReports() {
-      const filter = reportMethodFilter.value || 'ALL';
-      const rows = orders.filter(o => o.is_paid && (filter === 'ALL' || o.payment_method === filter));
-      reportsWrap.innerHTML = `<table class="data-table"><thead><tr><th>Tarih</th><th>Masa</th><th>Yöntem</th><th>Durum</th><th>Tutar</th></tr></thead><tbody>${rows.length?rows.map(o=>`<tr><td>${new Date(o.created_at||Date.now()).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${o.location_label||'-'}</td><td>${o.payment_method||'-'}</td><td><span class="status-tag paid">Ödendi</span></td><td>${fmt(o.paid_amount || o.total_amount)}</td></tr>`).join(''):'<tr><td colspan="5" style="color:#6c757d;">Kayıt bulunmuyor.</td></tr>'}</tbody></table>`;
+      const rows = buildDailySalesRows();
+      const hasFilter = selectedReportDayKeys.size > 0;
+      const activeRows = hasFilter ? rows.filter(r => selectedReportDayKeys.has(r.key)) : rows;
+      const clearBtn = document.getElementById('clearReportDaysBtn');
+      const hintEl = document.getElementById('reportsDayHint');
+      if (clearBtn) clearBtn.style.display = hasFilter ? 'inline-block' : 'none';
+      if (hintEl) hintEl.textContent = hasFilter ? `${selectedReportDayKeys.size} gün seçili — ürün raporu bu günlere göre filtrelendi` : 'Tüm günler gösteriliyor (güne tıklayarak filtrele)';
+
+      const sumCash = round2(activeRows.reduce((s, r) => s + r.cash, 0));
+      const sumCard = round2(activeRows.reduce((s, r) => s + r.card, 0));
+      const sumOther = round2(activeRows.reduce((s, r) => s + r.other, 0));
+      const sumTotal = round2(activeRows.reduce((s, r) => s + r.total, 0));
+      const sumExp = round2(activeRows.reduce((s, r) => s + r.expense, 0));
+
+      salesReportWrap.innerHTML = `<table class="data-table"><thead><tr><th>Gün</th><th style="text-align:right;">Nakit</th><th style="text-align:right;">Kart</th><th style="text-align:right;">Diğer</th><th style="text-align:right;">Toplam</th><th style="text-align:right;">Harcamalar</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr onclick="toggleReportDay('${r.key}')" style="cursor:pointer;${selectedReportDayKeys.has(r.key)?'background:#d8eef5;':''}"><td style="color:#0ea5d6;line-height:1.35;">${formatDayRangeLines(r.key)}</td><td style="text-align:right;font-variant-numeric:tabular-nums;">${fmt(r.cash)}</td><td style="text-align:right;font-variant-numeric:tabular-nums;">${fmt(r.card)}</td><td style="text-align:right;font-variant-numeric:tabular-nums;">${fmt(r.other)}</td><td style="text-align:right;font-variant-numeric:tabular-nums;">${fmt(r.total)}</td><td style="text-align:right;font-variant-numeric:tabular-nums;">${fmt(r.expense)}</td></tr>`).join(''):'<tr><td colspan="6" style="color:#6c757d;text-align:center;padding:24px;">Henüz satış kaydı bulunmuyor.</td></tr>'}<tr style="background:#f9fafb;border-top:2px solid #cfd4d8;"><td style="font-weight:500;">Toplam</td><td style="text-align:right;font-weight:500;">${fmt(sumCash)}</td><td style="text-align:right;font-weight:500;">${fmt(sumCard)}</td><td style="text-align:right;font-weight:500;">${fmt(sumOther)}</td><td style="text-align:right;font-weight:500;">${fmt(sumTotal)}</td><td style="text-align:right;font-weight:500;">${fmt(sumExp)}</td></tr></tbody></table>`;
+      renderProductReport();
     }
-    function exportCsv() {
-      const rows = [['Masa','Yöntem','Tutar'], ...orders.filter(o=>o.is_paid).map(o=>[o.location_label,o.payment_method||'',o.paid_amount || o.total_amount])];
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'})); a.download='venus-rapor.csv'; a.click();
+
+    function renderProductReport() {
+      const hasFilter = selectedReportDayKeys.size > 0;
+      const scopeEl = document.getElementById('productReportScope');
+      if (scopeEl) scopeEl.textContent = hasFilter ? `Seçili günler: ${Array.from(selectedReportDayKeys).sort().join(', ')}` : 'Tüm günler';
+
+      const sourceOrders = orders.filter(o => (o.is_paid || Number(o.paid_amount || 0) > 0) && (!hasFilter || selectedReportDayKeys.has(getDayWindowKey(o.created_at))));
+      const prodMap = new Map();
+      sourceOrders.forEach(o => {
+        [...(o.paid_items || []), ...(o.order_items || [])].forEach(it => {
+          if (it.is_cancelled) return;
+          const name = it.product_name || 'Ürün';
+          const qty = Number(it.qty || 1);
+          const lineTotal = it.is_comp ? 0 : round2(qty * Number(it.unit_price || 0));
+          if (!prodMap.has(name)) prodMap.set(name, { name, qty: 0, total: 0 });
+          const p = prodMap.get(name); p.qty += qty; p.total = round2(p.total + lineTotal);
+        });
+      });
+      const list = Array.from(prodMap.values()).sort((a, b) => productSortDir === 'desc' ? b.total - a.total : a.total - b.total);
+      productReportWrap.innerHTML = `<table class="data-table"><thead><tr><th style="color:#0ea5d6;">Ürünler</th><th style="text-align:right;color:#0ea5d6;">Adet</th><th style="text-align:right;color:#0ea5d6;cursor:pointer;" onclick="toggleProductSort()">Toplam ${productSortDir==='desc'?'▾':'▴'}</th></tr></thead><tbody>${list.length?list.map(p=>`<tr><td>${p.name}</td><td style="text-align:right;font-variant-numeric:tabular-nums;">${p.qty}</td><td style="text-align:right;font-variant-numeric:tabular-nums;">${fmt(p.total)}</td></tr>`).join(''):'<tr><td colspan="3" style="color:#6c757d;text-align:center;padding:24px;">Seçili günlere ait ürün satışı bulunmuyor.</td></tr>'}</tbody></table>`;
     }
-    function closeDayPrompt() { exportCsv(); alert('Gün sonu raporu CSV olarak indirildi.'); }
+
+    function exportSalesCsv() {
+      const rows = buildDailySalesRows();
+      const hasFilter = selectedReportDayKeys.size > 0;
+      const list = hasFilter ? rows.filter(r => selectedReportDayKeys.has(r.key)) : rows;
+      const csvRows = [['Gün','Nakit','Kart','Diğer','Toplam','Harcamalar'], ...list.map(r => [r.key, r.cash.toFixed(2), r.card.toFixed(2), r.other.toFixed(2), r.total.toFixed(2), r.expense.toFixed(2)])];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csvRows.map(r=>r.join(';')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download='venus-satislar.csv'; a.click();
+    }
+    function exportProductCsv() {
+      const hasFilter = selectedReportDayKeys.size > 0;
+      const sourceOrders = orders.filter(o => (o.is_paid || Number(o.paid_amount || 0) > 0) && (!hasFilter || selectedReportDayKeys.has(getDayWindowKey(o.created_at))));
+      const prodMap = new Map();
+      sourceOrders.forEach(o => { [...(o.paid_items||[]),...(o.order_items||[])].forEach(it => { if (it.is_cancelled) return; const n = it.product_name||'Ürün'; const q = Number(it.qty||1); const t = it.is_comp?0:round2(q*Number(it.unit_price||0)); if(!prodMap.has(n)) prodMap.set(n,{name:n,qty:0,total:0}); const p = prodMap.get(n); p.qty+=q; p.total=round2(p.total+t); }); });
+      const csvRows = [['Ürünler','Adet','Toplam'], ...Array.from(prodMap.values()).map(p => [p.name, p.qty, p.total.toFixed(2)])];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csvRows.map(r=>r.join(';')).join('\n')],{type:'text/csv;charset=utf-8;'})); a.download='venus-urun-raporu.csv'; a.click();
+    }
+    function closeDayPrompt() { exportSalesCsv(); exportProductCsv(); alert('Gün sonu raporları CSV olarak indirildi.'); }
 
     function addAccount() { const name = accName.value.trim(), amt = Number(accAmount.value||0); if (!name) return; accounts.push({name,balance:amt}); saveJson('vb_accounts',accounts); accName.value=''; accAmount.value=''; renderAccounts(); }
     function collectAccount(idx) { const acc = accounts[idx]; if (!acc) return; const val = Number(prompt(`${acc.name} tahsilat tutarı (TL):`,String(acc.balance||0))||0); if (val<=0) return; acc.balance = Math.max(0,Number(acc.balance||0)-val); saveJson('vb_accounts',accounts); renderAccounts(); }
