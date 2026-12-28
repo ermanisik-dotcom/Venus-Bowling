@@ -24,8 +24,10 @@
       --close-btn: #e5837c;
       --print-btn: #f4c414;
       --list-btn: #46b569;
-      --open-bg: #3aa568;
-      --open-border: #2c8653;
+      --open-bg: #43a867;
+      --open-border: #358f55;
+      --waiting-bg: #e86560;
+      --waiting-border: #cf534e;
       --cat-bg: #96aab2;
       --cat-active: #0ea5d6;
     }
@@ -106,7 +108,7 @@
     .btn.success { background: var(--list-btn); border-color: var(--list-btn); color: #fff; }
     .btn.danger { background: var(--close-btn); border-color: var(--close-btn); color: #fff; }
 
-    /* Masalar (3x9 yoğun ızgara) */
+    /* Masalar (Sabit 5 sütun, 94px kart boyutu) */
     .tables-topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-shrink: 0; }
     .page-h1 { font-size: 26px; font-weight: 400; color: #22282d; line-height: 1.15; }
     .page-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
@@ -118,22 +120,23 @@
     .tab { padding: 5px 10px; border: 0; background: transparent; color: #2b8fa8; font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
     .tab.active { background: #2b363e; color: #fff; border-radius: 2px; }
 
-    #view-tables.active { gap: 7px; padding: 10px 14px; }
+    #view-tables.active { gap: 8px; padding: 10px 14px; overflow-y: auto; }
     .tables-grid {
       display: grid;
-      grid-template-columns: repeat(9, minmax(0, 1fr));
-      grid-auto-rows: minmax(52px, 1fr);
-      gap: 6px;
-      flex: 1;
-      min-height: 0;
-      align-content: stretch;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-rows: 94px;
+      gap: 10px;
+      flex: 0 0 auto;
+      align-content: start;
     }
     .table-card {
-      background: #fff;
-      border: 1px solid var(--border);
+      height: 94px;
+      min-height: 94px;
+      max-height: 94px;
+      background: #ffffff;
+      border: 1px solid #cfd4d8;
       border-radius: 1px;
-      padding: 5px 4px;
-      min-height: 52px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -142,20 +145,21 @@
       text-align: center;
       overflow: hidden;
     }
-    .table-card.open { background: var(--open-bg); border-color: var(--open-border); color: #fff; }
+    .table-card.open { background: var(--open-bg); border-color: var(--open-border); color: #ffffff; }
+    .table-card.waiting { background: var(--waiting-bg); border-color: var(--waiting-border); color: #ffffff; }
     .table-name {
-      font-size: 11px;
+      font-size: 15px;
       font-weight: 500;
       color: #22282d;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
     }
-    .table-card.open .table-name { color: #fff; font-weight: 600; }
-    .table-sub { font-size: 9.5px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .table-card.open .table-name,
+    .table-card.waiting .table-name { color: #ffffff; font-weight: 600; }
+    .table-sub { font-size: 11px; font-weight: 600; margin-top: 4px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
     /* Kasa / Adisyon Birleşik Ekran */
     .pos-workspace { display: grid; grid-template-columns: 1.04fr 1fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
@@ -256,7 +260,7 @@
     .modal-backdrop.show, .lock-overlay.show { display: flex; }
     .modal, .lock-card { background: #fff; border-radius: 3px; width: 100%; max-width: 420px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 
-    @media (max-width: 1280px) { .tables-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    @media (max-width: 1180px) { .tables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 1020px) {
       .orders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .waiter-workspace { grid-template-columns: 1fr 180px 1fr; gap: 10px; }
@@ -270,8 +274,8 @@
       .pad-pay, .pad-close { grid-column: span 3; grid-row: auto; min-height: 46px; }
       .day-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 760px) {
-      .tables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(52px, auto); }
+    @media (max-width: 720px) {
+      .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .waiter-workspace { grid-template-columns: 1fr; }
       .orders-grid { grid-template-columns: 1fr; }
     }
@@ -339,10 +343,10 @@
             <button class="btn primary" style="margin-top:8px;" onclick="openMoveModal()">⇄ Taşı / Birleştir</button>
           </div>
           <div class="legend-mini">
-            <span>servis edildi <i style="background:#3aa568;"></i></span>
+            <span>servis edildi <i style="background:#43a867;"></i></span>
             <span>onay bekliyor <i style="background:#9ca3af;"></i></span>
             <span>siparişleri mutfakta hazır <i style="background:#f4c414;"></i></span>
-            <span>sipariş bekliyor <i style="background:#e56a64;"></i></span>
+            <span>sipariş bekliyor <i style="background:#e86560;"></i></span>
             <span>hesap yazdırıldı <i style="background:#1ea4c8;"></i></span>
           </div>
         </div>
@@ -703,7 +707,8 @@
       const nextView = tableMode === 'waiter' ? 'waiter' : 'cashier';
       tablesGrid.innerHTML = list.map(t => {
         const o = getOpenOrder(t.name);
-        return `<div class="table-card ${o?'open':''}" onclick="selectedTableName='${t.name}';padBuffer='';showView('${nextView}');"><div class="table-name">${t.name}</div>${o?`<div class="table-sub">${fmt(o.total_amount)}</div>`:''}</div>`;
+        const stateClass = !o ? '' : (o.status === 'bekliyor' && !(o.order_items || []).length ? 'waiting' : 'open');
+        return `<div class="table-card ${stateClass}" onclick="selectedTableName='${t.name}';padBuffer='';showView('${nextView}');"><div class="table-name">${t.name}</div>${o?`<div class="table-sub">${fmt(o.total_amount)}</div>`:''}</div>`;
       }).join('');
     }
 
