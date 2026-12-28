@@ -167,7 +167,7 @@
     <div class="nav-group">Diğer</div>
     <button class="nav-btn" data-nav="reports" onclick="navTo('reports')">Raporlar</button>
     <button class="nav-btn" data-nav="accounts" onclick="navTo('accounts')">Cari hesaplar</button>
-    <button class="nav-btn" onclick="settingsSub.classList.toggle('open')"><span>Ayarlar</span><span>▾</span></button>
+    <button class="nav-btn" onclick="toggleSettingsSub()"><span>Ayarlar</span><span>▾</span></button>
     <div id="settingsSub" class="sub-nav">
       <button class="nav-btn" onclick="navTo('staff')">Personel</button>
       <button class="nav-btn" onclick="navTo('devices')">Cihazlar</button>
@@ -186,7 +186,7 @@
     <div class="mobile-bar">
       <button class="hamburger" onclick="openDrawer()">☰</button>
       <span>Venüs bowling</span>
-      <button class="btn" style="margin-left:auto;padding:3px 8px;font-size:11px;" onclick="configBar.classList.toggle('show')">Supabase</button>
+      <button class="btn" style="margin-left:auto;padding:3px 8px;font-size:11px;" onclick="toggleConfigBar()">Supabase</button>
     </div>
 
     <header class="topbar">
@@ -194,11 +194,11 @@
         <div class="topbar-title-row">
           <div style="display:flex;align-items:center;gap:10px;">
             <h2 id="pageTitle" style="font-size:28px;font-weight:500;color:#111827;">Kasa</h2>
-            <span id="connStatus" class="status-pill">Bağlantı bekleniyor</span>
+            <span id="connStatus" class="status-pill">Yerel mod</span>
           </div>
           <div id="topbarActions" class="form-row">
             <button class="btn primary" onclick="openMoveModal()">⇄ Taşı / Birleştir</button>
-            <button class="btn" onclick="configBar.classList.toggle('show')">Supabase</button>
+            <button class="btn" onclick="toggleConfigBar()">Supabase</button>
           </div>
         </div>
         <div id="pageSub" style="font-size:13px;color:#6b7280;">Ödeme almak için masaya tıkla</div>
@@ -214,9 +214,10 @@
     </header>
 
     <div id="configBar" class="config-bar">
-      <input id="sbUrl" type="text" placeholder="https://velpbddkpllwdspsxavp.supabase.co" />
+      <input id="sbUrl" type="text" placeholder="https://<proje-ref>.supabase.co" />
       <input id="sbKey" type="password" placeholder="Publishable / Anon Key" />
       <button class="btn success" onclick="initSupabase(true)">Bağlan</button>
+      <button class="btn" onclick="clearSupabaseConfig()">Yerel Mod</button>
     </div>
 
     <section id="view-tables" class="view active">
@@ -238,12 +239,12 @@
             </div>
             <div id="openActions" class="action-bar" style="display:none;">
               <div class="dropdown">
-                <button class="btn primary" style="padding:8px 14px;font-size:13px;" onclick="opsMenu.classList.toggle('show')">İşlemler ▾</button>
+                <button class="btn primary" style="padding:8px 14px;font-size:13px;" onclick="toggleOpsMenu()">İşlemler ▾</button>
                 <div id="opsMenu" class="dropdown-menu">
-                  <button onclick="opsMenu.classList.remove('show');toggleMobileMenu(true);">+ Sipariş ekle</button>
-                  <button onclick="opsMenu.classList.remove('show');openDiscountModal();">% İndirim</button>
-                  <button onclick="opsMenu.classList.remove('show');openMoveModal();">⇄ Taşı / Birleştir</button>
-                  <button style="color:var(--danger);" onclick="opsMenu.classList.remove('show');closeOrderWithoutPay();">Masayı Kapat</button>
+                  <button onclick="closeOpsMenu();toggleMobileMenu(true);">+ Sipariş ekle</button>
+                  <button onclick="closeOpsMenu();openDiscountModal();">% İndirim</button>
+                  <button onclick="closeOpsMenu();openMoveModal();">⇄ Taşı / Birleştir</button>
+                  <button style="color:var(--danger);" onclick="closeOpsMenu();closeOrderWithoutPay();">Masayı Kapat</button>
                 </div>
               </div>
               <button class="btn" style="padding:8px 14px;font-size:13px;background:#cbd0d6;border-color:#cbd0d6;color:#1f2937;" onclick="openNoteModal()">✎ Adisyon notu</button>
@@ -310,14 +311,14 @@
     <section id="view-accounts" class="view"><div class="card form-row"><input id="accName" placeholder="Cari adı" style="padding:7px;" /><button class="btn success" onclick="addAccount()">+ Cari</button></div><div class="card" style="padding:0;"><div id="accountsWrap"></div></div></section>
     <section id="view-staff" class="view"><div class="card form-row" style="justify-content:space-between;"><strong>Personel & PIN</strong><div class="form-row"><button class="btn" onclick="showPins=!showPins;renderStaff();">Şifreleri göster</button><button class="btn success" onclick="addStaffPrompt()">+ Yeni Personel</button></div></div><div class="card" style="padding:0;"><div id="staffWrap"></div></div></section>
     <section id="view-devices" class="view"><div class="card"><strong>Cihazlar</strong><div id="devicesWrap" style="margin-top:8px;"></div></div></section>
-    <section id="view-tables-mgr" class="view"><div class="card form-row"><button class="btn warn" onclick="venueTables=[...DEFAULT_TABLES];saveJson('vb_tables',venueTables);renderTablesMgr();">Varsayılan Masaları Yükle</button></div><div class="card" style="padding:0;"><div id="mgrTablesWrap"></div></div></section>
+    <section id="view-tables-mgr" class="view"><div class="card form-row"><button class="btn warn" onclick="resetTables()">Varsayılan Masaları Yükle</button></div><div class="card" style="padding:0;"><div id="mgrTablesWrap"></div></div></section>
     <section id="view-menu" class="view"><div class="card form-row"><button class="btn warn" onclick="forceLoadVenusMenu()">Venüs Menüsünü Yükle</button><button class="btn primary" onclick="syncMenuToSupabase()">Supabase'e Eşitle</button></div><div id="mgrMenuWrap"></div></section>
   </div>
 
-  <div id="pinLockOverlay" class="lock-overlay"><div class="lock-card"><h3>Personel PIN Girişi</h3><input id="pinEntryInput" type="password" maxlength="6" placeholder="PIN" style="padding:10px;text-align:center;font-size:20px;border:1px solid var(--border);" /><button class="btn success" onclick="loginWithPin()">Giriş</button><button class="btn" onclick="pinLockOverlay.classList.remove('show')">Kapat</button></div></div>
-  <div id="noteModal" class="modal-backdrop"><div class="modal"><h3>Adisyon Notu</h3><input id="noteInput" style="padding:8px;border:1px solid var(--border);" /><div class="form-row" style="justify-content:flex-end;"><button class="btn" onclick="noteModal.classList.remove('show')">Vazgeç</button><button class="btn primary" onclick="saveNote()">Kaydet</button></div></div></div>
-  <div id="discountModal" class="modal-backdrop"><div class="modal"><h3>İndirim (TL)</h3><input id="discountInput" type="number" style="padding:8px;border:1px solid var(--border);" /><div class="form-row" style="justify-content:flex-end;"><button class="btn" onclick="discountModal.classList.remove('show')">Vazgeç</button><button class="btn primary" onclick="saveDiscount()">Uygula</button></div></div></div>
-  <div id="moveModal" class="modal-backdrop"><div class="modal"><h3>Taşı / Birleştir</h3><select id="moveFrom" style="padding:8px;"></select><select id="moveTo" style="padding:8px;"></select><div class="form-row" style="justify-content:flex-end;"><button class="btn" onclick="moveModal.classList.remove('show')">Vazgeç</button><button class="btn primary" onclick="submitMove()">Uygula</button></div></div></div>
+  <div id="pinLockOverlay" class="lock-overlay"><div class="lock-card"><h3>Personel PIN Girişi</h3><input id="pinEntryInput" type="password" maxlength="6" placeholder="PIN" style="padding:10px;text-align:center;font-size:20px;border:1px solid var(--border);" /><button class="btn success" onclick="loginWithPin()">Giriş</button><button class="btn" onclick="closePinLock()">Kapat</button></div></div>
+  <div id="noteModal" class="modal-backdrop"><div class="modal"><h3>Adisyon Notu</h3><input id="noteInput" style="padding:8px;border:1px solid var(--border);" /><div class="form-row" style="justify-content:flex-end;"><button class="btn" onclick="closeModal('noteModal')">Vazgeç</button><button class="btn primary" onclick="saveNote()">Kaydet</button></div></div></div>
+  <div id="discountModal" class="modal-backdrop"><div class="modal"><h3>İndirim (TL)</h3><input id="discountInput" type="number" style="padding:8px;border:1px solid var(--border);" /><div class="form-row" style="justify-content:flex-end;"><button class="btn" onclick="closeModal('discountModal')">Vazgeç</button><button class="btn primary" onclick="saveDiscount()">Uygula</button></div></div></div>
+  <div id="moveModal" class="modal-backdrop"><div class="modal"><h3>Taşı / Birleştir</h3><select id="moveFrom" style="padding:8px;"></select><select id="moveTo" style="padding:8px;"></select><div class="form-row" style="justify-content:flex-end;"><button class="btn" onclick="closeModal('moveModal')">Vazgeç</button><button class="btn primary" onclick="submitMove()">Uygula</button></div></div></div>
 
   <script>
     const TENANT = 'venus-bowling';
@@ -346,10 +347,11 @@
       { id: 'cat-soguk', name: 'SOĞUK İÇECEKLER', items: [{ id: 'sg-1', name: 'Soda', price: 50 }, { id: 'sg-2', name: 'Meyveli Soda', price: 60 }, { id: 'sg-3', name: 'Cola - Fanta - Sprite', price: 90 }, { id: 'sg-4', name: 'Churchill', price: 100 }] }
     ];
 
+    const $ = (id) => document.getElementById(id);
     const loadJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
     const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-    let sb = null, orders = [], venueTables = loadJson('vb_tables', DEFAULT_TABLES);
+    let sb = null, orders = loadJson('vb_orders', []), venueTables = loadJson('vb_tables', DEFAULT_TABLES);
     let menuData = (() => { const s = loadJson('vb_menu', null); return Array.isArray(s) && s.length ? s : JSON.parse(JSON.stringify(VENUS_MENU)); })();
     let tableMode = 'cashier', activeZone = 'Tümü', selectedTableName = null, activeCatId = menuData[0].id, padBuffer = '';
     let orderNotes = loadJson('vb_notes', {}), orderDiscounts = loadJson('vb_discounts', {});
@@ -362,153 +364,18 @@
     let touchStartX = 0;
 
     const fmt = (n) => Number(n || 0).toFixed(2) + ' TL';
+    const closeModal = (id) => $(id)?.classList.remove('show');
+    const toggleSettingsSub = () => $('settingsSub')?.classList.toggle('open');
+    const toggleConfigBar = () => $('configBar')?.classList.toggle('show');
+    const toggleOpsMenu = () => $('opsMenu')?.classList.toggle('show');
+    const closeOpsMenu = () => $('opsMenu')?.classList.remove('show');
+
+    function resetTables() { venueTables = [...DEFAULT_TABLES]; saveJson('vb_tables', venueTables); renderTablesMgr(); renderTables(); }
     function forceLoadVenusMenu() { menuData = JSON.parse(JSON.stringify(VENUS_MENU)); activeCatId = menuData[0].id; saveJson('vb_menu', menuData); renderMenuMgr(); renderWaiter(); alert('Venüs bowling menüsü yüklendi.'); }
 
-    function openDrawer() { sidebar.classList.add('open'); drawerBackdrop.classList.add('show'); }
-    function closeDrawer() { sidebar.classList.remove('open'); drawerBackdrop.classList.remove('show'); }
+    function openDrawer() { $('sidebar')?.classList.add('open');$('drawerBackdrop')?.classList.add('show'); }
+    function closeDrawer() { $('sidebar')?.classList.remove('open');$('drawerBackdrop')?.classList.remove('show'); }
     function navTo(v) { closeDrawer(); showView(v); }
-    function toggleMobileMenu(show) { waiterLayout.classList.toggle('adding-menu', show); }
+    function toggleMobileMenu(show) { $('waiterLayout')?.classList.toggle('adding-menu', show); }
 
-    drawerBackdrop.addEventListener('pointerdown', (e) => { e.preventDefault(); closeDrawer(); });
-    sidebar.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    sidebar.addEventListener('touchend', (e) => { if (e.changedTouches[0].clientX - touchStartX < -45) closeDrawer(); }, { passive: true });
-
-    function openPinLock() { pinEntryInput.value = ''; pinLockOverlay.classList.add('show'); }
-    function loginWithPin() {
-      const u = staffList.find(s => s.active && s.pin === pinEntryInput.value.trim());
-      if (!u) { alert('PIN hatalı.'); return; }
-      activeStaff = { name: u.name, role: u.role }; saveJson('vb_active_staff', activeStaff);
-      activeStaffLabel.textContent = `Aktif: ${u.name}`; pinLockOverlay.classList.remove('show');
-    }
-    function exitStaffSession() { closeDrawer(); activeStaff = { name: 'Kilitli', role: 'Kilitli' }; activeStaffLabel.textContent = 'Oturum kapalı'; openPinLock(); }
-
-    function setActiveNav(key) { document.querySelectorAll('.nav-btn[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === key)); }
-    function showView(viewId) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const isTableView = (viewId === 'cashier-tables' || viewId === 'waiter-tables');
-      topbarActions.style.display = isTableView ? 'flex' : 'none';
-      if (isTableView) {
-        tableMode = viewId === 'waiter-tables' ? 'waiter' : 'cashier'; setActiveNav(viewId);
-        viewTables.classList.add('active'); pageTitle.textContent = tableMode === 'waiter' ? 'Garson' : 'Kasa';
-        pageSub.textContent = tableMode === 'waiter' ? 'Sipariş açmak için masaya tıkla' : 'Ödeme almak için masaya tıkla';
-        renderZones(); renderTables();
-      } else if (viewId === 'waiter') {
-        setActiveNav('waiter-tables'); viewWaiter.classList.add('active'); pageTitle.textContent = 'Garson'; pageSub.textContent = '';
-        toggleMobileMenu(false); renderWaiter();
-      } else if (viewId === 'cashier') {
-        setActiveNav('cashier-tables'); viewCashier.classList.add('active'); pageTitle.textContent = 'Kasa'; pageSub.textContent = 'Ödeme Al';
-        renderCashier();
-      } else {
-        setActiveNav(viewId); document.getElementById('view-' + viewId)?.classList.add('active'); pageTitle.textContent = viewId; pageSub.textContent = '';
-        if (viewId === 'orders') renderOrders();
-        if (viewId === 'day') renderDay();
-        if (viewId === 'reports') renderReports();
-        if (viewId === 'accounts') renderAccounts();
-        if (viewId === 'staff') renderStaff();
-        if (viewId === 'devices') renderDevices();
-        if (viewId === 'tables-mgr') renderTablesMgr();
-        if (viewId === 'menu') renderMenuMgr();
-      }
-    }
-
-    function initSupabase(save) {
-      if (save) { localStorage.setItem('sb_url_' + TENANT, sbUrl.value.trim()); localStorage.setItem('sb_key_' + TENANT, sbKey.value.trim()); }
-      const url = localStorage.getItem('sb_url_' + TENANT) || 'https://velpbddkpllwdspsxavp.supabase.co';
-      const key = localStorage.getItem('sb_key_' + TENANT) || '';
-      sbUrl.value = url; sbKey.value = key;
-      if (!key) { connStatus.textContent = 'Yerel mod'; return; }
-      sb = window.supabase.createClient(url, key);
-      loadOrders();
-    }
-    async function loadOrders() {
-      if (!sb) return;
-      const { data, error } = await sb.from('orders').select('id,location_label,status,is_paid,payment_method,total_amount,created_at,order_items(id,product_name,qty,unit_price)').eq('tenant_slug', TENANT).order('created_at', { ascending: false });
-      if (error) { connStatus.textContent = 'Hata'; connStatus.className = 'status-pill err'; return; }
-      orders = data || []; connStatus.textContent = 'Canlı'; connStatus.className = 'status-pill ok';
-      renderTables(); if (viewWaiter.classList.contains('active')) renderWaiter();
-    }
-    const getOpenOrder = (name) => orders.find(o => o.location_label === name && !o.is_paid && o.status !== 'kapatildi');
-
-    function renderZones() { zoneTabs.innerHTML = ZONES.map(z => `<button class="tab ${z===activeZone?'active':''}" onclick="activeZone='${z}';renderZones();renderTables();">${z}</button>`).join(''); }
-    function renderTables() {
-      const list = venueTables.filter(t => activeZone==='Tümü' ? true : activeZone==='Açık' ? !!getOpenOrder(t.name) : t.zone===activeZone);
-      const target = tableMode === 'waiter' ? 'waiter' : 'cashier';
-      tablesGrid.innerHTML = list.map(t => {
-        const o = getOpenOrder(t.name);
-        return `<div class="table-card ${o?'open':''}" onclick="selectedTableName='${t.name}';padBuffer='';showView('${target}');"><div class="table-name">${t.name}</div>${o?`<div class="table-sub">${fmt(o.total_amount)}</div>`:''}</div>`;
-      }).join('');
-    }
-
-    function renderWaiter() {
-      const o = getOpenOrder(selectedTableName);
-      waiterTableTitle.textContent = selectedTableName || 'Masa';
-      waiterOpenedAt.textContent = o?.created_at ? 'Açılış: ' + new Date(o.created_at).toLocaleString('tr-TR') : '';
-      const items = o?.order_items || [];
-      emptyActions.style.display = items.length ? 'none' : 'flex';
-      openActions.style.display = items.length ? 'flex' : 'none';
-      selectStrip.classList.toggle('show', items.length > 0);
-      openFooterBtns.style.display = items.length ? 'flex' : 'none';
-      waiterItemsList.innerHTML = items.length ? items.map(it => `<div class="ticket-row"><span><b>${it.product_name} x${it.qty||1}</b></span><b>${fmt(it.qty*it.unit_price)}</b></div>`).join('') : '<div style="padding:36px 14px;text-align:center;color:#6b7280;">Bu masada adisyon yok</div>';
-      const total = Number(o?.total_amount || 0), disc = Number(orderDiscounts[o?.id || selectedTableName] || 0);
-      waiterSumTotal.textContent = fmt(total); waiterSumDiscount.textContent = fmt(disc); waiterSumRemaining.textContent = fmt(Math.max(0, total - disc));
-      if (!menuData.some(c => c.id === activeCatId)) activeCatId = menuData[0].id;
-      waiterCatColumn.innerHTML = menuData.map(c => `<button class="cat-item-btn ${c.id===activeCatId?'active':''}" onclick="activeCatId='${c.id}';renderWaiter();"><span>${c.name}</span><span>›</span></button>`).join('');
-      const cat = menuData.find(c => c.id === activeCatId) || menuData[0];
-      menuCatTitle.textContent = cat.name;
-      waiterProductsColumn.innerHTML = cat.items.map(i => `<button class="prod-row-btn" onclick="addItem('${i.name.replace(/'/g,"\\'")}',${i.price})"><span>${i.name}</span><b>${fmt(i.price)}</b></button>`).join('');
-    }
-
-    async function addItem(name, price) {
-      const dev = devices.find(d => d.id === deviceId);
-      if (dev && !dev.allowed) { alert('Bu cihaz için izin kapalı.'); return; }
-      if (!selectedTableName) return;
-      let o = getOpenOrder(selectedTableName);
-      if (!o) {
-        o = { id: 'loc-' + Date.now(), location_label: selectedTableName, status: 'bekliyor', is_paid: false, total_amount: 0, created_at: new Date().toISOString(), order_items: [] };
-        orders.unshift(o);
-        if (sb) { const { data } = await sb.from('orders').insert({ tenant_slug: TENANT, order_type: 'masa', location_label: selectedTableName, status: 'bekliyor', is_paid: false, total_amount: 0 }).select('*').single(); if (data) o.id = data.id; }
-      }
-      o.order_items.push({ id: 'it-' + Date.now(), product_name: name, qty: 1, unit_price: price });
-      o.total_amount = o.order_items.reduce((s, x) => s + x.qty * x.unit_price, 0);
-      if (sb && !String(o.id).startsWith('loc-')) { await sb.from('order_items').insert({ order_id: o.id, product_name: name, qty: 1, unit_price: price }); await sb.from('orders').update({ total_amount: o.total_amount }).eq('id', o.id); }
-      toggleMobileMenu(false); renderWaiter(); renderTables();
-    }
-
-    function renderCashier() {
-      const o = getOpenOrder(selectedTableName);
-      cashierTableTitle.textContent = selectedTableName || 'Masa';
-      cashierItemsList.innerHTML = (o?.order_items||[]).map(it => `<div class="ticket-row"><span>${it.product_name} x${it.qty||1}</span><b>${fmt(it.qty*it.unit_price)}</b></div>`).join('') || '<div style="padding:24px;text-align:center;color:#6b7280;">Açık adisyon yok</div>';
-      const rem = Math.max(0, Number(o?.total_amount||0) - Number(orderDiscounts[o?.id||selectedTableName]||0));
-      cashierSumRemaining.textContent = fmt(rem); numpadDisplay.textContent = padBuffer ? fmt(padBuffer) : fmt(rem);
-    }
-    function padPress(c) { padBuffer += c; numpadDisplay.textContent = fmt(padBuffer); }
-    function padClear() { padBuffer = ''; renderCashier(); }
-    async function payOrder(m) { const o = getOpenOrder(selectedTableName); if (!o) return; o.is_paid = true; o.payment_method = m; if (sb && !String(o.id).startsWith('loc-')) await sb.from('orders').update({ is_paid: true, payment_method: m, status: 'odendi' }).eq('id', o.id); showView('cashier-tables'); }
-    async function closeOrderWithoutPay() { const o = getOpenOrder(selectedTableName); if (!o) return; o.status = 'kapatildi'; if (sb && !String(o.id).startsWith('loc-')) await sb.from('orders').update({ status: 'kapatildi' }).eq('id', o.id); showView('cashier-tables'); }
-
-    function openNoteModal() { noteInput.value = orderNotes[selectedTableName] || ''; noteModal.classList.add('show'); }
-    function saveNote() { orderNotes[selectedTableName] = noteInput.value; saveJson('vb_notes', orderNotes); noteModal.classList.remove('show'); }
-    function openDiscountModal() { discountInput.value = orderDiscounts[selectedTableName] || 0; discountModal.classList.add('show'); }
-    function saveDiscount() { orderDiscounts[selectedTableName] = Number(discountInput.value || 0); saveJson('vb_discounts', orderDiscounts); discountModal.classList.remove('show'); renderWaiter(); }
-    function openMoveModal() { const open = orders.filter(o=>!o.is_paid&&o.status!=='kapatildi'); moveFrom.innerHTML = open.map(o=>`<option value="${o.id}">${o.location_label}</option>`).join(''); moveTo.innerHTML = venueTables.map(t=>`<option>${t.name}</option>`).join(''); moveModal.classList.add('show'); }
-    async function submitMove() { const o = orders.find(x=>String(x.id)===String(moveFrom.value)); if(o) o.location_label=moveTo.value; moveModal.classList.remove('show'); if(sb && !String(moveFrom.value).startsWith('loc-')) await sb.from('orders').update({location_label:moveTo.value}).eq('id',moveFrom.value); renderTables(); }
-
-    function renderOrders() { ordersWrap.innerHTML = orders.filter(o=>!o.is_paid&&o.status!=='kapatildi').map(o=>`<div class="ticket-row"><b>${o.location_label}</b><b>${fmt(o.total_amount)}</b></div>`).join('') || '<div style="padding:14px;">Açık sipariş yok</div>'; }
-    function renderDay() { const open = orders.filter(o=>!o.is_paid&&o.status!=='kapatildi'), paid = orders.filter(o=>o.is_paid); dayWrap.innerHTML = `<div class="kpi-grid"><div class="kpi-red"><div>Açık Adisyon</div><div class="kpi-big">${fmt(open.reduce((s,o)=>s+Number(o.total_amount||0),0))}</div></div><div class="kpi-green"><div>Toplam Satış</div><div class="kpi-big">${fmt(paid.reduce((s,o)=>s+Number(o.total_amount||0),0))}</div></div></div>`; }
-    function renderReports() { reportsWrap.innerHTML = `<table class="data-table"><thead><tr><th>Masa</th><th>Yöntem</th><th>Tutar</th></tr></thead><tbody>${orders.filter(o=>o.is_paid).map(o=>`<tr><td>${o.location_label}</td><td>${o.payment_method||''}</td><td><b>${fmt(o.total_amount)}</b></td></tr>`).join('')||'<tr><td colspan="3">Kayıt yok</td></tr>'}</tbody></table>`; }
-    function exportCsv() { const rows = [['Masa','Yöntem','Tutar'], ...orders.filter(o=>o.is_paid).map(o=>[o.location_label,o.payment_method||'',o.total_amount])]; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'})); a.download='venus-rapor.csv'; a.click(); }
-    function addAccount() { if(!accName.value.trim())return; accounts.push({name:accName.value.trim(),balance:0}); saveJson('vb_accounts',accounts); accName.value=''; renderAccounts(); }
-    function renderAccounts() { accountsWrap.innerHTML = `<table class="data-table"><thead><tr><th>Cari</th><th>Bakiye</th></tr></thead><tbody>${accounts.map(a=>`<tr><td>${a.name}</td><td><b>${fmt(a.balance)}</b></td></tr>`).join('')}</tbody></table>`; }
-    function addStaffPrompt() { const name = prompt('Personel adı:'); const pin = prompt('PIN:'); if (name && pin) { staffList.push({name,pin,role:'Garson',active:true}); saveJson('vb_staff',staffList); renderStaff(); } }
-    function renderStaff() { staffWrap.innerHTML = `<table class="data-table"><thead><tr><th>Adı</th><th>PIN</th><th>Aktif</th></tr></thead><tbody>${staffList.map((s,i)=>`<tr><td>${s.name}</td><td>${showPins?s.pin:'****'}</td><td><label class="switch"><input type="checkbox" ${s.active?'checked':''} onchange="staffList[${i}].active=this.checked;saveJson('vb_staff',staffList);"/><span class="slider"></span></label></td></tr>`).join('')}</tbody></table>`; }
-    function renderDevices() { devicesWrap.innerHTML = devices.map((d,i)=>`<div class="ticket-row"><span><b>${d.platform}</b> <small>(${d.id})</small></span><label class="switch"><input type="checkbox" ${d.allowed?'checked':''} onchange="devices[${i}].allowed=this.checked;saveJson('vb_devices',devices);"/><span class="slider"></span></label></div>`).join(''); }
-    function renderTablesMgr() { mgrTablesWrap.innerHTML = venueTables.map(t=>`<div class="ticket-row"><b>${t.name}</b><span>${t.zone}</span></div>`).join(''); }
-    function renderMenuMgr() { mgrMenuWrap.innerHTML = menuData.map(c=>`<div class="card" style="margin-bottom:8px;"><b>${c.name}</b><div style="font-size:12px;color:#4b5563;margin-top:4px;">${c.items.map(i=>`${i.name} (${fmt(i.price)})`).join(' • ')}</div></div>`).join(''); }
-    async function syncMenuToSupabase() { if(!sb){alert('Önce Supabase bağlayın.');return;} for(let i=0;i<menuData.length;i++){const c=menuData[i]; await sb.from('menu_categories').upsert({id:c.id,tenant_slug:TENANT,name:c.name,sort_order:i}); for(const it of c.items) await sb.from('menu_items').upsert({id:it.id,tenant_slug:TENANT,category_id:c.id,name:it.name,price:it.price,is_active:true});} alert('Menü Supabase ile eşitlendi.'); }
-
-    activeStaffLabel.textContent = `Aktif: ${activeStaff.name}`;
-    deviceFooter.textContent = `${devices[0].platform} • ${devices[0].allowed ? 'İzinli' : 'Onay Bekliyor'}`;
-    renderZones(); renderTables(); initSupabase(false);
-  </script>
-</body>
-</html>
+    $('drawerBackdrop')?.addEventListener('pointerdown', (e)
