@@ -189,6 +189,25 @@
     .row-menu button:hover { background: #f3f4f6; }
     .row-menu button.danger { color: #b91c1c; font-weight: 600; }
 
+    /* Toplu Mod Stilleri */
+    .bulk-header {
+      padding: 8px 14px;
+      background: #e9ebed;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: #4b5563;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .ticket-row.bulk-row { cursor: pointer; user-select: none; }
+    .ticket-row.bulk-row.selected { background: #d8eef5; box-shadow: inset 3px 0 0 #0ea5d6; }
+    .bulk-qty { font-weight: 700; color: #111827; margin-left: 4px; }
+    .bulk-picked-tag { margin-left: 8px; padding: 1px 6px; border-radius: 2px; background: #0ea5d6; color: #ffffff; font-size: 10.5px; font-weight: 600; }
+
     .ticket-summary { padding: 12px 2px 4px; }
     .sum-line { display: flex; justify-content: space-between; font-size: 12.5px; color: #374151; padding: 2px 0; }
     .sum-line.total { font-size: 13.5px; font-weight: 600; color: #111827; }
@@ -370,7 +389,7 @@
               </div>
               <div class="bulk-wrap">
                 <span>Toplu</span>
-                <label class="switch"><input id="bulkSwitch" type="checkbox" /><span class="slider"></span></label>
+                <label class="switch"><input id="bulkSwitch" type="checkbox" onchange="setBulkMode(this.checked)" /><span class="slider"></span></label>
               </div>
             </div>
 
@@ -430,7 +449,7 @@
                 <button class="btn" onclick="showView('waiter-tables')">Masalar</button>
                 <div class="bulk-wrap" style="padding-top:0;">
                   <span>Toplu</span>
-                  <label class="switch"><input id="waiterBulkSwitch" type="checkbox" /><span class="slider"></span></label>
+                  <label class="switch"><input id="waiterBulkSwitch" type="checkbox" onchange="setBulkMode(this.checked)" /><span class="slider"></span></label>
                 </div>
               </div>
             </div>
@@ -451,7 +470,7 @@
               <div class="waiter-title">Hızlı sipariş</div>
               <div class="bulk-wrap" style="padding-top:0;">
                 <span>Toplu</span>
-                <label class="switch"><input id="quickBulkSwitch" type="checkbox" /><span class="slider"></span></label>
+                <label class="switch"><input id="quickBulkSwitch" type="checkbox" onchange="renderQuickOrder()" /><span class="slider"></span></label>
               </div>
             </div>
             <div id="quickTicketBox" class="waiter-ticket-box">
@@ -603,6 +622,8 @@
 
     let selectedTableName = 'İç Masa 5', tableMode = 'cashier', activeZone = 'Tümü';
     let activeCatId = menuData[0].id, quickActiveCatId = menuData[0].id, padBuffer = '';
+    let bulkModeEnabled = false;
+    let bulkSelectedMap = {};
     let openRowMenuIdx = null, ordersSoundEnabled = loadJson('vb_orders_sound', true), ordersFilterReady = false;
     let orderNotes = loadJson('vb_notes', {}), orderDiscounts = loadJson('vb_discounts', {});
     let accounts = loadJson('vb_accounts', [{ name: 'Tire Belediyesi', balance: 0 }]);
@@ -627,6 +648,22 @@
 
     function setActiveNav(key) { document.querySelectorAll('.nav-btn[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === key)); }
 
+    function syncBulkSwitches() {
+      const b1 = document.getElementById('bulkSwitch');
+      const b2 = document.getElementById('waiterBulkSwitch');
+      if (b1) b1.checked = bulkModeEnabled;
+      if (b2) b2.checked = bulkModeEnabled;
+    }
+
+    function setBulkMode(enabled) {
+      bulkModeEnabled = !!enabled;
+      bulkSelectedMap[String(selectedTableName || '')] = {};
+      padBuffer = '';
+      syncBulkSwitches();
+      renderCashier();
+      renderWaiter();
+    }
+
     function showView(viewId) {
       openRowMenuIdx = null;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -640,10 +677,12 @@
       } else if (viewId === 'cashier') {
         setActiveNav('cashier-tables');
         document.getElementById('view-cashier').classList.add('active');
+        syncBulkSwitches();
         renderCashier();
       } else if (viewId === 'waiter') {
         setActiveNav('waiter-tables');
         document.getElementById('view-waiter').classList.add('active');
+        syncBulkSwitches();
         renderWaiter();
       } else {
         setActiveNav(viewId);
@@ -691,6 +730,66 @@
     const getOpenOrder = (name) => orders.find(o => o.location_label === name && !o.is_paid && o.status !== 'kapatildi');
     const calcItemLineTotal = (it) => (it.is_cancelled || it.is_comp) ? 0 : Number(it.qty || 1) * Number(it.unit_price || 0);
     const recalcOrder = (o) => { if (o) o.total_amount = (o.order_items || []).reduce((s, it) => s + calcItemLineTotal(it), 0); };
+
+    function getTablePickedMap(tableName = selectedTableName) {
+      const k = String(tableName || '');
+      if (!bulkSelectedMap[k]) bulkSelectedMap[k] = {};
+      return bulkSelectedMap[k];
+    }
+
+    function groupOrderItemsForBulk(items) {
+      const map = new Map();
+      (items || []).forEach((it) => {
+        if (it.is_cancelled) return;
+        const unitPriceRaw = Number(it.unit_price || 0);
+        const key = `${it.product_name}__${unitPriceRaw}__${it.is_comp ? 'COMP' : 'STD'}`;
+        const qty = Number(it.qty || 1);
+        const unitPrice = it.is_comp ? 0 : unitPriceRaw;
+        if (!map.has(key)) {
+          map.set(key, { key, product_name: it.product_name, unit_price: unitPrice, is_comp: !!it.is_comp, totalQty: 0, lineTotal: 0 });
+        }
+        const g = map.get(key);
+        g.totalQty += qty;
+        g.lineTotal += qty * unitPrice;
+      });
+      return Array.from(map.values());
+    }
+
+    function getBulkSelectedAmount(o, tableName = selectedTableName) {
+      if (!o) return 0;
+      const picked = getTablePickedMap(tableName);
+      const groups = groupOrderItemsForBulk(o.order_items || []);
+      return groups.reduce((sum, g) => sum + Math.min(g.totalQty, Number(picked[g.key] || 0)) * g.unit_price, 0);
+    }
+
+    function toggleBulkGroupSelect(groupKey, totalQty) {
+      const picked = getTablePickedMap(selectedTableName);
+      const cur = Number(picked[groupKey] || 0);
+      if (cur >= totalQty) delete picked[groupKey];
+      else picked[groupKey] = cur + 1;
+      padBuffer = '';
+      renderCashier();
+      renderWaiter();
+    }
+
+    function consumeBulkSelectedItems(o, tableName = selectedTableName) {
+      const picked = getTablePickedMap(tableName);
+      const groups = groupOrderItemsForBulk(o.order_items || []);
+      const items = o.order_items || [];
+      for (const g of groups) {
+        let need = Math.min(g.totalQty, Number(picked[g.key] || 0));
+        if (need <= 0) continue;
+        for (let i = items.length - 1; i >= 0 && need > 0; i--) {
+          const it = items[i];
+          if (it.is_cancelled || !!it.is_comp !== g.is_comp || it.product_name !== g.product_name) continue;
+          const qty = Number(it.qty || 1);
+          if (qty <= need) { need -= qty; items.splice(i, 1); }
+          else { it.qty = qty - need; need = 0; }
+        }
+      }
+      bulkSelectedMap[String(tableName || '')] = {};
+      recalcOrder(o);
+    }
 
     function renderZones() {
       zoneTabs.innerHTML = ZONES.map(z => `<button class="tab ${z===activeZone?'active':''}" onclick="activeZone='${z}';renderZones();renderTables();">${z}</button>`).join('');
@@ -745,19 +844,36 @@
       ticketOpenedAt.textContent = 'Açılış: ' + new Date(o?.created_at || Date.now()).toLocaleString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
       const items = o?.order_items || [];
       if (o) recalcOrder(o);
-      ticketItems.innerHTML = items.length
-        ? items.map((it, idx) => {
-            const qty = Number(it.qty || 1);
-            const cls = it.is_cancelled ? 'ticket-row is-cancelled' : 'ticket-row';
-            const badge = it.is_comp ? '<span class="comp-badge">İkram</span>' : (it.is_cancelled ? '<span class="comp-badge">İptal</span>' : '');
-            const menuOpen = openRowMenuIdx === idx ? 'open' : '';
-            return `<div class="${cls}"><span>${qty>1?`<b>${qty}x</b> `:''}${it.product_name}${badge}</span><span class="row-menu-wrap"><b>${fmt(calcItemLineTotal(it))}</b><button class="row-dots" onclick="toggleRowMenu(event,${idx})">•••</button><div class="row-menu ${menuOpen}" onclick="event.stopPropagation()"><button onclick="incItemQty(${idx})">+ Adet Artır (+1)</button><button onclick="compItem(${idx})">${it.is_comp?'İkramı Kaldır':'İkram'}</button><button class="danger" onclick="cancelItem(${idx})">İptal Et</button></div></span></div>`;
-          }).join('')
-        : '<div style="padding:36px 14px;text-align:center;color:#757e86;">Bu masada adisyon yok</div>';
+
+      if (!items.length) {
+        ticketItems.innerHTML = '<div style="padding:36px 14px;text-align:center;color:#757e86;">Bu masada adisyon yok</div>';
+      } else if (bulkModeEnabled) {
+        const groups = groupOrderItemsForBulk(items);
+        const picked = getTablePickedMap(selectedTableName);
+        ticketItems.innerHTML =
+          '<div class="bulk-header">ÖDENECEK ÜRÜNLERİ SEÇ</div>' +
+          groups.map(g => {
+            const selCount = Math.min(g.totalQty, Number(picked[g.key] || 0));
+            const cls = selCount > 0 ? 'ticket-row bulk-row selected' : 'ticket-row bulk-row';
+            const badge = g.is_comp ? '<span class="comp-badge">İkram</span>' : '';
+            const pickedTag = selCount > 0 ? `<span class="bulk-picked-tag">${selCount} seçili</span>` : '';
+            return `<div class="${cls}" onclick="toggleBulkGroupSelect('${g.key.replace(/'/g,"\\'")}',${g.totalQty})"><span>${g.product_name} <span class="bulk-qty">x${g.totalQty}</span>${badge}${pickedTag}</span><b>${fmt(g.lineTotal)}</b></div>`;
+          }).join('');
+      } else {
+        ticketItems.innerHTML = items.map((it, idx) => {
+          const qty = Number(it.qty || 1);
+          const cls = it.is_cancelled ? 'ticket-row is-cancelled' : 'ticket-row';
+          const badge = it.is_comp ? '<span class="comp-badge">İkram</span>' : (it.is_cancelled ? '<span class="comp-badge">İptal</span>' : '');
+          const menuOpen = openRowMenuIdx === idx ? 'open' : '';
+          return `<div class="${cls}"><span>${qty>1?`<b>${qty}x</b> `:''}${it.product_name}${badge}</span><span class="row-menu-wrap"><b>${fmt(calcItemLineTotal(it))}</b><button class="row-dots" onclick="toggleRowMenu(event,${idx})">•••</button><div class="row-menu ${menuOpen}" onclick="event.stopPropagation()"><button onclick="incItemQty(${idx})">+ Adet Artır (+1)</button><button onclick="compItem(${idx})">${it.is_comp?'İkramı Kaldır':'İkram'}</button><button class="danger" onclick="cancelItem(${idx})">İptal Et</button></div></span></div>`;
+        }).join('');
+      }
+
       const total = Number(o?.total_amount || 0), paid = Number(o?.paid_amount || 0), disc = Number(orderDiscounts[selectedTableName] || 0);
       const rem = Math.max(0, total - paid - disc);
+      const bulkSelectedAmt = bulkModeEnabled ? getBulkSelectedAmount(o, selectedTableName) : 0;
       sumTotal.textContent = fmt(total); sumPaid.textContent = fmt(paid); sumDiscount.textContent = fmt(disc); sumRemaining.textContent = fmt(rem);
-      numpadDisplay.textContent = padBuffer ? fmt(padBuffer) : fmt(rem);
+      numpadDisplay.textContent = padBuffer ? fmt(padBuffer) : fmt(bulkSelectedAmt > 0 ? bulkSelectedAmt : rem);
     }
 
     async function addItemToLocation(locationName, name, price) {
@@ -781,10 +897,32 @@
     function renderWaiter() {
       waiterTitle.textContent = selectedTableName || 'İç Masa 1';
       const o = getOpenOrder(selectedTableName);
-      const items = (o?.order_items || []).filter(it => !it.is_cancelled);
-      waiterTicketBox.innerHTML = items.length
-        ? items.map(it => `<div class="ticket-row"><span>${Number(it.qty||1)>1?`<b>${it.qty}x</b> `:''}${it.product_name}${it.is_comp?' <span class="comp-badge">İkram</span>':''}</span><b>${fmt(calcItemLineTotal(it))}</b></div>`).join('')
-        : '<div class="waiter-empty">Bu masada adisyon yok</div>';
+      const items = o?.order_items || [];
+
+      if (!items.length) {
+        waiterTicketBox.innerHTML = '<div class="waiter-empty">Bu masada adisyon yok</div>';
+      } else if (bulkModeEnabled) {
+        const groups = groupOrderItemsForBulk(items);
+        const picked = getTablePickedMap(selectedTableName);
+        const selectedAmt = getBulkSelectedAmount(o, selectedTableName);
+        waiterTicketBox.innerHTML =
+          `<div class="bulk-header">ÖDENECEK ÜRÜNLERİ SEÇ${selectedAmt > 0 ? ` — ${fmt(selectedAmt)}` : ''}</div>` +
+          groups.map(g => {
+            const selCount = Math.min(g.totalQty, Number(picked[g.key] || 0));
+            const cls = selCount > 0 ? 'ticket-row bulk-row selected' : 'ticket-row bulk-row';
+            const badge = g.is_comp ? '<span class="comp-badge">İkram</span>' : '';
+            const pickedTag = selCount > 0 ? `<span class="bulk-picked-tag">${selCount} seçili</span>` : '';
+            return `<div class="${cls}" onclick="toggleBulkGroupSelect('${g.key.replace(/'/g,"\\'")}',${g.totalQty})"><span>${g.product_name} <span class="bulk-qty">x${g.totalQty}</span>${badge}${pickedTag}</span><b>${fmt(g.lineTotal)}</b></div>`;
+          }).join('');
+      } else {
+        waiterTicketBox.innerHTML = items.map(it => {
+          const qty = Number(it.qty || 1);
+          const cls = it.is_cancelled ? 'ticket-row is-cancelled' : 'ticket-row';
+          const badge = it.is_comp ? '<span class="comp-badge">İkram</span>' : (it.is_cancelled ? '<span class="comp-badge">İptal</span>' : '');
+          return `<div class="${cls}"><span>${qty>1?`<b>${qty}x</b> `:''}${it.product_name}${badge}</span><b>${fmt(calcItemLineTotal(it))}</b></div>`;
+        }).join('');
+      }
+
       waiterCatsCol.innerHTML = menuData.map(c => `<button class="waiter-cat-btn ${c.id===activeCatId?'active':''}" onclick="activeCatId='${c.id}';renderWaiter();"><span>${c.name}</span><span>›</span></button>`).join('');
       const cat = menuData.find(c => c.id === activeCatId) || menuData[0];
       waiterProdsCol.innerHTML = (cat?.items || []).map(i => `<button class="waiter-prod-btn" onclick="addItemToLocation(selectedTableName,'${String(i.name).replace(/'/g,"\\'")}',${Number(i.price||0)}).then(renderWaiter)"><span>${i.name}</span><span>${fmt(i.price)}</span></button>`).join('');
@@ -812,16 +950,28 @@
 
     async function payOrder(method) {
       const o = getOpenOrder(selectedTableName); if (!o) return;
-      const rem = Math.max(0, Number(o.total_amount||0) - Number(o.paid_amount||0) - Number(orderDiscounts[selectedTableName]||0));
-      const amt = padBuffer ? Number(padBuffer) : rem;
+      const bulkSelectedAmt = bulkModeEnabled ? getBulkSelectedAmount(o, selectedTableName) : 0;
+      const disc = Number(orderDiscounts[selectedTableName] || 0);
+      const rem = Math.max(0, Number(o.total_amount||0) - Number(o.paid_amount||0) - disc);
+      const amt = padBuffer ? Number(padBuffer) : (bulkSelectedAmt > 0 ? bulkSelectedAmt : rem);
+
       o.paid_amount = Number(o.paid_amount || 0) + amt;
       o.payment_method = method;
-      if (o.paid_amount >= Number(o.total_amount||0) - Number(orderDiscounts[selectedTableName]||0)) { o.is_paid = true; o.status = 'odendi'; }
+
+      if (bulkModeEnabled && bulkSelectedAmt > 0 && !padBuffer) {
+        consumeBulkSelectedItems(o, selectedTableName);
+        o.paid_amount = Math.max(0, Number(o.paid_amount || 0) - amt);
+        if ((o.order_items || []).length === 0) { o.is_paid = true; o.status = 'odendi'; }
+      } else if (o.paid_amount >= Number(o.total_amount||0) - disc) {
+        o.is_paid = true; o.status = 'odendi';
+      }
+
       padBuffer = ''; saveJson('vb_orders', orders);
       if (sb && !String(o.id).startsWith('loc-') && !String(o.id).startsWith('demo-')) {
         await sb.from('orders').update({ is_paid: o.is_paid, payment_method: method, total_amount: o.total_amount, status: o.status }).eq('id', o.id);
       }
       renderCashier();
+      renderWaiter();
     }
 
     async function closeOrderWithoutPay() {
@@ -928,6 +1078,7 @@
       alert('Menü Supabase ile eşitlendi.');
     }
 
+    syncBulkSwitches();
     renderZones(); renderTables(); renderCashier();
     initSupabase(false);
   </script>
