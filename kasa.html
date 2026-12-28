@@ -20,6 +20,9 @@
       --danger: #dc4c4c;
       --open-bg: #589976;
       --open-border: #3f7a5b;
+      --cat-bg: #b9c8be;
+      --cat-active: #0f8a96;
+      --row-bg: #c6d3ca;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
@@ -79,7 +82,6 @@
     }
     .tab.active { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
 
-    /* 1. Görseldeki gibi sade 3-5 sütun masa ızgarası */
     .tables-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
     @media (min-width: 1280px) { .tables-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
     @media (max-width: 720px) { .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -95,8 +97,7 @@
     .table-card.open .table-name { color: #fff; font-weight: 700; }
     .table-sub { font-size: 12px; color: rgba(255,255,255,0.92); margin-top: 5px; font-weight: 600; }
 
-    /* 2. Görseldeki gibi sade Masa İçi Adisyon */
-    .waiter-layout { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 12px; height: 100%; min-height: 0; }
+    .waiter-layout { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 12px; height: 100%; min-height: 0; }
     @media (max-width: 960px) { .waiter-layout { grid-template-columns: 1fr; } }
 
     .ticket-panel {
@@ -127,16 +128,48 @@
     .sum-grid .strong { font-weight: 800; color: #0f172a; font-size: 15px; }
     .ticket-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; justify-content: space-between; }
 
-    .menu-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
-    .panel-head { padding: 10px 12px; border-bottom: 1px solid var(--border); background: #f8fafc; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .menu-picker { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .cat-box { border: 1px solid #dce4d4; border-radius: 4px; overflow: hidden; }
-    .cat-head { width: 100%; background: #eef3e8; border: 0; padding: 9px 11px; text-align: left; font-weight: 700; font-size: 12px; color: #1e293b; cursor: pointer; display: flex; justify-content: space-between; }
-    .cat-items { display: none; padding: 5px; gap: 5px; flex-direction: column; }
-    .cat-items.open { display: flex; }
-    .prod-btn { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 4px; background: #fff; cursor: pointer; font-size: 13px; text-align: left; }
-    .prod-btn:hover { background: #f1f7ed; border-color: var(--accent); }
-    .prod-price { font-weight: 700; color: var(--accent); margin-left: 8px; white-space: nowrap; }
+    /* 2. Görseldeki gibi iki sütunlu Menü Seçici */
+    .menu-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 4px;
+      display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+    }
+    .panel-head {
+      padding: 9px 12px; border-bottom: 1px solid var(--border); background: #f3f7ee;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .menu-split {
+      flex: 1; display: grid; grid-template-columns: 230px minmax(0, 1fr);
+      min-height: 0; overflow: hidden; background: #eef3ec;
+    }
+    @media (max-width: 720px) {
+      .menu-split { grid-template-columns: 165px minmax(0, 1fr); }
+    }
+    .cat-column {
+      border-right: 1px solid #cbd6cc; overflow-y: auto; padding: 6px;
+      display: flex; flex-direction: column; gap: 4px; background: #e8efe8;
+    }
+    .cat-item-btn {
+      width: 100%; border: 0; border-radius: 3px; background: var(--cat-bg); color: #1e293b;
+      padding: 12px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; text-align: left;
+      transition: background .1s;
+    }
+    .cat-item-btn:hover { background: #a8b9ae; }
+    .cat-item-btn.active { background: var(--cat-active); color: #fff; font-weight: 700; }
+    .cat-arrow { font-size: 15px; line-height: 1; opacity: 0.9; margin-left: 8px; }
+
+    .products-column {
+      overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px;
+      background: #f4f7f2;
+    }
+    .prod-row-btn {
+      width: 100%; border: 0; border-radius: 2px; background: var(--row-bg); color: #1e293b;
+      padding: 14px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; text-align: left;
+      transition: background .1s;
+    }
+    .prod-row-btn:hover { background: #b2c3b8; }
+    .prod-price { font-weight: 700; color: #0f172a; margin-left: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
     .pay-box { padding: 14px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
     @media (max-width: 820px) { .pay-box { grid-template-columns: 1fr; } }
@@ -205,13 +238,11 @@
       <button class="btn success" onclick="saveSupabaseConfig()">Bağlan</button>
     </div>
 
-    <!-- Kasa / Masalar (1. Görsel düzeni) -->
     <section id="view-tables" class="view active">
       <div id="zoneTabs" class="tabs"></div>
       <div id="tablesGrid" class="tables-grid"></div>
     </section>
 
-    <!-- Masa İçi / Garson Adisyon (2. Görsel düzeni) -->
     <section id="view-waiter" class="view">
       <div class="waiter-layout">
         <div class="ticket-panel">
@@ -250,15 +281,17 @@
 
         <div class="menu-panel">
           <div class="panel-head">
-            <strong style="font-size:13px;">Menü</strong>
+            <strong id="selectedCatLabel" style="font-size:13px;">Menü</strong>
             <button class="btn" onclick="openCustomItemModal()">+ Özel Kalem</button>
           </div>
-          <div id="waiterMenuPicker" class="menu-picker"></div>
+          <div class="menu-split">
+            <div id="waiterCatColumn" class="cat-column"></div>
+            <div id="waiterProductsColumn" class="products-column"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Menü Yönetimi -->
     <section id="view-menu" class="view">
       <div class="menu-panel" style="padding:12px;overflow:auto;">
         <div class="form-row" style="margin-bottom:10px;">
@@ -271,7 +304,6 @@
       </div>
     </section>
 
-    <!-- Aktif Ürünler -->
     <section id="view-active-items" class="view">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn" onclick="setAllItemsActive(true)">Tümünü Aç</button>
@@ -280,7 +312,6 @@
       <div id="activeMatrix" class="matrix-grid"></div>
     </section>
 
-    <!-- Kapatılanlar -->
     <section id="view-closed" class="view">
       <div class="menu-panel" style="padding:12px;overflow:auto;">
         <div id="closedList"></div>
@@ -288,7 +319,6 @@
     </section>
   </div>
 
-  <!-- Modal: Adisyon Notu -->
   <div id="noteModal" class="modal-backdrop">
     <div class="modal">
       <h3>Adisyon Notu</h3>
@@ -300,7 +330,6 @@
     </div>
   </div>
 
-  <!-- Modal: İndirim -->
   <div id="discountModal" class="modal-backdrop">
     <div class="modal">
       <h3>İndirim (TL)</h3>
@@ -312,7 +341,6 @@
     </div>
   </div>
 
-  <!-- Modal: Ödeme Al -->
   <div id="paymentModal" class="modal-backdrop">
     <div class="modal">
       <h3>Ödeme Al — <span id="payModalRemaining">0.00 TL</span></h3>
@@ -336,7 +364,6 @@
     </div>
   </div>
 
-  <!-- Modal: Özel Kalem -->
   <div id="customItemModal" class="modal-backdrop">
     <div class="modal">
       <h3>Özel Kalem</h3>
@@ -355,7 +382,6 @@
     </div>
   </div>
 
-  <!-- Modal: Masa Düzenle -->
   <div id="tableEditorModal" class="modal-backdrop">
     <div class="modal">
       <h3>Masa Düzeni</h3>
@@ -375,7 +401,6 @@
     </div>
   </div>
 
-  <!-- Modal: Taşı / Birleştir -->
   <div id="moveModal" class="modal-backdrop">
     <div class="modal">
       <h3>Taşı / Birleştir</h3>
@@ -405,7 +430,7 @@
     ];
 
     const DEFAULT_MENU = [
-      { id: 'cat-fav', name: 'Favori Ürünler', items: [
+      { id: 'cat-fav', name: 'favori ürünler', items: [
         { id: 'i-su', name: 'Pınar Su', price: 25, is_active: true },
         { id: 'i-cay', name: 'Bardak Çay', price: 40, is_active: true },
         { id: 'i-tk', name: 'Türk Kahvesi', price: 100, is_active: true }
@@ -548,12 +573,12 @@
       }
       return saved;
     })();
+    let activeCatId = menuData[0]?.id || 'cat-fav';
     let orderNotes = JSON.parse(localStorage.getItem('vb_order_notes') || '{}');
     let orderDiscounts = JSON.parse(localStorage.getItem('vb_order_discounts') || '{}');
     let orders = [];
     let activeZone = 'Tümü';
     let selectedTableName = null;
-    let openCatIds = new Set(['cat-fav', 'cat-penne', 'cat-soguk']);
     let padBuffer = '';
 
     const fmt = (n) => Number(n || 0).toFixed(2) + ' TL';
@@ -588,7 +613,7 @@
         renderZones(); renderTables();
       } else if (viewId === 'waiter') {
         title.textContent = 'Garson';
-        sub.textContent = 'Ürün eklemek için sağ menüden seç';
+        sub.textContent = 'Soldan kategori seç, sağdan ürüne bas';
         renderWaiter(true);
       } else if (viewId === 'menu') {
         title.textContent = 'Menü';
@@ -729,39 +754,42 @@
       document.getElementById('sumRemaining').textContent = fmt(remaining);
     }
 
-    function renderWaiterMenuOnly() {
-      document.getElementById('waiterMenuPicker').innerHTML = menuData.map(cat => {
-        const activeItems = (cat.items || []).filter(i => i.is_active !== false);
-        const isOpen = openCatIds.has(cat.id);
-        return `
-          <div class="cat-box">
-            <button class="cat-head" onclick="toggleCat('${cat.id}')">
-              <span>${cat.name}</span>
-              <span>${activeItems.length} ${isOpen ? '▾' : '▸'}</span>
+    function renderMenuSplit() {
+      if (!menuData.some(c => c.id === activeCatId)) {
+        activeCatId = menuData[0]?.id || '';
+      }
+
+      document.getElementById('waiterCatColumn').innerHTML = menuData.map(cat => `
+        <button class="cat-item-btn ${cat.id === activeCatId ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+          <span>${cat.name}</span>
+          <span class="cat-arrow">›</span>
+        </button>
+      `).join('');
+
+      const activeCat = menuData.find(c => c.id === activeCatId);
+      document.getElementById('selectedCatLabel').textContent = activeCat ? activeCat.name : 'Menü';
+
+      const activeItems = (activeCat?.items || []).filter(i => i.is_active !== false);
+      document.getElementById('waiterProductsColumn').innerHTML = activeItems.length
+        ? activeItems.map(it => `
+            <button class="prod-row-btn" onclick="addProductToOrder('${it.name.replace(/'/g, "\\'")}', ${Number(it.price || 0)})">
+              <span>${it.name}</span>
+              <span class="prod-price">${fmt(it.price)}</span>
             </button>
-            <div class="cat-items ${isOpen ? 'open' : ''}">
-              ${activeItems.map(it => `
-                <button class="prod-btn" onclick="addProductToOrder('${it.name.replace(/'/g, "\\'")}', ${Number(it.price || 0)})">
-                  <span>${it.name}</span>
-                  <span class="prod-price">${fmt(it.price)}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
+          `).join('')
+        : `<div style="padding:20px;color:var(--muted);font-size:13px;text-align:center;">Bu kategoride aktif ürün yok.</div>`;
+
       menuDirty = false;
+    }
+
+    function selectCategory(catId) {
+      activeCatId = catId;
+      renderMenuSplit();
     }
 
     function renderWaiter(forceMenu = false) {
       renderWaiterItemsOnly();
-      if (forceMenu || menuDirty) renderWaiterMenuOnly();
-    }
-
-    function toggleCat(id) {
-      if (openCatIds.has(id)) openCatIds.delete(id);
-      else openCatIds.add(id);
-      renderWaiterMenuOnly();
+      if (forceMenu || menuDirty) renderMenuSplit();
     }
 
     async function addProductToOrder(name, price, qty = 1, note = '') {
@@ -938,6 +966,7 @@
     function forceLoadDefaultMenu() {
       if (!confirm('Venüs Bowling menüsü yüklensin mi?')) return;
       menuData = JSON.parse(JSON.stringify(DEFAULT_MENU));
+      activeCatId = menuData[0]?.id || '';
       saveMenuLocal();
       renderMenuEditor();
     }
@@ -973,7 +1002,7 @@
       if (!name) return;
       const id = 'cat-' + Date.now();
       menuData.push({ id, name, items: [] });
-      openCatIds.add(id);
+      activeCatId = id;
       document.getElementById('newCatName').value = '';
       saveMenuLocal(); renderMenuEditor();
     }
