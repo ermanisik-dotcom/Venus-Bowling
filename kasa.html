@@ -27,7 +27,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; }
 
-    /* Sol Menü */
     .sidebar {
       width: 205px;
       background: var(--sidebar);
@@ -36,81 +35,40 @@
       flex-direction: column;
       flex-shrink: 0;
     }
-    .brand {
-      padding: 15px 14px;
-      font-weight: 700;
-      font-size: 15px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
+    .brand { padding: 15px 14px; font-weight: 700; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .brand small { display: block; font-weight: 400; font-size: 11px; color: #94a3b8; margin-top: 3px; }
     .nav-group { padding: 8px 14px 4px; font-size: 10px; letter-spacing: .06em; color: #94a3b8; text-transform: uppercase; }
     .nav-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 0;
-      color: #cbd5e1;
-      padding: 11px 14px;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      width: 100%; text-align: left; background: transparent; border: 0; color: #cbd5e1;
+      padding: 11px 14px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px;
     }
     .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
     .nav-btn.active { background: #1e293b; color: #38bdf8; border-left: 3px solid #38bdf8; font-weight: 600; }
     .sidebar-footer { margin-top: auto; padding: 12px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 11px; color: #94a3b8; }
 
-    /* Ana Alan */
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
     .topbar {
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: var(--muted);
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px;
+      border-radius: 999px; background: #f1f5f9; color: var(--muted); font-weight: 600;
     }
     .status-pill.ok { background: #dcfce7; color: #166534; }
     .status-pill.err { background: #ffe4e6; color: #9f1239; }
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .legend {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 10px;
-      color: #334155;
-      background: rgba(255,255,255,0.65);
-      padding: 5px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 2px; font-size: 10px; color: #334155;
+      background: rgba(255,255,255,0.65); padding: 5px 8px; border-radius: 4px; border: 1px solid var(--border);
     }
     .legend span { display: inline-flex; align-items: center; gap: 5px; }
     .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
 
     .btn {
-      border: 1px solid #b8c4ae;
-      background: #fff;
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 4px;
-      font-size: 13px;
-      cursor: pointer;
-      font-weight: 600;
+      border: 1px solid #b8c4ae; background: #fff; color: var(--text); padding: 7px 12px;
+      border-radius: 4px; font-size: 13px; cursor: pointer; font-weight: 600;
     }
     .btn:hover { background: #f8fafc; }
     .btn.primary { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
@@ -119,65 +77,26 @@
     .btn.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
     .btn.teal { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Supabase Ayar Çubuğu */
     .config-bar {
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      display: none;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
+      background: #f8fafc; border-bottom: 1px solid var(--border); padding: 10px 16px;
+      display: none; gap: 8px; flex-wrap: wrap; align-items: center;
     }
     .config-bar.show { display: flex; }
-    .config-bar input {
-      padding: 7px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 13px;
-      min-width: 240px;
-      flex: 1;
-    }
+    .config-bar input { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; min-width: 240px; flex: 1; }
 
-    /* Görünümler */
     .view { display: none; flex: 1; overflow: auto; padding: 14px 16px; }
     .view.active { display: flex; flex-direction: column; gap: 12px; }
 
-    /* Sekmeler */
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .tab {
-      padding: 6px 12px;
-      border-radius: 4px;
-      background: transparent;
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 600;
-      color: #475569;
-      cursor: pointer;
-    }
+    .tab { padding: 6px 12px; border-radius: 4px; background: transparent; border: 1px solid transparent; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer; }
     .tab:hover { background: rgba(255,255,255,0.5); }
     .tab.active { background: #fff; color: #0f172a; border-color: var(--border); }
 
-    /* Masa / Hat Izgarası — Yan Yana 5 Sütun */
-    .tables-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      width: 100%;
-    }
+    .tables-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; }
     .table-card {
-      background: #f8faf8;
-      border: 1px solid #cbd5c2;
-      border-radius: 3px;
-      padding: 20px 12px;
-      min-height: 104px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      transition: transform .08s, box-shadow .12s, background .12s;
-      text-align: center;
+      background: #f8faf8; border: 1px solid #cbd5c2; border-radius: 3px; padding: 20px 12px;
+      min-height: 104px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      cursor: pointer; transition: transform .08s, box-shadow .12s, background .12s; text-align: center;
     }
     .table-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,0.08); background: #fff; }
     .table-card.open { background: var(--open-bg); border-color: var(--open-border); color: #fff; }
@@ -188,260 +107,67 @@
     .table-amount { font-size: 14px; font-weight: 800; color: #fff; margin-top: 6px; }
     .table-count { font-size: 11px; color: rgba(255,255,255,0.92); margin-top: 2px; }
 
-    @media (max-width: 1180px) {
-      .tables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 700px) {
-      .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .table-card { min-height: 92px; padding: 14px 8px; }
-      .table-name { font-size: 15px; }
-    }
+    @media (max-width: 1180px) { .tables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
 
-    /* Garson / Masa Adisyon Ekranı */
-    .waiter-layout {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 12px;
-      height: 100%;
-      min-height: 0;
-    }
-    @media (max-width: 960px) {
-      .waiter-layout { grid-template-columns: 1fr; }
-    }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 0;
-    }
-    .panel-header {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .waiter-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; height: 100%; min-height: 0; }
+    @media (max-width: 960px) { .waiter-layout { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+    .panel-header { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; gap: 8px; flex-wrap: wrap; }
     .items-list { flex: 1; overflow-y: auto; padding: 10px 14px; background: var(--sage); }
-    .item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 10px;
-      background: #fff;
-      border: 1px solid #d7e2cc;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: #fff; border: 1px solid #d7e2cc; border-radius: 6px; margin-bottom: 6px; font-size: 13px; }
     .item-row small { display: block; color: var(--muted); font-size: 11px; }
-    .summary-box {
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      background: #f8fafc;
-      font-size: 13px;
-    }
+    .summary-box { border-top: 1px solid var(--border); padding: 10px 14px; background: #f8fafc; font-size: 13px; }
     .summary-line { display: flex; justify-content: space-between; margin: 4px 0; }
     .summary-line.total { font-weight: 800; font-size: 15px; }
 
-    /* Sağ Kategori Akordiyonu */
     .menu-picker { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .cat-box { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #fff; }
-    .cat-head {
-      width: 100%;
-      background: #e2e8f0;
-      border: 0;
-      padding: 10px 12px;
-      text-align: left;
-      font-weight: 700;
-      font-size: 13px;
-      color: #1e293b;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .cat-head { width: 100%; background: #e2e8f0; border: 0; padding: 10px 12px; text-align: left; font-weight: 700; font-size: 13px; color: #1e293b; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
     .cat-head:hover { background: #cbd5e1; }
     .cat-items { display: none; padding: 6px; gap: 6px; flex-direction: column; }
     .cat-items.open { display: flex; }
-    .prod-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 10px;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      background: #f8fafc;
-      cursor: pointer;
-      font-size: 13px;
-      text-align: left;
-    }
+    .prod-btn { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border: 1px solid #e2e8f0; border-radius: 6px; background: #f8fafc; cursor: pointer; font-size: 13px; text-align: left; }
     .prod-btn:hover { background: #ecfeff; border-color: #0284c7; }
     .prod-price { font-weight: 700; color: var(--accent); white-space: nowrap; margin-left: 8px; }
 
-    /* Kasa / Numpad Ekranı */
-    .cashier-layout {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 12px;
-      height: 100%;
-      min-height: 0;
-    }
-    @media (max-width: 960px) {
-      .cashier-layout { grid-template-columns: 1fr; }
-    }
-    .amount-display {
-      background: #ecfccb;
-      border-bottom: 1px solid #d9f99d;
-      padding: 18px 16px;
-      text-align: right;
-      font-size: 34px;
-      font-weight: 800;
-      color: #1e293b;
-    }
-    .pay-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 10px;
-      padding: 12px;
-      flex: 1;
-    }
+    .cashier-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; height: 100%; min-height: 0; }
+    @media (max-width: 960px) { .cashier-layout { grid-template-columns: 1fr; } }
+    .amount-display { background: #ecfccb; border-bottom: 1px solid #d9f99d; padding: 18px 16px; text-align: right; font-size: 34px; font-weight: 800; color: #1e293b; }
+    .pay-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; padding: 12px; flex: 1; }
     .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .num-key {
-      border: 1px solid var(--border);
-      background: #e2e8f0;
-      border-radius: 6px;
-      font-size: 20px;
-      font-weight: 700;
-      cursor: pointer;
-      min-height: 48px;
-    }
+    .num-key { border: 1px solid var(--border); background: #e2e8f0; border-radius: 6px; font-size: 20px; font-weight: 700; cursor: pointer; min-height: 48px; }
     .num-key:hover { background: #cbd5e1; }
     .pay-buttons { display: flex; flex-direction: column; gap: 8px; }
-    .pay-btn {
-      flex: 1;
-      border: 0;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      min-height: 46px;
-    }
+    .pay-btn { flex: 1; border: 0; border-radius: 6px; font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; min-height: 46px; }
     .pay-btn.cash { background: #14b8a6; }
     .pay-btn.card { background: #0ea5e9; }
     .pay-btn.other { background: #64748b; }
     .pay-btn.close { background: #f87171; }
 
-    /* Menü Yönetimi */
-    .menu-cat-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .menu-cat-bar {
-      background: #f1f5f9;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .menu-cat-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+    .menu-cat-bar { background: #f1f5f9; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
     .menu-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .menu-table th, .menu-table td {
-      padding: 8px 12px;
-      border-bottom: 1px solid #eef2f6;
-      text-align: left;
-    }
-    .menu-table input[type="text"], .menu-table input[type="number"] {
-      padding: 5px 8px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      font-size: 13px;
-      width: 100%;
-    }
+    .menu-table th, .menu-table td { padding: 8px 12px; border-bottom: 1px solid #eef2f6; text-align: left; }
+    .menu-table input[type="text"], .menu-table input[type="number"] { padding: 5px 8px; border: 1px solid var(--border); border-radius: 5px; font-size: 13px; width: 100%; }
 
-    /* Aktif Ürünleri Yönet — Var/Yok Matrisi */
-    .matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
-    }
-    .matrix-col {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-    }
-    .matrix-col h4 {
-      font-size: 13px;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-    }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 2px;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .matrix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .matrix-col { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .matrix-col h4 { font-size: 13px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; }
+    .check-row { display: flex; align-items: center; gap: 8px; padding: 5px 2px; font-size: 13px; cursor: pointer; }
     .check-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
 
-    /* Modallar */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.show { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 10px;
-      width: 100%;
-      max-width: 500px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
+    .modal { background: #fff; border-radius: 10px; width: 100%; max-width: 500px; padding: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 90vh; overflow-y: auto; }
     .form-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .form-row input, .form-row select {
-      flex: 1;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 13px;
-    }
+    .form-row input, .form-row select { flex: 1; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
   </style>
 </head>
 <body>
 
-  <!-- Sol Menü -->
   <aside class="sidebar">
-    <div class="brand">
-      Venüs Bowling
-      <small>POS • Garson • Kasa</small>
-    </div>
+    <div class="brand">Venüs Bowling<small>POS • Garson • Kasa</small></div>
     <div class="nav-group">Restoran / Salon</div>
     <button class="nav-btn active" data-view="tables" onclick="showView('tables')">🍽️ Garson (Masalar)</button>
     <button class="nav-btn" data-view="cashier" onclick="showView('cashier')">💳 Kasa (Tahsilat)</button>
@@ -453,7 +179,6 @@
     <div class="sidebar-footer">Tenant: <b>venus-bowling</b></div>
   </aside>
 
-  <!-- Ana Alan -->
   <div class="main">
     <header class="topbar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -475,20 +200,17 @@
       </div>
     </header>
 
-    <!-- Supabase Ayar Çubuğu -->
     <div id="configBar" class="config-bar">
       <input id="sbUrl" type="text" placeholder="https://velpbddkpllwdspsxavp.supabase.co" />
       <input id="sbKey" type="password" placeholder="Publishable / Anon Key" />
       <button class="btn success" onclick="saveSupabaseConfig()">Bağlan ve Kaydet</button>
     </div>
 
-    <!-- 1. Garson / Kasa: Masa / Hat Izgarası (5 Sütun) -->
     <section id="view-tables" class="view active">
       <div id="zoneTabs" class="tabs"></div>
       <div id="tablesGrid" class="tables-grid"></div>
     </section>
 
-    <!-- 2. Garson: Seçili Masa Adisyon + Sağ Kategori/Ürün Seçici -->
     <section id="view-waiter" class="view">
       <div class="waiter-layout">
         <div class="panel">
@@ -519,7 +241,6 @@
       </div>
     </section>
 
-    <!-- 3. Kasa: Numpad + Tahsilat -->
     <section id="view-cashier" class="view">
       <div class="cashier-layout">
         <div class="panel">
@@ -570,7 +291,6 @@
       </div>
     </section>
 
-    <!-- 4. Menü Ayarları -->
     <section id="view-menu" class="view">
       <div class="panel" style="padding:14px;overflow:visible;">
         <div class="form-row" style="margin-bottom:12px;">
@@ -583,12 +303,9 @@
       </div>
     </section>
 
-    <!-- 5. Aktif Ürünleri Yönet -->
     <section id="view-active-items" class="view">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <div style="font-size:13px;color:var(--muted);">
-          İşaretli ürünler Garson/Kasa ekranında görünür; işareti kaldırılanlar otomatik pasife düşer.
-        </div>
+        <div style="font-size:13px;color:var(--muted);">İşaretli ürünler Garson/Kasa ekranında görünür; işareti kaldırılanlar otomatik pasife düşer.</div>
         <div style="display:flex;gap:8px;">
           <button class="btn" onclick="setAllItemsActive(true)">Tümünü Aç</button>
           <button class="btn" onclick="setAllItemsActive(false)">Tümünü Kapat</button>
@@ -598,7 +315,6 @@
       <div id="activeMatrix" class="matrix-grid"></div>
     </section>
 
-    <!-- 6. Kapatılanlar -->
     <section id="view-closed" class="view">
       <div class="panel" style="padding:14px;">
         <h3 style="margin-bottom:10px;font-size:15px;">Kapatılan / Ödenen Adisyonlar</h3>
@@ -607,7 +323,6 @@
     </section>
   </div>
 
-  <!-- Modal: Özel Kalem -->
   <div id="customItemModal" class="modal-backdrop">
     <div class="modal">
       <h3>Adisyona Özel Kalem Ekle</h3>
@@ -626,7 +341,6 @@
     </div>
   </div>
 
-  <!-- Modal: Masa Düzenle -->
   <div id="tableEditorModal" class="modal-backdrop">
     <div class="modal">
       <h3>Masa / Hat Düzeni</h3>
@@ -646,7 +360,6 @@
     </div>
   </div>
 
-  <!-- Modal: Taşı / Birleştir -->
   <div id="moveModal" class="modal-backdrop">
     <div class="modal">
       <h3>Adisyon Taşı / Birleştir</h3>
@@ -676,47 +389,33 @@
     ];
 
     const DEFAULT_MENU = [
-      {
-        id: 'cat-fav', name: 'Favori Ürünler',
-        items: [
-          { id: 'i-su', name: 'Su', price: 25, is_active: true },
-          { id: 'i-cay', name: 'Bardak Çay', price: 40, is_active: true },
-          { id: 'i-tk', name: 'Türk Kahvesi', price: 100, is_active: true }
-        ]
-      },
-      {
-        id: 'cat-bowl', name: 'BOWLING',
-        items: [
-          { id: 'i-b1', name: 'Bowling (Kişi Başı)', price: 200, is_active: true },
-          { id: 'i-b2', name: '1 Kişi İlave', price: 150, is_active: true }
-        ]
-      },
-      {
-        id: 'cat-bil', name: 'BİLARDO',
-        items: [
-          { id: 'i-bil1', name: 'Bilardo Açılış', price: 180, is_active: true },
-          { id: 'i-bil2', name: 'Bilardo Eldiven', price: 60, is_active: true }
-        ]
-      },
-      {
-        id: 'cat-ps', name: 'PLAYSTATION',
-        items: [
-          { id: 'i-ps1', name: 'Playstation Açılış', price: 160, is_active: true }
-        ]
-      },
-      {
-        id: 'cat-ozsut', name: 'Özsüt Kampanyaları',
-        items: [
-          { id: 'i-oz1', name: 'Özsüt Fırın Sütlaç + Türk Kahvesi', price: 350, is_active: true },
-          { id: 'i-oz2', name: 'Özsüt Sufle + Türk Kahvesi', price: 400, is_active: true }
-        ]
-      }
+      { id: 'cat-fav', name: 'Favori Ürünler', items: [
+        { id: 'i-su', name: 'Su', price: 25, is_active: true },
+        { id: 'i-cay', name: 'Bardak Çay', price: 40, is_active: true },
+        { id: 'i-tk', name: 'Türk Kahvesi', price: 100, is_active: true }
+      ]},
+      { id: 'cat-bowl', name: 'BOWLING', items: [
+        { id: 'i-b1', name: 'Bowling (Kişi Başı)', price: 200, is_active: true },
+        { id: 'i-b2', name: '1 Kişi İlave', price: 150, is_active: true }
+      ]},
+      { id: 'cat-bil', name: 'BİLARDO', items: [
+        { id: 'i-bil1', name: 'Bilardo Açılış', price: 180, is_active: true },
+        { id: 'i-bil2', name: 'Bilardo Eldiven', price: 60, is_active: true }
+      ]},
+      { id: 'cat-ps', name: 'PLAYSTATION', items: [
+        { id: 'i-ps1', name: 'Playstation Açılış', price: 160, is_active: true }
+      ]},
+      { id: 'cat-ozsut', name: 'Özsüt Kampanyaları', items: [
+        { id: 'i-oz1', name: 'Özsüt Fırın Sütlaç + Türk Kahvesi', price: 350, is_active: true },
+        { id: 'i-oz2', name: 'Özsüt Sufle + Türk Kahvesi', price: 400, is_active: true }
+      ]}
     ];
 
     let sb = null;
     let realtimeChannel = null;
     let realtimeTimer = null;
     let pendingSyncCount = 0;
+    let menuDirty = true;
     let venueTables = JSON.parse(localStorage.getItem('vb_tables') || 'null') || DEFAULT_TABLES;
     let menuData = JSON.parse(localStorage.getItem('vb_menu') || 'null') || DEFAULT_MENU;
     let orders = [];
@@ -735,7 +434,7 @@
     };
 
     const fmt = (n) => Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
-    const saveMenuLocal = () => localStorage.setItem('vb_menu', JSON.stringify(menuData));
+    const saveMenuLocal = () => { localStorage.setItem('vb_menu', JSON.stringify(menuData)); menuDirty = true; };
     const tempId = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
     function setStatus(text, type = '') {
@@ -743,7 +442,6 @@
       el.textContent = text;
       el.className = 'status-pill ' + type;
     }
-
     function toggleConfig() { document.getElementById('configBar').classList.toggle('show'); }
 
     function showView(viewId) {
@@ -751,7 +449,8 @@
       document.getElementById('view-' + viewId).classList.add('active');
       document.getElementById('pageTitle').textContent = TITLES[viewId] || 'Venüs Bowling';
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
-      if (viewId === 'waiter') renderWaiter();
+      if (viewId === 'tables') { renderZones(); renderTables(); }
+      if (viewId === 'waiter') renderWaiter(true);
       if (viewId === 'cashier') renderCashier();
       if (viewId === 'menu') renderMenuEditor();
       if (viewId === 'active-items') renderActiveMatrix();
@@ -782,19 +481,17 @@
       } catch (e) { setStatus('Hata: ' + e.message, 'err'); }
     }
 
-    function scheduleRealtimeReload(delayMs = 250) {
+    function scheduleRealtimeReload(delayMs = 300) {
       if (pendingSyncCount > 0) return;
       clearTimeout(realtimeTimer);
-      realtimeTimer = setTimeout(() => {
-        if (pendingSyncCount === 0) loadOrders();
-      }, delayMs);
+      realtimeTimer = setTimeout(() => { if (pendingSyncCount === 0) loadOrders(); }, delayMs);
     }
 
     function subscribeRealtime() {
       if (!sb) return;
       realtimeChannel = sb.channel('vb-pos-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => scheduleRealtimeReload(250))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'order_items' }, () => scheduleRealtimeReload(250))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => scheduleRealtimeReload(300))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'order_items' }, () => scheduleRealtimeReload(300))
         .subscribe((st) => {
           if (st === 'SUBSCRIBED') setStatus('● Canlı Bağlı (Supabase)', 'ok');
           else if (st === 'CHANNEL_ERROR') setStatus('Bağlı (yenileme modu)', 'err');
@@ -805,20 +502,73 @@
       return (ord.order_items || []).reduce((s, i) => s + Number(i.qty || 0) * Number(i.unit_price || 0), 0);
     }
 
-    function renderActiveViews() {
-      renderZones();
-      renderTables();
-      if (selectedTableName) { renderWaiter(); renderCashier(); }
-      renderClosed();
+    function renderWaiterItemsOnly() {
+      const ord = selectedTableName ? getOpenOrderForTable(selectedTableName) : null;
+      document.getElementById('waiterTableTitle').textContent = selectedTableName || 'Masa seçin';
+      document.getElementById('waiterTableMeta').textContent = ord ? `Adisyon #${String(ord.id).slice(0, 6)} • ${ord.status}` : 'Açık adisyon yok (ürün seçince açılır)';
+
+      const items = ord?.order_items || [];
+      document.getElementById('waiterItemsList').innerHTML = items.length ? items.map(it => `
+        <div class="item-row">
+          <div><strong>${it.qty}x ${it.product_name}</strong>${it.note ? `<small>${it.note}</small>` : ''}</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <b>${fmt(it.qty * it.unit_price)}</b>
+            <button class="btn" style="padding:2px 6px;font-size:11px;color:var(--danger);" onclick="deleteItem('${it.id}','${ord.id}')">Sil</button>
+          </div>
+        </div>
+      `).join('') : `<div style="padding:24px;color:var(--muted);text-align:center;">Bu masada adisyon yok. Sağdan ürün seçin.</div>`;
+
+      document.getElementById('waiterTotal').textContent = fmt(ord?.total_amount || 0);
+      document.getElementById('waiterStatus').textContent = ord ? ord.status : 'Boş';
+    }
+
+    function renderWaiterMenuOnly() {
+      document.getElementById('waiterMenuPicker').innerHTML = menuData.map(cat => {
+        const activeItems = (cat.items || []).filter(i => i.is_active !== false);
+        const isOpen = openCatIds.has(cat.id);
+        return `
+          <div class="cat-box">
+            <button class="cat-head" onclick="toggleCat('${cat.id}')">
+              <span>${cat.name}</span>
+              <span style="font-size:11px;color:var(--muted);">${activeItems.length} aktif • ${isOpen ? '▾' : '▸'}</span>
+            </button>
+            <div class="cat-items ${isOpen ? 'open' : ''}">
+              ${activeItems.length ? activeItems.map(it => `
+                <button class="prod-btn" onclick="addProductToOrder('${it.name.replace(/'/g, "\\'")}', ${Number(it.price || 0)})">
+                  <span>${it.name}</span>
+                  <span class="prod-price">${fmt(it.price)}</span>
+                </button>
+              `).join('') : `<div style="padding:8px;font-size:12px;color:var(--muted);">Bu kategoride aktif ürün yok.</div>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+      menuDirty = false;
+    }
+
+    function renderWaiter(forceMenu = false) {
+      renderWaiterItemsOnly();
+      if (forceMenu || menuDirty) renderWaiterMenuOnly();
     }
 
     async function loadOrders() {
       if (!sb) return;
-      const { data, error } = await sb.from('orders').select('*, order_items(*)').eq('tenant_slug', TENANT).order('created_at', { ascending: false });
+      const sinceIso = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+      const { data, error } = await sb
+        .from('orders')
+        .select('id, location_label, status, is_paid, payment_method, total_amount, created_at, order_items(id, order_id, product_name, qty, unit_price, note)')
+        .eq('tenant_slug', TENANT)
+        .gte('created_at', sinceIso)
+        .order('created_at', { ascending: false });
+
       if (error) { setStatus('Hata: ' + error.message, 'err'); return; }
       orders = data || [];
       setStatus('● Canlı Bağlı (Supabase)', 'ok');
-      renderActiveViews();
+      const activeView = document.querySelector('.view.active')?.id;
+      if (activeView === 'view-tables') { renderZones(); renderTables(); }
+      if (activeView === 'view-waiter') renderWaiterItemsOnly();
+      if (activeView === 'view-cashier') renderCashier();
+      if (activeView === 'view-closed') renderClosed();
     }
 
     function getOpenOrderForTable(name) {
@@ -851,59 +601,14 @@
       }).join('');
     }
 
-    function selectTable(name) {
-      selectedTableName = name;
-      padBuffer = '';
-      showView('waiter');
-    }
+    function selectTable(name) { selectedTableName = name; padBuffer = ''; showView('waiter'); }
     function goCashierForSelected() { if (!selectedTableName) return; padBuffer = ''; showView('cashier'); }
     function openWaiterForSelected() { if (!selectedTableName) return; showView('waiter'); }
-
-    function renderWaiter() {
-      const ord = selectedTableName ? getOpenOrderForTable(selectedTableName) : null;
-      document.getElementById('waiterTableTitle').textContent = selectedTableName || 'Masa seçin';
-      document.getElementById('waiterTableMeta').textContent = ord ? `Adisyon #${String(ord.id).slice(0, 6)} • ${ord.status}` : 'Açık adisyon yok (ürün seçince açılır)';
-
-      const items = ord?.order_items || [];
-      document.getElementById('waiterItemsList').innerHTML = items.length ? items.map(it => `
-        <div class="item-row">
-          <div><strong>${it.qty}x ${it.product_name}</strong>${it.note ? `<small>${it.note}</small>` : ''}</div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <b>${fmt(it.qty * it.unit_price)}</b>
-            <button class="btn" style="padding:2px 6px;font-size:11px;color:var(--danger);" onclick="deleteItem('${it.id}','${ord.id}')">Sil</button>
-          </div>
-        </div>
-      `).join('') : `<div style="padding:24px;color:var(--muted);text-align:center;">Bu masada adisyon yok. Sağdan ürün seçin.</div>`;
-
-      document.getElementById('waiterTotal').textContent = fmt(ord?.total_amount || 0);
-      document.getElementById('waiterStatus').textContent = ord ? ord.status : 'Boş';
-
-      document.getElementById('waiterMenuPicker').innerHTML = menuData.map(cat => {
-        const activeItems = (cat.items || []).filter(i => i.is_active !== false);
-        const isOpen = openCatIds.has(cat.id);
-        return `
-          <div class="cat-box">
-            <button class="cat-head" onclick="toggleCat('${cat.id}')">
-              <span>${cat.name}</span>
-              <span style="font-size:11px;color:var(--muted);">${activeItems.length} aktif • ${isOpen ? '▾' : '▸'}</span>
-            </button>
-            <div class="cat-items ${isOpen ? 'open' : ''}">
-              ${activeItems.length ? activeItems.map(it => `
-                <button class="prod-btn" onclick="addProductToOrder('${it.name.replace(/'/g, "\\'")}', ${Number(it.price || 0)})">
-                  <span>${it.name}</span>
-                  <span class="prod-price">${fmt(it.price)}</span>
-                </button>
-              `).join('') : `<div style="padding:8px;font-size:12px;color:var(--muted);">Bu kategoride aktif ürün yok.</div>`}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
 
     function toggleCat(id) {
       if (openCatIds.has(id)) openCatIds.delete(id);
       else openCatIds.add(id);
-      renderWaiter();
+      renderWaiterMenuOnly();
     }
 
     async function addProductToOrder(name, price, qty = 1, note = '') {
@@ -911,14 +616,12 @@
       if (!sb) { alert('Önce Supabase bağlantısını yapın.'); return; }
 
       const snapshotOrders = orders.map(o => ({ ...o, order_items: [...(o.order_items || [])] }));
-      const localOrderId = tempId('ord');
-      const localItemId = tempId('item');
       const isNewOrder = !getOpenOrderForTable(selectedTableName);
-
       let ord = getOpenOrderForTable(selectedTableName);
+
       if (!ord) {
         ord = {
-          id: localOrderId,
+          id: tempId('ord'),
           tenant_slug: TENANT,
           order_type: selectedTableName.toLowerCase().includes('paket') || selectedTableName.toLowerCase().includes('yemek') ? 'paket' : 'masa',
           location_label: selectedTableName,
@@ -931,10 +634,10 @@
         orders = [ord, ...orders];
       }
 
-      const newItem = { id: localItemId, order_id: ord.id, product_name: name, qty, unit_price: price, note };
+      const newItem = { id: tempId('item'), order_id: ord.id, product_name: name, qty, unit_price: price, note };
       ord.order_items = [...(ord.order_items || []), newItem];
       ord.total_amount = computeOrderTotal(ord);
-      renderActiveViews();
+      renderWaiterItemsOnly();
 
       pendingSyncCount++;
       try {
@@ -947,7 +650,7 @@
             status: 'bekliyor',
             is_paid: false,
             total_amount: 0
-          }).select().single();
+          }).select('id').single();
           if (error) throw error;
           serverOrderId = data.id;
           ord.id = serverOrderId;
@@ -956,21 +659,20 @@
 
         const { data: insertedItem, error: itemErr } = await sb.from('order_items')
           .insert({ order_id: serverOrderId, product_name: name, qty, unit_price: price, note })
-          .select()
+          .select('id')
           .single();
         if (itemErr) throw itemErr;
         newItem.id = insertedItem.id;
 
-        const serverTotal = await recalcOrderTotal(serverOrderId);
+        const serverTotal = computeOrderTotal(ord);
+        await sb.from('orders').update({ total_amount: serverTotal }).eq('id', serverOrderId);
         ord.total_amount = serverTotal;
-        setStatus('● Canlı Bağlı (Supabase)', 'ok');
       } catch (e) {
         orders = snapshotOrders;
-        renderActiveViews();
+        renderWaiterItemsOnly();
         alert('Ürün eklenemedi: ' + e.message);
       } finally {
         pendingSyncCount = Math.max(0, pendingSyncCount - 1);
-        scheduleRealtimeReload(400);
       }
     }
 
@@ -999,32 +701,21 @@
       if (ord) {
         ord.order_items = (ord.order_items || []).filter(i => String(i.id) !== String(itemId));
         ord.total_amount = computeOrderTotal(ord);
-        renderActiveViews();
+        renderWaiterItemsOnly();
       }
 
       pendingSyncCount++;
       try {
         const { error } = await sb.from('order_items').delete().eq('id', itemId);
         if (error) throw error;
-        const serverTotal = await recalcOrderTotal(orderId);
-        if (ord) ord.total_amount = serverTotal;
+        if (ord) await sb.from('orders').update({ total_amount: ord.total_amount }).eq('id', orderId);
       } catch (e) {
         orders = snapshotOrders;
-        renderActiveViews();
+        renderWaiterItemsOnly();
         alert('Ürün silinemedi: ' + e.message);
       } finally {
         pendingSyncCount = Math.max(0, pendingSyncCount - 1);
-        scheduleRealtimeReload(400);
       }
-    }
-
-    async function recalcOrderTotal(orderId) {
-      const { data: items, error } = await sb.from('order_items').select('qty, unit_price').eq('order_id', orderId);
-      if (error) throw error;
-      const total = (items || []).reduce((s, i) => s + Number(i.qty) * Number(i.unit_price), 0);
-      const { error: upErr } = await sb.from('orders').update({ total_amount: total }).eq('id', orderId);
-      if (upErr) throw upErr;
-      return total;
     }
 
     function renderCashier() {
@@ -1042,12 +733,7 @@
       }
       document.getElementById('selectedTableMeta').textContent = `Adisyon #${String(ord.id).slice(0, 6)} • ${ord.status}`;
       const items = ord.order_items || [];
-      list.innerHTML = items.map(it => `
-        <div class="item-row">
-          <div><strong>${it.qty}x ${it.product_name}</strong>${it.note ? `<small>${it.note}</small>` : ''}</div>
-          <b>${fmt(it.qty * it.unit_price)}</b>
-        </div>
-      `).join('');
+      list.innerHTML = items.map(it => `<div class="item-row"><div><strong>${it.qty}x ${it.product_name}</strong>${it.note ? `<small>${it.note}</small>` : ''}</div><b>${fmt(it.qty * it.unit_price)}</b></div>`).join('');
       document.getElementById('sumTotal').textContent = fmt(ord.total_amount);
       document.getElementById('sumStatus').textContent = ord.status;
       document.getElementById('sumRemaining').textContent = fmt(ord.total_amount);
@@ -1062,11 +748,8 @@
       const ord = getOpenOrderForTable(selectedTableName);
       if (!ord) { alert('Açık adisyon yok.'); return; }
       const snapshotOrders = orders.map(o => ({ ...o, order_items: [...(o.order_items || [])] }));
-      ord.is_paid = true;
-      ord.payment_method = method;
-      ord.status = 'odendi';
+      ord.is_paid = true; ord.payment_method = method; ord.status = 'odendi';
       padBuffer = '';
-      renderActiveViews();
       showView('tables');
 
       pendingSyncCount++;
@@ -1075,11 +758,9 @@
         if (error) throw error;
       } catch (e) {
         orders = snapshotOrders;
-        renderActiveViews();
         alert('Tahsilat hatası: ' + e.message);
       } finally {
         pendingSyncCount = Math.max(0, pendingSyncCount - 1);
-        scheduleRealtimeReload(400);
       }
     }
 
@@ -1088,7 +769,182 @@
       if (!ord || !confirm('Adisyon ödeme alınmadan kapatılsın mı?')) return;
       const snapshotOrders = orders.map(o => ({ ...o, order_items: [...(o.order_items || [])] }));
       ord.status = 'kapatildi';
-      renderActiveViews();
       showView('tables');
 
-      pendingSyncCount
+      pendingSyncCount++;
+      try {
+        const { error } = await sb.from('orders').update({ status: 'kapatildi' }).eq('id', ord.id);
+        if (error) throw error;
+      } catch (e) {
+        orders = snapshotOrders;
+        alert('Kapatma hatası: ' + e.message);
+      } finally {
+        pendingSyncCount = Math.max(0, pendingSyncCount - 1);
+      }
+    }
+
+    function renderMenuEditor() {
+      document.getElementById('menuEditorContainer').innerHTML = menuData.map(cat => `
+        <div class="menu-cat-card">
+          <div class="menu-cat-bar">
+            <strong>${cat.name}</strong>
+            <div style="display:flex;gap:6px;">
+              <button class="btn primary" style="padding:5px 10px;font-size:12px;" onclick="addMenuItem('${cat.id}')">+ Ürün Ekle</button>
+              <button class="btn" style="padding:5px 10px;font-size:12px;color:var(--danger);" onclick="deleteCategory('${cat.id}')">Kategoriyi Sil</button>
+            </div>
+          </div>
+          <table class="menu-table">
+            <thead><tr><th>Ürün Adı</th><th style="width:130px;">Fiyat (TL)</th><th style="width:80px;">Aktif</th><th style="width:70px;">Sil</th></tr></thead>
+            <tbody>
+              ${(cat.items || []).map(it => `
+                <tr>
+                  <td><input type="text" value="${it.name.replace(/"/g, '&quot;')}" onchange="updateMenuItem('${cat.id}','${it.id}','name',this.value)" /></td>
+                  <td><input type="number" step="0.01" value="${it.price}" onchange="updateMenuItem('${cat.id}','${it.id}','price',Number(this.value))" /></td>
+                  <td><input type="checkbox" ${it.is_active !== false ? 'checked' : ''} onchange="updateMenuItem('${cat.id}','${it.id}','is_active',this.checked)" /></td>
+                  <td><button class="btn" style="padding:3px 7px;font-size:11px;color:var(--danger);" onclick="deleteMenuItem('${cat.id}','${it.id}')">Sil</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+    }
+
+    function addCategory() {
+      const name = document.getElementById('newCatName').value.trim();
+      if (!name) return;
+      const id = 'cat-' + Date.now();
+      menuData.push({ id, name, items: [] });
+      openCatIds.add(id);
+      document.getElementById('newCatName').value = '';
+      saveMenuLocal(); renderMenuEditor();
+    }
+    function deleteCategory(catId) {
+      if (!confirm('Kategori silinsin mi?')) return;
+      menuData = menuData.filter(c => c.id !== catId);
+      saveMenuLocal(); renderMenuEditor();
+    }
+    function addMenuItem(catId) {
+      const cat = menuData.find(c => c.id === catId);
+      if (!cat) return;
+      cat.items.push({ id: 'i-' + Date.now(), name: 'Yeni Ürün', price: 0, is_active: true });
+      saveMenuLocal(); renderMenuEditor();
+    }
+    function updateMenuItem(catId, itemId, field, value) {
+      const cat = menuData.find(c => c.id === catId);
+      const it = cat?.items.find(x => x.id === itemId);
+      if (!it) return;
+      it[field] = value;
+      saveMenuLocal();
+    }
+    function deleteMenuItem(catId, itemId) {
+      const cat = menuData.find(c => c.id === catId);
+      if (!cat) return;
+      cat.items = cat.items.filter(x => x.id !== itemId);
+      saveMenuLocal(); renderMenuEditor();
+    }
+
+    function renderActiveMatrix() {
+      document.getElementById('activeMatrix').innerHTML = menuData.map(cat => `
+        <div class="matrix-col">
+          <h4><span>${cat.name}</span><small style="color:var(--muted);">${(cat.items || []).length}</small></h4>
+          ${(cat.items || []).map(it => `
+            <label class="check-row">
+              <input type="checkbox" ${it.is_active !== false ? 'checked' : ''} onchange="toggleItemActive('${cat.id}','${it.id}',this.checked)" />
+              <span>${it.name}</span>
+            </label>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+    function toggleItemActive(catId, itemId, checked) { updateMenuItem(catId, itemId, 'is_active', checked); }
+    function setAllItemsActive(val) {
+      menuData.forEach(c => (c.items || []).forEach(i => { i.is_active = val; }));
+      saveMenuLocal(); renderActiveMatrix();
+    }
+
+    async function syncMenuToSupabase() {
+      if (!sb) { alert('Yerel kayıt güncel. Supabase bağlantısı yok.'); return; }
+      try {
+        for (let idx = 0; idx < menuData.length; idx++) {
+          const cat = menuData[idx];
+          await sb.from('menu_categories').upsert({ id: cat.id, tenant_slug: TENANT, name: cat.name, sort_order: idx });
+          for (const it of (cat.items || [])) {
+            await sb.from('menu_items').upsert({
+              id: it.id, tenant_slug: TENANT, category_id: cat.id,
+              name: it.name, price: Number(it.price || 0), is_active: it.is_active !== false
+            });
+          }
+        }
+        alert('Menü Supabase ile eşitlendi.');
+      } catch (e) {
+        alert('Menü yerel tarayıcıya kaydedildi.');
+      }
+    }
+
+    function renderClosed() {
+      const closed = orders.filter(o => o.is_paid || o.status === 'kapatildi');
+      document.getElementById('closedList').innerHTML = closed.length ? closed.map(o => `
+        <div class="item-row"><div><strong>${o.location_label}</strong><small>${o.payment_method || o.status} • ${new Date(o.created_at).toLocaleString('tr-TR')}</small></div><b>${fmt(o.total_amount)}</b></div>
+      `).join('') : '<div style="color:var(--muted);font-size:13px;">Henüz kapatılan adisyon yok.</div>';
+    }
+
+    function openTableEditor() { renderTableEditorList(); document.getElementById('tableEditorModal').classList.add('show'); }
+    function renderTableEditorList() {
+      document.getElementById('tableEditorList').innerHTML = venueTables.map((t, i) => `
+        <div class="item-row"><span><b>${t.name}</b> <small>(${t.zone})</small></span><button class="btn" style="padding:3px 8px;color:var(--danger);" onclick="removeVenueTable(${i})">Sil</button></div>
+      `).join('');
+    }
+    function addVenueTable() {
+      const name = document.getElementById('newTableName').value.trim();
+      const zone = document.getElementById('newTableZone').value;
+      if (!name) return;
+      venueTables.push({ name, zone });
+      localStorage.setItem('vb_tables', JSON.stringify(venueTables));
+      document.getElementById('newTableName').value = '';
+      renderTableEditorList(); renderTables();
+    }
+    function removeVenueTable(i) {
+      venueTables.splice(i, 1);
+      localStorage.setItem('vb_tables', JSON.stringify(venueTables));
+      renderTableEditorList(); renderTables();
+    }
+    function resetDefaultTables() {
+      venueTables = [...DEFAULT_TABLES];
+      localStorage.setItem('vb_tables', JSON.stringify(venueTables));
+      renderTableEditorList(); renderTables();
+    }
+
+    function openMoveModal() {
+      const openOrders = orders.filter(o => !o.is_paid && o.status !== 'kapatildi' && o.status !== 'iptal');
+      if (!openOrders.length) { alert('Taşınacak açık adisyon yok.'); return; }
+      document.getElementById('moveFrom').innerHTML = openOrders.map(o => `<option value="${o.id}">${o.location_label} (${fmt(o.total_amount)})</option>`).join('');
+      document.getElementById('moveTo').innerHTML = venueTables.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+      document.getElementById('moveModal').classList.add('show');
+    }
+    async function submitMoveOrder() {
+      const fromId = document.getElementById('moveFrom').value;
+      const toName = document.getElementById('moveTo').value;
+      const target = getOpenOrderForTable(toName);
+      closeModal('moveModal');
+      pendingSyncCount++;
+      try {
+        if (!target) {
+          await sb.from('orders').update({ location_label: toName }).eq('id', fromId);
+        } else if (target.id !== fromId) {
+          await sb.from('order_items').update({ order_id: target.id }).eq('order_id', fromId);
+          await sb.from('orders').update({ status: 'kapatildi' }).eq('id', fromId);
+          const { data: items } = await sb.from('order_items').select('qty, unit_price').eq('order_id', target.id);
+          const total = (items || []).reduce((s, i) => s + Number(i.qty) * Number(i.unit_price), 0);
+          await sb.from('orders').update({ total_amount: total }).eq('id', target.id);
+        }
+        await loadOrders();
+      } finally { pendingSyncCount = Math.max(0, pendingSyncCount - 1); }
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    renderZones(); renderTables(); initSupabase();
+  </script>
+</body>
+</html>
