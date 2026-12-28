@@ -126,51 +126,58 @@
     }
 
     /* Görünümler */
-    .view { display: none; flex: 1; overflow: auto; padding: 14px; }
-    .view.active { display: flex; flex-direction: column; gap: 12px; }
+    .view { display: none; flex: 1; overflow: auto; padding: 14px 16px; }
+    .view.active { display: flex; flex-direction: column; gap: 14px; }
 
     /* Sekmeler */
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .tab {
-      padding: 6px 12px;
+      padding: 8px 15px;
       border-radius: 999px;
       background: #e2e8f0;
       border: 0;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: #334155;
       cursor: pointer;
     }
     .tab.active { background: #1e293b; color: #fff; }
 
-    /* Masa / Hat Izgarası */
+    /* Masa / Hat Izgarası — Ekrana Yayılan Geniş & İri Kartlar */
     .tables-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      width: 100%;
     }
     .table-card {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px 12px;
-      min-height: 86px;
+      padding: 20px 16px;
+      min-height: 122px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      transition: transform .08s, box-shadow .12s;
+      transition: transform .08s, box-shadow .12s, border-color .12s;
       text-align: center;
     }
-    .table-card:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
-    .table-card.open { background: var(--open-bg); border-color: var(--open-border); }
-    .table-name { font-size: 14px; font-weight: 700; }
-    .table-zone { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .table-amount { font-size: 14px; font-weight: 800; color: #b45309; margin-top: 6px; }
-    .table-count { font-size: 11px; color: #92400e; }
+    .table-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.08); border-color: #94a3b8; }
+    .table-card.open { background: var(--open-bg); border-color: var(--open-border); border-width: 2px; }
+    .table-name { font-size: 19px; font-weight: 700; color: #0f172a; letter-spacing: -0.2px; }
+    .table-zone { font-size: 12px; color: var(--muted); margin-top: 5px; font-weight: 500; }
+    .table-amount { font-size: 17px; font-weight: 800; color: #b45309; margin-top: 8px; }
+    .table-count { font-size: 12px; color: #92400e; margin-top: 2px; font-weight: 600; }
 
-    /* Garson / Masa Adisyon Ekranı (1. Resim Mantığı: Adisyon + Sağ Kategori/Ürün Listesi) */
+    @media (max-width: 700px) {
+      .tables-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .table-card { min-height: 104px; padding: 14px 10px; }
+      .table-name { font-size: 16px; }
+    }
+
+    /* Garson / Masa Adisyon Ekranı */
     .waiter-layout {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
@@ -311,7 +318,7 @@
     .pay-btn.other { background: #64748b; }
     .pay-btn.close { background: #f87171; }
 
-    /* Menü Yönetimi (2. Resim Mantığı) */
+    /* Menü Yönetimi */
     .menu-cat-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -343,7 +350,7 @@
       width: 100%;
     }
 
-    /* Aktif Ürünleri Yönet — Var/Yok Matrisi (3. Resim Mantığı) */
+    /* Aktif Ürünleri Yönet — Var/Yok Matrisi */
     .matrix-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -536,7 +543,7 @@
       </div>
     </section>
 
-    <!-- 4. Menü Ayarları (Kategori + Ürün + Fiyat) -->
+    <!-- 4. Menü Ayarları -->
     <section id="view-menu" class="view">
       <div class="panel" style="padding:14px;overflow:visible;">
         <div class="form-row" style="margin-bottom:12px;">
@@ -549,7 +556,7 @@
       </div>
     </section>
 
-    <!-- 5. Aktif Ürünleri Yönet (Var / Yok Onay Kutusu Matrisi) -->
+    <!-- 5. Aktif Ürünleri Yönet -->
     <section id="view-active-items" class="view">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div style="font-size:13px;color:var(--muted);">
@@ -954,7 +961,7 @@
       showView('tables');
     }
 
-    /* Menü Ayarları (2. Resim) */
+    /* Menü Ayarları */
     function renderMenuEditor() {
       document.getElementById('menuEditorContainer').innerHTML = menuData.map(cat => `
         <div class="menu-cat-card">
@@ -1020,7 +1027,7 @@
       renderMenuEditor();
     }
 
-    /* Aktif Ürünleri Yönet — Matris (3. Resim) */
+    /* Aktif Ürünleri Yönet — Matris */
     function renderActiveMatrix() {
       document.getElementById('activeMatrix').innerHTML = menuData.map(cat => `
         <div class="matrix-col">
@@ -1043,7 +1050,7 @@
       renderActiveMatrix();
     }
 
-    /* Opsiyonel Supabase Menü Senkronu (tablo varsa çalışır) */
+    /* Opsiyonel Supabase Menü Senkronu */
     async function syncMenuToSupabase() {
       if (!sb) { alert('Yerel kayıt güncel. Supabase bağlantısı yok.'); return; }
       try {
