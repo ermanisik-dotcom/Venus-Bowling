@@ -13,13 +13,14 @@
       --cat-bg: #9aaeb3; --cat-active: #0f8a96;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; }
+    html, body { height: 100%; background: var(--bg); color: var(--text); }
+    body { display: flex; overflow: hidden; }
 
     .sidebar { width: 214px; background: var(--sidebar); color: #d1d5db; display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto; z-index: 80; }
     .brand { padding: 12px 14px; font-weight: 700; font-size: 14px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; }
     .brand small { display: block; font-weight: 400; font-size: 11px; color: #9ca3af; margin-top: 2px; }
     .nav-group { padding: 10px 14px 4px; font-size: 10px; letter-spacing: .07em; color: #7c8b94; text-transform: uppercase; }
-    .nav-btn { width: 100%; text-align: left; background: transparent; border: 0; color: #cbd5e1; padding: 8.5px 14px; font-size: 12.5px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .nav-btn { width: 100%; text-align: left; background: transparent; border: 0; color: #cbd5e1; padding: 9px 14px; font-size: 12.5px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
     .nav-btn.active { background: #182024; color: #fff; border-left: 3px solid #3aa568; font-weight: 600; }
     .sub-nav { display: none; background: #1a2226; }
@@ -30,12 +31,14 @@
     .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 70; }
     .drawer-backdrop.show { display: block; }
 
-    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
-    .mobile-bar { display: none; background: #fff; border-bottom: 1px solid var(--border); padding: 10px 14px; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #111827; }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+    .mobile-bar { display: none; background: #fff; border-bottom: 1px solid var(--border); padding: 10px 14px; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #111827; flex-shrink: 0; }
     .hamburger { background: transparent; border: 0; font-size: 20px; line-height: 1; cursor: pointer; color: #374151; padding: 2px 6px; }
 
-    .topbar { background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .legend { display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; color: #4b5563; line-height: 1.25; }
+    .topbar { background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .topbar-left { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+    .topbar-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .legend { display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; color: #4b5563; line-height: 1.25; flex-shrink: 0; }
     .legend-row { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
     .legend-box { width: 10px; height: 10px; display: inline-block; border-radius: 1px; }
     .status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #e5e7eb; color: #4b5563; font-weight: 600; }
@@ -48,25 +51,35 @@
     .btn.warn { background: #f4c414; color: #1f2937; border-color: #eab308; }
     .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
 
-    .config-bar { background: #f9fafb; border-bottom: 1px solid var(--border); padding: 8px 16px; display: none; gap: 8px; flex-wrap: wrap; }
+    .config-bar { background: #f9fafb; border-bottom: 1px solid var(--border); padding: 8px 16px; display: none; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
     .config-bar.show { display: flex; }
     .config-bar input { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px; min-width: 220px; flex: 1; }
 
-    .view { display: none; flex: 1; overflow: auto; padding: 12px 16px; }
-    .view.active { display: flex; flex-direction: column; gap: 10px; }
+    .view { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px; }
+    .view.active { display: flex; flex-direction: column; gap: 12px; }
 
-    .tabs { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .tab { padding: 6px 12px; border-radius: 2px; background: transparent; border: 0; font-size: 12px; font-weight: 600; color: #1ea4c8; cursor: pointer; white-space: nowrap; }
+    .tabs {
+      display: flex; gap: 6px; align-items: center;
+      border-bottom: 1px solid var(--border); padding: 4px 0 8px;
+      flex-shrink: 0; min-height: 40px; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      padding: 7px 12px; border-radius: 2px; background: transparent; border: 0;
+      font-size: 12.5px; font-weight: 600; color: #1ea4c8; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
+    }
     .tab.active { background: #26292e; color: #fff; }
 
-    .tables-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; }
-    .table-card { background: #ffffff; border: 1px solid #d5d9de; border-radius: 2px; padding: 26px 12px; min-height: 96px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; text-align: center; }
+    .tables-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; flex-shrink: 0; }
+    .table-card { background: #ffffff; border: 1px solid #d5d9de; border-radius: 2px; padding: 24px 10px; min-height: 92px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; text-align: center; }
     .table-card.open { background: var(--open-bg); border-color: var(--open-border); color: #fff; }
-    .table-name { font-size: 16px; font-weight: 500; color: #1f2937; }
+    .table-name { font-size: 15.5px; font-weight: 500; color: #1f2937; }
     .table-card.open .table-name { color: #fff; font-weight: 700; }
     .table-sub { font-size: 12px; margin-top: 4px; font-weight: 700; }
 
-    .waiter-layout, .cashier-layout { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 14px; height: 100%; min-height: 0; }
+    .waiter-layout, .cashier-layout { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 14px; flex: 1; min-height: 0; }
     .ticket-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 2px; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
     .ticket-head { padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--bg); }
     .ticket-title { font-size: 24px; font-weight: 600; color: #111827; }
@@ -77,7 +90,6 @@
 
     .ticket-items { flex: 1; overflow-y: auto; background: #ffffff; min-height: 180px; }
     .ticket-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #e5e7eb; background: #fff; font-size: 13.5px; }
-    .ticket-row.selected { background: #eef8fb; }
     .ticket-footer { background: var(--bg); border-top: 1px solid var(--border); padding: 12px 14px; }
     .sum-grid { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 13px; color: #374151; }
     .sum-grid .strong { font-weight: 700; font-size: 15px; color: #111827; }
@@ -119,28 +131,23 @@
     .modal-backdrop.show { display: flex; }
     .modal { background: #fff; border-radius: 6px; width: 100%; max-width: 440px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 
-    /* Telefon formatı (Görseller 1, 2, 3) */
     @media (max-width: 860px) {
       .mobile-bar { display: flex; }
       .sidebar { position: fixed; top: 0; bottom: 0; left: -225px; transition: left .2s ease; }
       .sidebar.open { left: 0; }
-      .topbar .legend, .topbar .status-pill { display: none; }
-      .topbar { padding: 12px 14px; align-items: center; }
-      .topbar > div:first-child { flex-direction: row !important; justify-content: space-between; align-items: center; width: 100%; }
-      #pageSub { width: 100%; }
-      #topbarActions { margin-top: 0 !important; }
-      .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-      .tabs::-webkit-scrollbar { display: none; }
+      .topbar .legend, .topbar .status-pill, #topbarActions .btn:not(.primary) { display: none; }
+      .topbar { padding: 10px 12px; }
+      .topbar-title-row { flex-wrap: nowrap; }
+      #pageTitle { font-size: 24px !important; }
       .tables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .table-card { padding: 18px 6px; min-height: 76px; }
-      .table-name { font-size: 13.5px; }
-
-      .waiter-layout, .cashier-layout { grid-template-columns: 1fr; height: auto; }
+      .table-name { font-size: 13px; }
+      .waiter-layout, .cashier-layout { grid-template-columns: 1fr; flex: none; }
       .waiter-layout .menu-panel { display: none; }
       .waiter-layout.adding-menu .ticket-panel { display: none; }
       .waiter-layout.adding-menu .menu-panel { display: flex; min-height: 68vh; }
       .menu-split { grid-template-columns: 135px minmax(0, 1fr); gap: 6px; }
-      .ticket-panel { min-height: calc(100vh - 120px); }
+      .ticket-panel { min-height: calc(100vh - 180px); }
       .footer-actions .btn { flex: 1; text-align: center; }
       .pay-box { grid-template-columns: 1fr; }
     }
@@ -155,14 +162,14 @@
       <button class="btn" style="padding:3px 7px;font-size:11px;" onclick="openPinLock()">PIN</button>
     </div>
     <div class="nav-group">Restoran</div>
-    <button class="nav-btn" onclick="navTo('waiter-tables')">Garson</button>
-    <button class="nav-btn active" onclick="navTo('cashier-tables')">Kasa</button>
-    <button class="nav-btn" onclick="navTo('quick')">Hızlı sipariş</button>
-    <button class="nav-btn" onclick="navTo('orders')">Siparişler</button>
-    <button class="nav-btn" onclick="navTo('day')">Gün</button>
+    <button class="nav-btn" data-nav="waiter-tables" onclick="navTo('waiter-tables')">Garson</button>
+    <button class="nav-btn active" data-nav="cashier-tables" onclick="navTo('cashier-tables')">Kasa</button>
+    <button class="nav-btn" data-nav="quick" onclick="navTo('quick')">Hızlı sipariş</button>
+    <button class="nav-btn" data-nav="orders" onclick="navTo('orders')">Siparişler</button>
+    <button class="nav-btn" data-nav="day" onclick="navTo('day')">Gün</button>
     <div class="nav-group">Diğer</div>
-    <button class="nav-btn" onclick="navTo('reports')">Raporlar</button>
-    <button class="nav-btn" onclick="navTo('accounts')">Cari hesaplar</button>
+    <button class="nav-btn" data-nav="reports" onclick="navTo('reports')">Raporlar</button>
+    <button class="nav-btn" data-nav="accounts" onclick="navTo('accounts')">Cari hesaplar</button>
     <button class="nav-btn" onclick="settingsSub.classList.toggle('open')"><span>Ayarlar</span><span>▾</span></button>
     <div id="settingsSub" class="sub-nav">
       <button class="nav-btn" onclick="navTo('staff')">Personel</button>
@@ -181,11 +188,12 @@
     <div class="mobile-bar">
       <button class="hamburger" onclick="openDrawer()">☰</button>
       <span>Venüs bowling</span>
+      <button class="btn" style="margin-left:auto;padding:3px 8px;font-size:11px;" onclick="configBar.classList.toggle('show')">Supabase</button>
     </div>
 
     <header class="topbar">
-      <div style="display:flex;flex-direction:column;gap:3px;width:100%;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;">
+      <div class="topbar-left">
+        <div class="topbar-title-row">
           <div style="display:flex;align-items:center;gap:10px;">
             <h2 id="pageTitle" style="font-size:28px;font-weight:500;color:#111827;">Kasa</h2>
             <span id="connStatus" class="status-pill">Bağlantı bekleniyor</span>
@@ -232,12 +240,10 @@
                 <label class="switch"><input id="bulkModeSwitch" type="checkbox" /><span class="slider"></span></label>
               </div>
             </div>
-
             <div id="emptyActions" class="action-bar">
               <button class="btn primary" style="padding:8px 14px;font-size:13px;" onclick="toggleMobileMenu(true)">⊕ Sipariş ekle</button>
-              <button class="btn" onclick="showView('waiter-tables')">← Masalar</button>
+              <button class="btn" onclick="showView(tableMode==='waiter'?'waiter-tables':'cashier-tables')">← Masalar</button>
             </div>
-
             <div id="openActions" class="action-bar" style="display:none;">
               <div class="dropdown">
                 <button class="btn primary" style="padding:8px 14px;font-size:13px;" onclick="opsMenu.classList.toggle('show')">İşlemler ▾</button>
@@ -251,14 +257,8 @@
               <button class="btn" style="padding:8px 14px;font-size:13px;background:#cbd0d6;border-color:#cbd0d6;color:#1f2937;" onclick="openNoteModal()">✎ Adisyon notu</button>
             </div>
           </div>
-
-          <div id="selectStrip" class="select-strip">
-            <span>ÖDENECEK ÜRÜNLERİ SEÇ</span>
-            <button class="btn" style="padding:2px 8px;font-size:11px;" onclick="toggleMobileMenu(true)">+ Ekle</button>
-          </div>
-
+          <div id="selectStrip" class="select-strip"><span>ÖDENECEK ÜRÜNLERİ SEÇ</span><button class="btn" style="padding:2px 8px;font-size:11px;" onclick="toggleMobileMenu(true)">+ Ekle</button></div>
           <div id="waiterItemsList" class="ticket-items"></div>
-
           <div class="ticket-footer">
             <div class="sum-grid">
               <span style="font-size:15px;">Toplam</span><b id="waiterSumTotal" style="font-size:15px;">0.00 TL</b>
@@ -272,7 +272,6 @@
             </div>
           </div>
         </div>
-
         <div class="menu-panel">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <strong id="menuCatTitle">Menü</strong>
@@ -296,9 +295,7 @@
             </div>
           </div>
           <div id="cashierItemsList" class="ticket-items"></div>
-          <div class="ticket-footer">
-            <div class="sum-grid"><span class="strong">Kalan</span><b id="cashierSumRemaining" class="strong">0.00 TL</b></div>
-          </div>
+          <div class="ticket-footer"><div class="sum-grid"><span class="strong">Kalan</span><b id="cashierSumRemaining" class="strong">0.00 TL</b></div></div>
         </div>
         <div class="menu-panel">
           <div id="numpadDisplay" class="amount-display">0.00 TL</div>
@@ -354,7 +351,7 @@
     const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
     let sb = null, orders = [], venueTables = loadJson('vb_tables', DEFAULT_TABLES), menuData = loadJson('vb_menu', DEFAULT_MENU);
-    let activeZone = 'Tümü', selectedTableName = null, activeCatId = menuData[0].id, padBuffer = '';
+    let tableMode = 'cashier', activeZone = 'Tümü', selectedTableName = null, activeCatId = menuData[0].id, padBuffer = '';
     let orderNotes = loadJson('vb_notes', {}), orderDiscounts = loadJson('vb_discounts', {});
     let staffList = loadJson('vb_staff', [{ name: 'Erman', pin: '1234', role: 'Yönetici', active: true }]);
     let devices = loadJson('vb_devices', [{ platform: 'Telefon', allowed: true, last: new Date().toISOString() }]);
@@ -365,20 +362,41 @@
     function navTo(v) { closeDrawer(); showView(v); }
     function toggleMobileMenu(show) { waiterLayout.classList.toggle('adding-menu', show); }
 
+    function setActiveNav(key) {
+      document.querySelectorAll('.nav-btn[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === key));
+    }
+
     function showView(viewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      topbarActions.style.display = (viewId === 'cashier-tables' || viewId === 'waiter-tables') ? 'flex' : 'none';
-      if (viewId === 'cashier-tables' || viewId === 'waiter-tables') {
-        viewTables.classList.add('active'); pageTitle.textContent = 'Kasa'; pageSub.textContent = 'Ödeme almak için masaya tıkla';
-        renderZones(); renderTables();
+      const isTableView = (viewId === 'cashier-tables' || viewId === 'waiter-tables');
+      topbarActions.style.display = isTableView ? 'flex' : 'none';
+
+      if (isTableView) {
+        tableMode = viewId === 'waiter-tables' ? 'waiter' : 'cashier';
+        setActiveNav(viewId);
+        viewTables.classList.add('active');
+        pageTitle.textContent = tableMode === 'waiter' ? 'Garson' : 'Kasa';
+        pageSub.textContent = tableMode === 'waiter' ? 'Sipariş açmak için masaya tıkla' : 'Ödeme almak için masaya tıkla';
+        renderZones();
+        renderTables();
       } else if (viewId === 'waiter') {
-        viewWaiter.classList.add('active'); pageTitle.textContent = 'Garson'; pageSub.textContent = '';
-        toggleMobileMenu(false); renderWaiter();
+        setActiveNav('waiter-tables');
+        viewWaiter.classList.add('active');
+        pageTitle.textContent = 'Garson';
+        pageSub.textContent = '';
+        toggleMobileMenu(false);
+        renderWaiter();
       } else if (viewId === 'cashier') {
-        viewCashier.classList.add('active'); pageTitle.textContent = 'Kasa'; pageSub.textContent = 'Ödeme Al';
+        setActiveNav('cashier-tables');
+        viewCashier.classList.add('active');
+        pageTitle.textContent = 'Kasa';
+        pageSub.textContent = 'Ödeme Al';
         renderCashier();
       } else {
-        document.getElementById('view-' + viewId)?.classList.add('active'); pageTitle.textContent = viewId; pageSub.textContent = '';
+        setActiveNav(viewId);
+        document.getElementById('view-' + viewId)?.classList.add('active');
+        pageTitle.textContent = viewId;
+        pageSub.textContent = '';
         if (viewId === 'staff') renderStaff();
         if (viewId === 'devices') renderDevices();
         if (viewId === 'orders') renderOrders();
@@ -413,7 +431,8 @@
       const list = venueTables.filter(t => activeZone==='Tümü' ? true : activeZone==='Açık' ? !!getOpenOrder(t.name) : t.zone===activeZone);
       tablesGrid.innerHTML = list.map(t => {
         const o = getOpenOrder(t.name);
-        return `<div class="table-card ${o?'open':''}" onclick="selectedTableName='${t.name}';showView('waiter');"><div class="table-name">${t.name}</div>${o?`<div class="table-sub">${fmt(o.total_amount)}</div>`:''}</div>`;
+        const target = tableMode === 'waiter' ? 'waiter' : 'cashier';
+        return `<div class="table-card ${o?'open':''}" onclick="selectedTableName='${t.name}';padBuffer='';showView('${target}');"><div class="table-name">${t.name}</div>${o?`<div class="table-sub">${fmt(o.total_amount)}</div>`:''}</div>`;
       }).join('');
     }
 
@@ -426,14 +445,11 @@
       openActions.style.display = items.length ? 'flex' : 'none';
       selectStrip.classList.toggle('show', items.length > 0);
       openFooterBtns.style.display = items.length ? 'flex' : 'none';
-
       waiterItemsList.innerHTML = items.length
         ? items.map(it => `<div class="ticket-row"><span><b>${it.product_name} x${it.qty||1}</b></span><b>${fmt(it.qty*it.unit_price)}</b></div>`).join('')
         : '<div style="padding:36px 14px;text-align:center;color:#6b7280;">Bu masada adisyon yok</div>';
-
       const total = Number(o?.total_amount || 0), disc = Number(orderDiscounts[o?.id || selectedTableName] || 0);
       waiterSumTotal.textContent = fmt(total); waiterSumDiscount.textContent = fmt(disc); waiterSumRemaining.textContent = fmt(Math.max(0, total - disc));
-
       waiterCatColumn.innerHTML = menuData.map(c => `<button class="cat-item-btn ${c.id===activeCatId?'active':''}" onclick="activeCatId='${c.id}';renderWaiter();"><span>${c.name}</span><span>›</span></button>`).join('');
       const cat = menuData.find(c => c.id === activeCatId) || menuData[0];
       menuCatTitle.textContent = cat.name;
@@ -456,7 +472,7 @@
     function renderCashier() {
       const o = getOpenOrder(selectedTableName);
       cashierTableTitle.textContent = selectedTableName || 'Masa';
-      cashierItemsList.innerHTML = (o?.order_items||[]).map(it => `<div class="ticket-row"><span>${it.product_name} x${it.qty||1}</span><b>${fmt(it.qty*it.unit_price)}</b></div>`).join('');
+      cashierItemsList.innerHTML = (o?.order_items||[]).map(it => `<div class="ticket-row"><span>${it.product_name} x${it.qty||1}</span><b>${fmt(it.qty*it.unit_price)}</b></div>`).join('') || '<div style="padding:24px;text-align:center;color:#6b7280;">Açık adisyon yok</div>';
       const rem = Math.max(0, Number(o?.total_amount||0) - Number(orderDiscounts[o?.id||selectedTableName]||0));
       cashierSumRemaining.textContent = fmt(rem); numpadDisplay.textContent = padBuffer ? fmt(padBuffer) : fmt(rem);
     }
