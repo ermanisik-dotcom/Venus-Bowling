@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Venüs Bowling — Kasa & Masa Yönetimi</title>
+  <title>Venüs Bowling — Garson, Kasa & Menü Yönetimi</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #eef2f5;
       --sidebar: #263238;
       --sidebar-hover: #37474f;
-      --card: #ffffff;
+      --panel: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
       --border: #d5dde5;
@@ -21,6 +21,7 @@
       --ok: #16a34a;
       --open-bg: #fef3c7;
       --open-border: #f59e0b;
+      --sage: #e4edd8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
@@ -28,7 +29,7 @@
 
     /* Sol Menü */
     .sidebar {
-      width: 190px;
+      width: 205px;
       background: var(--sidebar);
       color: #e2e8f0;
       display: flex;
@@ -36,19 +37,20 @@
       flex-shrink: 0;
     }
     .brand {
-      padding: 16px 14px;
+      padding: 15px 14px;
       font-weight: 700;
       font-size: 15px;
       border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    .brand small { display: block; font-weight: 400; font-size: 11px; color: #94a3b8; margin-top: 4px; }
+    .brand small { display: block; font-weight: 400; font-size: 11px; color: #94a3b8; margin-top: 3px; }
+    .nav-group { padding: 8px 14px 4px; font-size: 10px; letter-spacing: .06em; color: #94a3b8; text-transform: uppercase; }
     .nav-btn {
       width: 100%;
       text-align: left;
       background: transparent;
       border: 0;
       color: #cbd5e1;
-      padding: 12px 14px;
+      padding: 11px 14px;
       font-size: 13px;
       cursor: pointer;
       display: flex;
@@ -101,8 +103,9 @@
     .btn.success { background: var(--ok); color: #fff; border-color: var(--ok); }
     .btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
     .btn.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+    .btn.teal { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Ayar Çubuğu */
+    /* Supabase Ayar Çubuğu */
     .config-bar {
       background: #f8fafc;
       border-bottom: 1px solid var(--border);
@@ -118,7 +121,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 13px;
-      min-width: 260px;
+      min-width: 240px;
       flex: 1;
     }
 
@@ -140,7 +143,7 @@
     }
     .tab.active { background: #1e293b; color: #fff; }
 
-    /* Masa/Hat Izgarası */
+    /* Masa / Hat Izgarası */
     .tables-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -159,7 +162,6 @@
       cursor: pointer;
       transition: transform .08s, box-shadow .12s;
       text-align: center;
-      position: relative;
     }
     .table-card:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
     .table-card.open { background: var(--open-bg); border-color: var(--open-border); }
@@ -168,40 +170,46 @@
     .table-amount { font-size: 14px; font-weight: 800; color: #b45309; margin-top: 6px; }
     .table-count { font-size: 11px; color: #92400e; }
 
-    /* Adisyon / Kasa Ekranı (KolayRestoran Tarzı 2 Kolon) */
-    .cashier-layout {
+    /* Garson / Masa Adisyon Ekranı (1. Resim Mantığı: Adisyon + Sağ Kategori/Ürün Listesi) */
+    .waiter-layout {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.2fr 1fr;
       gap: 12px;
       height: 100%;
       min-height: 0;
     }
-    @media (max-width: 900px) {
-      .cashier-layout { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .waiter-layout { grid-template-columns: 1fr; }
     }
     .panel {
-      background: #fff;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      min-height: 0;
     }
     .panel-header {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: #f8fafc;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .items-list { flex: 1; overflow-y: auto; padding: 10px 14px; }
+    .items-list { flex: 1; overflow-y: auto; padding: 10px 14px; background: var(--sage); }
     .item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px dashed #e2e8f0;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid #d7e2cc;
+      border-radius: 6px;
+      margin-bottom: 6px;
       font-size: 13px;
     }
     .item-row small { display: block; color: var(--muted); font-size: 11px; }
@@ -214,7 +222,52 @@
     .summary-line { display: flex; justify-content: space-between; margin: 4px 0; }
     .summary-line.total { font-weight: 800; font-size: 15px; }
 
-    /* Sağ Panel: Tutar + Numpad + Tahsilat */
+    /* Sağ Kategori Akordiyonu */
+    .menu-picker { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .cat-box { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #fff; }
+    .cat-head {
+      width: 100%;
+      background: #e2e8f0;
+      border: 0;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 13px;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cat-head:hover { background: #cbd5e1; }
+    .cat-items { display: none; padding: 6px; gap: 6px; flex-direction: column; }
+    .cat-items.open { display: flex; }
+    .prod-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 13px;
+      text-align: left;
+    }
+    .prod-btn:hover { background: #ecfeff; border-color: #0284c7; }
+    .prod-price { font-weight: 700; color: var(--accent); white-space: nowrap; margin-left: 8px; }
+
+    /* Kasa / Numpad Ekranı */
+    .cashier-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      height: 100%;
+      min-height: 0;
+    }
+    @media (max-width: 960px) {
+      .cashier-layout { grid-template-columns: 1fr; }
+    }
     .amount-display {
       background: #ecfccb;
       border-bottom: 1px solid #d9f99d;
@@ -223,7 +276,6 @@
       font-size: 34px;
       font-weight: 800;
       color: #1e293b;
-      letter-spacing: -0.5px;
     }
     .pay-grid {
       display: grid;
@@ -232,11 +284,7 @@
       padding: 12px;
       flex: 1;
     }
-    .numpad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .num-key {
       border: 1px solid var(--border);
       background: #e2e8f0;
@@ -263,6 +311,68 @@
     .pay-btn.other { background: #64748b; }
     .pay-btn.close { background: #f87171; }
 
+    /* Menü Yönetimi (2. Resim Mantığı) */
+    .menu-cat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .menu-cat-bar {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .menu-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .menu-table th, .menu-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eef2f6;
+      text-align: left;
+    }
+    .menu-table input[type="text"], .menu-table input[type="number"] {
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    /* Aktif Ürünleri Yönet — Var/Yok Matrisi (3. Resim Mantığı) */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .matrix-col {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .matrix-col h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 2px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
     /* Modallar */
     .modal-backdrop {
       position: fixed;
@@ -279,7 +389,7 @@
       background: #fff;
       border-radius: 10px;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -287,7 +397,6 @@
       max-height: 90vh;
       overflow-y: auto;
     }
-    .modal h3 { font-size: 16px; }
     .form-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .form-row input, .form-row select {
       flex: 1;
@@ -304,25 +413,28 @@
   <aside class="sidebar">
     <div class="brand">
       Venüs Bowling
-      <small>Kasa & Adisyon</small>
+      <small>POS • Garson • Kasa</small>
     </div>
-    <button class="nav-btn active" onclick="showView('tables')">🏠 Masalar / Hatlar</button>
-    <button class="nav-btn" onclick="showView('cashier')">💳 Adisyon / Kasa</button>
-    <button class="nav-btn" onclick="showView('closed')">✅ Kapatılanlar</button>
+    <div class="nav-group">Restoran / Salon</div>
+    <button class="nav-btn active" data-view="tables" onclick="showView('tables')">🍽️ Garson (Masalar)</button>
+    <button class="nav-btn" data-view="cashier" onclick="showView('cashier')">💳 Kasa (Tahsilat)</button>
+    <button class="nav-btn" data-view="closed" onclick="showView('closed')">✅ Kapatılanlar</button>
+    <div class="nav-group">Yönetim</div>
+    <button class="nav-btn" data-view="menu" onclick="showView('menu')">📋 Menü Ayarları</button>
+    <button class="nav-btn" data-view="active-items" onclick="showView('active-items')">☑️ Aktif Ürünler</button>
     <button class="nav-btn" onclick="openTableEditor()">⚙️ Masa Düzenle</button>
-    <div class="sidebar-footer">
-      Tenant: <b>venus-bowling</b>
-    </div>
+    <div class="sidebar-footer">Tenant: <b>venus-bowling</b></div>
   </aside>
 
-  <!-- Ana İçerik -->
+  <!-- Ana Alan -->
   <div class="main">
     <header class="topbar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <h2 style="font-size:17px;">Venüs Bowling Kasa</h2>
+        <h2 id="pageTitle" style="font-size:17px;">Garson — Masalar / Hatlar</h2>
         <span id="connStatus" class="status-pill">Supabase ayarı girin</span>
       </div>
       <div class="top-actions">
+        <button class="btn teal" onclick="showView('active-items')">☑️ Aktif Ürünleri Yönet</button>
         <button class="btn primary" onclick="openMoveModal()">⇄ Taşı / Birleştir</button>
         <button class="btn" onclick="toggleConfig()">⚙️ Supabase</button>
         <button class="btn" onclick="loadOrders()">↻ Yenile</button>
@@ -336,16 +448,46 @@
       <button class="btn success" onclick="saveSupabaseConfig()">Bağlan ve Kaydet</button>
     </div>
 
-    <!-- 1. Masa / Hat Izgarası Görünümü -->
+    <!-- 1. Garson: Masa / Hat Izgarası -->
     <section id="view-tables" class="view active">
       <div id="zoneTabs" class="tabs"></div>
       <div id="tablesGrid" class="tables-grid"></div>
     </section>
 
-    <!-- 2. Adisyon / Kasa (Numpad + Tahsilat) Görünümü -->
+    <!-- 2. Garson: Seçili Masa Adisyon + Sağ Kategori/Ürün Seçici -->
+    <section id="view-waiter" class="view">
+      <div class="waiter-layout">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <strong id="waiterTableTitle" style="font-size:16px;">Masa</strong>
+              <div id="waiterTableMeta" style="font-size:11px;color:var(--muted);">—</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn primary" onclick="goCashierForSelected()">💳 Kasaya Geç</button>
+              <button class="btn" onclick="showView('tables')">← Masalar</button>
+            </div>
+          </div>
+          <div id="waiterItemsList" class="items-list"></div>
+          <div class="summary-box">
+            <div class="summary-line"><span>Toplam</span><span id="waiterTotal">0,00 TL</span></div>
+            <div class="summary-line"><span>Durum</span><span id="waiterStatus">Boş</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <strong>Menü Kategorileri (Sadece Aktif Ürünler)</strong>
+            <button class="btn" style="padding:4px 9px;font-size:12px;" onclick="openCustomItemModal()">+ Özel Kalem</button>
+          </div>
+          <div id="waiterMenuPicker" class="menu-picker"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Kasa: Numpad + Tahsilat -->
     <section id="view-cashier" class="view">
       <div class="cashier-layout">
-        <!-- Sol: Adisyon İçeriği -->
         <div class="panel">
           <div class="panel-header">
             <div>
@@ -353,8 +495,8 @@
               <div id="selectedTableMeta" style="font-size:11px;color:var(--muted);">—</div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn primary" onclick="openAddItemModal()">+ Ürün Ekle</button>
-              <button class="btn" onclick="showView('tables')">← Masalara Dön</button>
+              <button class="btn primary" onclick="openWaiterForSelected()">🍽️ Ürün Ekle</button>
+              <button class="btn" onclick="showView('tables')">← Masalar</button>
             </div>
           </div>
           <div id="orderItemsList" class="items-list"></div>
@@ -365,7 +507,6 @@
           </div>
         </div>
 
-        <!-- Sağ: Tutar + Numpad + Ödeme -->
         <div class="panel">
           <div id="numpadDisplay" class="amount-display">0,00 TL</div>
           <div class="pay-grid">
@@ -395,30 +536,58 @@
       </div>
     </section>
 
-    <!-- 3. Kapatılanlar Görünümü -->
+    <!-- 4. Menü Ayarları (Kategori + Ürün + Fiyat) -->
+    <section id="view-menu" class="view">
+      <div class="panel" style="padding:14px;overflow:visible;">
+        <div class="form-row" style="margin-bottom:12px;">
+          <input id="newCatName" placeholder="Yeni kategori adı (örn: Özsüt Kampanyaları, İçecekler)" />
+          <button class="btn success" onclick="addCategory()">+ Kategori Ekle</button>
+          <button class="btn teal" onclick="showView('active-items')">☑️ Aktif Ürünleri Yönet</button>
+          <button class="btn" onclick="syncMenuToSupabase()">☁️ Supabase'e Eşitle</button>
+        </div>
+        <div id="menuEditorContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. Aktif Ürünleri Yönet (Var / Yok Onay Kutusu Matrisi) -->
+    <section id="view-active-items" class="view">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:13px;color:var(--muted);">
+          İşaretli ürünler Garson/Kasa ekranında görünür; işareti kaldırılanlar otomatik pasife düşer.
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="setAllItemsActive(true)">Tümünü Aç</button>
+          <button class="btn" onclick="setAllItemsActive(false)">Tümünü Kapat</button>
+          <button class="btn primary" onclick="showView('tables')">Garsona Dön</button>
+        </div>
+      </div>
+      <div id="activeMatrix" class="matrix-grid"></div>
+    </section>
+
+    <!-- 6. Kapatılanlar -->
     <section id="view-closed" class="view">
-      <div class="panel" style="padding:12px;">
-        <h3 style="margin-bottom:8px;font-size:15px;">Kapatılan / Ödenen Adisyonlar</h3>
+      <div class="panel" style="padding:14px;">
+        <h3 style="margin-bottom:10px;font-size:15px;">Kapatılan / Ödenen Adisyonlar</h3>
         <div id="closedList"></div>
       </div>
     </section>
   </div>
 
-  <!-- Modal: Ürün Ekle -->
-  <div id="addItemModal" class="modal-backdrop">
+  <!-- Modal: Özel Kalem -->
+  <div id="customItemModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Adisyona Ürün / Kalem Ekle</h3>
+      <h3>Adisyona Özel Kalem Ekle</h3>
       <div class="form-row">
-        <input id="itemName" placeholder="Ürün adı (örn: Karışık Tost)" />
-        <input id="itemQty" type="number" min="1" value="1" style="max-width:80px;" placeholder="Adet" />
+        <input id="customName" placeholder="Ürün adı" />
+        <input id="customQty" type="number" min="1" value="1" style="max-width:85px;" />
       </div>
       <div class="form-row">
-        <input id="itemPrice" type="number" step="0.01" placeholder="Birim Fiyat (TL)" />
-        <input id="itemNote" placeholder="Not (opsiyonel)" />
+        <input id="customPrice" type="number" step="0.01" placeholder="Fiyat (TL)" />
+        <input id="customNote" placeholder="Not (opsiyonel)" />
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button class="btn" onclick="closeModal('addItemModal')">Vazgeç</button>
-        <button class="btn success" onclick="submitNewItem()">Ekle</button>
+        <button class="btn" onclick="closeModal('customItemModal')">Vazgeç</button>
+        <button class="btn success" onclick="submitCustomItem()">Ekle</button>
       </div>
     </div>
   </div>
@@ -426,16 +595,12 @@
   <!-- Modal: Masa Düzenle -->
   <div id="tableEditorModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Masa / Hat Düzeni Yönetimi</h3>
+      <h3>Masa / Hat Düzeni</h3>
       <div class="form-row">
         <input id="newTableName" placeholder="Yeni ad (örn: Bowling 5)" />
         <select id="newTableZone">
-          <option>İç Masa</option>
-          <option>Balkon</option>
-          <option>Bowling</option>
-          <option>Bilardo</option>
-          <option>Playstation</option>
-          <option>Yemeksepeti</option>
+          <option>İç Masa</option><option>Balkon</option><option>Bowling</option>
+          <option>Bilardo</option><option>Playstation</option><option>Yemeksepeti</option>
         </select>
         <button class="btn success" onclick="addVenueTable()">Ekle</button>
       </div>
@@ -454,9 +619,6 @@
       <div class="form-row">
         <select id="moveFrom"></select>
         <select id="moveTo"></select>
-      </div>
-      <div style="font-size:12px;color:var(--muted);">
-        Hedef masada açık adisyon yoksa taşınır; varsa kalemler hedefteki adisyonla birleştirilir.
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="btn" onclick="closeModal('moveModal')">Vazgeç</button>
@@ -479,15 +641,65 @@
       { name: 'Paket 1', zone: 'Yemeksepeti' }
     ];
 
+    const DEFAULT_MENU = [
+      {
+        id: 'cat-fav', name: 'Favori Ürünler',
+        items: [
+          { id: 'i-su', name: 'Su', price: 25, is_active: true },
+          { id: 'i-cay', name: 'Bardak Çay', price: 40, is_active: true },
+          { id: 'i-tk', name: 'Türk Kahvesi', price: 100, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-bowl', name: 'BOWLING',
+        items: [
+          { id: 'i-b1', name: 'Bowling (Kişi Başı)', price: 200, is_active: true },
+          { id: 'i-b2', name: '1 Kişi İlave', price: 150, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-bil', name: 'BİLARDO',
+        items: [
+          { id: 'i-bil1', name: 'Bilardo Açılış', price: 180, is_active: true },
+          { id: 'i-bil2', name: 'Bilardo Eldiven', price: 60, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-ps', name: 'PLAYSTATION',
+        items: [
+          { id: 'i-ps1', name: 'Playstation Açılış', price: 160, is_active: true }
+        ]
+      },
+      {
+        id: 'cat-ozsut', name: 'Özsüt Kampanyaları',
+        items: [
+          { id: 'i-oz1', name: 'Özsüt Fırın Sütlaç + Türk Kahvesi', price: 350, is_active: true },
+          { id: 'i-oz2', name: 'Özsüt Sufle + Türk Kahvesi', price: 400, is_active: true }
+        ]
+      }
+    ];
+
     let sb = null;
     let realtimeChannel = null;
     let venueTables = JSON.parse(localStorage.getItem('vb_tables') || 'null') || DEFAULT_TABLES;
+    let menuData = JSON.parse(localStorage.getItem('vb_menu') || 'null') || DEFAULT_MENU;
     let orders = [];
     let activeZone = 'Tümü';
     let selectedTableName = null;
+    let openCatIds = new Set(['cat-fav', 'cat-bowl']);
     let padBuffer = '';
 
+    const TITLES = {
+      tables: 'Garson — Masalar / Hatlar',
+      waiter: 'Garson — Masa Adisyonu',
+      cashier: 'Kasa — Tahsilat & Numpad',
+      menu: 'Menü Ayarları — Kategori & Fiyat',
+      'active-items': 'Aktif Ürünleri Yönet — Var / Yok',
+      closed: 'Kapatılan Adisyonlar'
+    };
+
     const fmt = (n) => Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+    const saveMenuLocal = () => localStorage.setItem('vb_menu', JSON.stringify(menuData));
 
     function setStatus(text, type = '') {
       const el = document.getElementById('connStatus');
@@ -495,29 +707,24 @@
       el.className = 'status-pill ' + type;
     }
 
-    function toggleConfig() {
-      document.getElementById('configBar').classList.toggle('show');
-    }
+    function toggleConfig() { document.getElementById('configBar').classList.toggle('show'); }
 
     function showView(viewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + viewId).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (viewId === 'tables') document.querySelectorAll('.nav-btn')[0].classList.add('active');
-      if (viewId === 'cashier') document.querySelectorAll('.nav-btn')[1].classList.add('active');
-      if (viewId === 'closed') {
-        document.querySelectorAll('.nav-btn')[2].classList.add('active');
-        renderClosed();
-      }
+      document.getElementById('pageTitle').textContent = TITLES[viewId] || 'Venüs Bowling';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+      if (viewId === 'waiter') renderWaiter();
+      if (viewId === 'cashier') renderCashier();
+      if (viewId === 'menu') renderMenuEditor();
+      if (viewId === 'active-items') renderActiveMatrix();
+      if (viewId === 'closed') renderClosed();
     }
 
     function saveSupabaseConfig() {
       const url = document.getElementById('sbUrl').value.trim().replace(/\/+$/, '');
       const key = document.getElementById('sbKey').value.trim();
-      if (!url.startsWith('http')) {
-        alert('Project URL https:// ile başlamalı!');
-        return;
-      }
+      if (!url.startsWith('http')) { alert('Project URL https:// ile başlamalı!'); return; }
       localStorage.setItem('sb_url_' + TENANT, url);
       localStorage.setItem('sb_key_' + TENANT, key);
       initSupabase();
@@ -528,53 +735,36 @@
       const key = (localStorage.getItem('sb_key_' + TENANT) || '').trim();
       document.getElementById('sbUrl').value = url;
       document.getElementById('sbKey').value = key;
-
-      if (!url || !key) {
-        setStatus('Supabase anahtarı girin', 'err');
-        document.getElementById('configBar').classList.add('show');
-        return;
-      }
-
+      if (!url || !key) { setStatus('Supabase anahtarı girin', 'err'); document.getElementById('configBar').classList.add('show'); return; }
       try {
         if (realtimeChannel && sb) sb.removeChannel(realtimeChannel);
         sb = window.supabase.createClient(url, key);
         setStatus('● Bağlanıyor...', '');
         loadOrders();
         subscribeRealtime();
-      } catch (e) {
-        setStatus('Bağlantı hatası: ' + e.message, 'err');
-      }
+      } catch (e) { setStatus('Hata: ' + e.message, 'err'); }
     }
 
     function subscribeRealtime() {
       if (!sb) return;
-      realtimeChannel = sb
-        .channel('vb-orders-live')
+      realtimeChannel = sb.channel('vb-pos-live')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => loadOrders())
         .on('postgres_changes', { event: '*', schema: 'public', table: 'order_items' }, () => loadOrders())
-        .subscribe((status) => {
-          if (status === 'SUBSCRIBED') setStatus('● Canlı Bağlı (Supabase)', 'ok');
-          else if (status === 'CHANNEL_ERROR') setStatus('Bağlı (yenileme modu)', 'err');
+        .subscribe((st) => {
+          if (st === 'SUBSCRIBED') setStatus('● Canlı Bağlı (Supabase)', 'ok');
+          else if (st === 'CHANNEL_ERROR') setStatus('Bağlı (yenileme modu)', 'err');
         });
     }
 
     async function loadOrders() {
       if (!sb) return;
-      const { data, error } = await sb
-        .from('orders')
-        .select('*, order_items(*)')
-        .eq('tenant_slug', TENANT)
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        setStatus('Hata: ' + error.message, 'err');
-        return;
-      }
+      const { data, error } = await sb.from('orders').select('*, order_items(*)').eq('tenant_slug', TENANT).order('created_at', { ascending: false });
+      if (error) { setStatus('Hata: ' + error.message, 'err'); return; }
       orders = data || [];
       setStatus('● Canlı Bağlı (Supabase)', 'ok');
       renderZones();
       renderTables();
-      if (selectedTableName) renderCashier();
+      if (selectedTableName) { renderWaiter(); renderCashier(); }
       renderClosed();
     }
 
@@ -583,34 +773,26 @@
     }
 
     function renderZones() {
-      const box = document.getElementById('zoneTabs');
-      box.innerHTML = ZONES.map(z =>
+      document.getElementById('zoneTabs').innerHTML = ZONES.map(z =>
         `<button class="tab ${z === activeZone ? 'active' : ''}" onclick="setZone('${z}')">${z}</button>`
       ).join('');
     }
-
-    function setZone(z) {
-      activeZone = z;
-      renderZones();
-      renderTables();
-    }
+    function setZone(z) { activeZone = z; renderZones(); renderTables(); }
 
     function renderTables() {
-      const grid = document.getElementById('tablesGrid');
       const filtered = venueTables.filter(t => {
         if (activeZone === 'Tümü') return true;
         if (activeZone === 'Açık') return !!getOpenOrderForTable(t.name);
         return t.zone === activeZone;
       });
-
-      grid.innerHTML = filtered.map(t => {
+      document.getElementById('tablesGrid').innerHTML = filtered.map(t => {
         const ord = getOpenOrderForTable(t.name);
-        const itemsCount = ord?.order_items?.length || 0;
+        const cnt = ord?.order_items?.length || 0;
         return `
           <div class="table-card ${ord ? 'open' : ''}" onclick="selectTable('${t.name.replace(/'/g, "\\'")}')">
             <div class="table-name">${t.name}</div>
             <div class="table-zone">${t.zone}</div>
-            ${ord ? `<div class="table-amount">${fmt(ord.total_amount)}</div><div class="table-count">${itemsCount} kalem</div>` : ''}
+            ${ord ? `<div class="table-amount">${fmt(ord.total_amount)}</div><div class="table-count">${cnt} kalem</div>` : ''}
           </div>
         `;
       }).join('');
@@ -619,81 +801,65 @@
     function selectTable(name) {
       selectedTableName = name;
       padBuffer = '';
-      renderCashier();
-      showView('cashier');
+      showView('waiter');
     }
+    function goCashierForSelected() { if (!selectedTableName) return; padBuffer = ''; showView('cashier'); }
+    function openWaiterForSelected() { if (!selectedTableName) return; showView('waiter'); }
 
-    function renderCashier() {
-      document.getElementById('selectedTableTitle').textContent = selectedTableName || 'Masa seçin';
+    /* Garson Ekranı */
+    function renderWaiter() {
       const ord = selectedTableName ? getOpenOrderForTable(selectedTableName) : null;
-      const list = document.getElementById('orderItemsList');
+      document.getElementById('waiterTableTitle').textContent = selectedTableName || 'Masa seçin';
+      document.getElementById('waiterTableMeta').textContent = ord ? `Adisyon #${String(ord.id).slice(0, 6)} • ${ord.status}` : 'Açık adisyon yok (ürün seçince açılır)';
 
-      if (!ord) {
-        document.getElementById('selectedTableMeta').textContent = 'Bu masada açık adisyon yok';
-        list.innerHTML = `<div style="padding:24px;color:var(--muted);text-align:center;">Henüz ürün eklenmedi.<br>Sağ üstten <b>+ Ürün Ekle</b> ile adisyon açabilirsiniz.</div>`;
-        document.getElementById('sumTotal').textContent = '0,00 TL';
-        document.getElementById('sumStatus').textContent = 'Boş';
-        document.getElementById('sumRemaining').textContent = '0,00 TL';
-        document.getElementById('numpadDisplay').textContent = padBuffer ? fmt(padBuffer) : '0,00 TL';
-        return;
-      }
-
-      document.getElementById('selectedTableMeta').textContent = `Adisyon #${String(ord.id).slice(0, 6)} • ${ord.status}`;
-      const items = ord.order_items || [];
-      list.innerHTML = items.length ? items.map(it => `
+      const items = ord?.order_items || [];
+      document.getElementById('waiterItemsList').innerHTML = items.length ? items.map(it => `
         <div class="item-row">
-          <div>
-            <strong>${it.qty}x ${it.product_name}</strong>
-            ${it.note ? `<small>${it.note}</small>` : ''}
-          </div>
+          <div><strong>${it.qty}x ${it.product_name}</strong>${it.note ? `<small>${it.note}</small>` : ''}</div>
           <div style="display:flex;align-items:center;gap:8px;">
             <b>${fmt(it.qty * it.unit_price)}</b>
-            <button class="btn" style="padding:2px 6px;font-size:11px;color:var(--danger);" onclick="deleteItem('${it.id}', '${ord.id}')">Sil</button>
+            <button class="btn" style="padding:2px 6px;font-size:11px;color:var(--danger);" onclick="deleteItem('${it.id}','${ord.id}')">Sil</button>
           </div>
         </div>
-      `).join('') : `<div style="padding:16px;color:var(--muted);">Kalem bulunmuyor.</div>`;
+      `).join('') : `<div style="padding:24px;color:var(--muted);text-align:center;">Bu masada adisyon yok. Sağdan ürün seçin.</div>`;
 
-      document.getElementById('sumTotal').textContent = fmt(ord.total_amount);
-      document.getElementById('sumStatus').textContent = ord.status;
-      document.getElementById('sumRemaining').textContent = fmt(ord.total_amount);
-      document.getElementById('numpadDisplay').textContent = padBuffer ? fmt(padBuffer) : fmt(ord.total_amount);
-    }
+      document.getElementById('waiterTotal').textContent = fmt(ord?.total_amount || 0);
+      document.getElementById('waiterStatus').textContent = ord ? ord.status : 'Boş';
 
-    function padPress(ch) {
-      if (ch === '.' && padBuffer.includes('.')) return;
-      padBuffer += ch;
-      document.getElementById('numpadDisplay').textContent = fmt(padBuffer);
-    }
-    function padClear() {
-      padBuffer = '';
-      renderCashier();
-    }
-    function padSetFull() {
-      const ord = getOpenOrderForTable(selectedTableName);
-      padBuffer = ord ? String(ord.total_amount || 0) : '';
-      renderCashier();
-    }
-
-    function openAddItemModal() {
-      if (!selectedTableName) { alert('Önce bir masa/hat seçin.'); return; }
-      document.getElementById('itemName').value = '';
-      document.getElementById('itemQty').value = '1';
-      document.getElementById('itemPrice').value = '';
-      document.getElementById('itemNote').value = '';
-      document.getElementById('addItemModal').classList.add('show');
+      document.getElementById('waiterMenuPicker').innerHTML = menuData.map(cat => {
+        const activeItems = (cat.items || []).filter(i => i.is_active !== false);
+        const isOpen = openCatIds.has(cat.id);
+        return `
+          <div class="cat-box">
+            <button class="cat-head" onclick="toggleCat('${cat.id}')">
+              <span>${cat.name}</span>
+              <span style="font-size:11px;color:var(--muted);">${activeItems.length} aktif • ${isOpen ? '▾' : '▸'}</span>
+            </button>
+            <div class="cat-items ${isOpen ? 'open' : ''}">
+              ${activeItems.length ? activeItems.map(it => `
+                <button class="prod-btn" onclick="addProductToOrder('${it.name.replace(/'/g, "\\'")}', ${Number(it.price || 0)})">
+                  <span>${it.name}</span>
+                  <span class="prod-price">${fmt(it.price)}</span>
+                </button>
+              `).join('') : `<div style="padding:8px;font-size:12px;color:var(--muted);">Bu kategoride aktif ürün yok.</div>`}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    async function submitNewItem() {
+    function toggleCat(id) {
+      if (openCatIds.has(id)) openCatIds.delete(id);
+      else openCatIds.add(id);
+      renderWaiter();
+    }
+
+    async function addProductToOrder(name, price, qty = 1, note = '') {
+      if (!selectedTableName) { alert('Önce masa seçin.'); return; }
       if (!sb) { alert('Önce Supabase bağlantısını yapın.'); return; }
-      const name = document.getElementById('itemName').value.trim();
-      const qty = Math.max(1, Number(document.getElementById('itemQty').value || 1));
-      const price = Number(document.getElementById('itemPrice').value || 0);
-      const note = document.getElementById('itemNote').value.trim();
-      if (!name || price <= 0) { alert('Ürün adı ve geçerli fiyat girin.'); return; }
-
       let ord = getOpenOrderForTable(selectedTableName);
       if (!ord) {
-        const { data: created, error } = await sb.from('orders').insert({
+        const { data, error } = await sb.from('orders').insert({
           tenant_slug: TENANT,
           order_type: selectedTableName.toLowerCase().includes('paket') || selectedTableName.toLowerCase().includes('yemek') ? 'paket' : 'masa',
           location_label: selectedTableName,
@@ -702,84 +868,216 @@
           total_amount: 0
         }).select().single();
         if (error) { alert('Adisyon açılamadı: ' + error.message); return; }
-        ord = created;
+        ord = data;
       }
-
-      const { error: itemErr } = await sb.from('order_items').insert({
-        order_id: ord.id,
-        product_name: name,
-        qty,
-        unit_price: price,
-        note
-      });
+      const { error: itemErr } = await sb.from('order_items').insert({ order_id: ord.id, product_name: name, qty, unit_price: price, note });
       if (itemErr) { alert('Ürün eklenemedi: ' + itemErr.message); return; }
-
       await recalcOrderTotal(ord.id);
-      closeModal('addItemModal');
-      loadOrders();
+      await loadOrders();
+    }
+
+    function openCustomItemModal() {
+      if (!selectedTableName) return;
+      document.getElementById('customName').value = '';
+      document.getElementById('customQty').value = '1';
+      document.getElementById('customPrice').value = '';
+      document.getElementById('customNote').value = '';
+      document.getElementById('customItemModal').classList.add('show');
+    }
+    async function submitCustomItem() {
+      const name = document.getElementById('customName').value.trim();
+      const qty = Math.max(1, Number(document.getElementById('customQty').value || 1));
+      const price = Number(document.getElementById('customPrice').value || 0);
+      const note = document.getElementById('customNote').value.trim();
+      if (!name || price <= 0) { alert('Ürün adı ve fiyat girin.'); return; }
+      await addProductToOrder(name, price, qty, note);
+      closeModal('customItemModal');
     }
 
     async function deleteItem(itemId, orderId) {
       await sb.from('order_items').delete().eq('id', itemId);
       await recalcOrderTotal(orderId);
-      loadOrders();
+      await loadOrders();
     }
-
     async function recalcOrderTotal(orderId) {
       const { data: items } = await sb.from('order_items').select('qty, unit_price').eq('order_id', orderId);
       const total = (items || []).reduce((s, i) => s + Number(i.qty) * Number(i.unit_price), 0);
       await sb.from('orders').update({ total_amount: total }).eq('id', orderId);
     }
 
+    /* Kasa Ekranı */
+    function renderCashier() {
+      document.getElementById('selectedTableTitle').textContent = selectedTableName || 'Masa seçin';
+      const ord = selectedTableName ? getOpenOrderForTable(selectedTableName) : null;
+      const list = document.getElementById('orderItemsList');
+      if (!ord) {
+        document.getElementById('selectedTableMeta').textContent = 'Bu masada açık adisyon yok';
+        list.innerHTML = `<div style="padding:24px;color:var(--muted);text-align:center;">Açık adisyon yok.</div>`;
+        document.getElementById('sumTotal').textContent = '0,00 TL';
+        document.getElementById('sumStatus').textContent = 'Boş';
+        document.getElementById('sumRemaining').textContent = '0,00 TL';
+        document.getElementById('numpadDisplay').textContent = padBuffer ? fmt(padBuffer) : '0,00 TL';
+        return;
+      }
+      document.getElementById('selectedTableMeta').textContent = `Adisyon #${String(ord.id).slice(0, 6)} • ${ord.status}`;
+      const items = ord.order_items || [];
+      list.innerHTML = items.map(it => `
+        <div class="item-row">
+          <div><strong>${it.qty}x ${it.product_name}</strong>${it.note ? `<small>${it.note}</small>` : ''}</div>
+          <b>${fmt(it.qty * it.unit_price)}</b>
+        </div>
+      `).join('');
+      document.getElementById('sumTotal').textContent = fmt(ord.total_amount);
+      document.getElementById('sumStatus').textContent = ord.status;
+      document.getElementById('sumRemaining').textContent = fmt(ord.total_amount);
+      document.getElementById('numpadDisplay').textContent = padBuffer ? fmt(padBuffer) : fmt(ord.total_amount);
+    }
+
+    function padPress(ch) { if (ch === '.' && padBuffer.includes('.')) return; padBuffer += ch; document.getElementById('numpadDisplay').textContent = fmt(padBuffer); }
+    function padClear() { padBuffer = ''; renderCashier(); }
+    function padSetFull() { const ord = getOpenOrderForTable(selectedTableName); padBuffer = ord ? String(ord.total_amount || 0) : ''; renderCashier(); }
+
     async function payOrder(method) {
       const ord = getOpenOrderForTable(selectedTableName);
-      if (!ord) { alert('Bu masada açık adisyon yok.'); return; }
-      const { error } = await sb.from('orders').update({
-        is_paid: true,
-        payment_method: method,
-        status: 'odendi'
-      }).eq('id', ord.id);
+      if (!ord) { alert('Açık adisyon yok.'); return; }
+      const { error } = await sb.from('orders').update({ is_paid: true, payment_method: method, status: 'odendi' }).eq('id', ord.id);
       if (error) { alert('Tahsilat hatası: ' + error.message); return; }
       padBuffer = '';
       await loadOrders();
       showView('tables');
     }
-
     async function closeOrderWithoutPay() {
       const ord = getOpenOrderForTable(selectedTableName);
-      if (!ord) return;
-      if (!confirm('Adisyon ödeme alınmadan kapatılsın mı?')) return;
+      if (!ord || !confirm('Adisyon ödeme alınmadan kapatılsın mı?')) return;
       await sb.from('orders').update({ status: 'kapatildi' }).eq('id', ord.id);
       await loadOrders();
       showView('tables');
     }
 
-    function renderClosed() {
-      const box = document.getElementById('closedList');
-      const closed = orders.filter(o => o.is_paid || o.status === 'kapatildi');
-      if (!closed.length) {
-        box.innerHTML = '<div style="color:var(--muted);font-size:13px;">Henüz kapatılan adisyon yok.</div>';
-        return;
-      }
-      box.innerHTML = closed.map(o => `
-        <div class="item-row">
-          <div>
-            <strong>${o.location_label}</strong>
-            <small>${o.payment_method || o.status} • ${new Date(o.created_at).toLocaleString('tr-TR')}</small>
+    /* Menü Ayarları (2. Resim) */
+    function renderMenuEditor() {
+      document.getElementById('menuEditorContainer').innerHTML = menuData.map(cat => `
+        <div class="menu-cat-card">
+          <div class="menu-cat-bar">
+            <strong>${cat.name}</strong>
+            <div style="display:flex;gap:6px;">
+              <button class="btn primary" style="padding:5px 10px;font-size:12px;" onclick="addMenuItem('${cat.id}')">+ Ürün Ekle</button>
+              <button class="btn" style="padding:5px 10px;font-size:12px;color:var(--danger);" onclick="deleteCategory('${cat.id}')">Kategoriyi Sil</button>
+            </div>
           </div>
-          <b>${fmt(o.total_amount)}</b>
+          <table class="menu-table">
+            <thead><tr><th>Ürün Adı</th><th style="width:130px;">Fiyat (TL)</th><th style="width:80px;">Aktif</th><th style="width:70px;">Sil</th></tr></thead>
+            <tbody>
+              ${(cat.items || []).map(it => `
+                <tr>
+                  <td><input type="text" value="${it.name.replace(/"/g, '&quot;')}" onchange="updateMenuItem('${cat.id}','${it.id}','name',this.value)" /></td>
+                  <td><input type="number" step="0.01" value="${it.price}" onchange="updateMenuItem('${cat.id}','${it.id}','price',Number(this.value))" /></td>
+                  <td><input type="checkbox" ${it.is_active !== false ? 'checked' : ''} onchange="updateMenuItem('${cat.id}','${it.id}','is_active',this.checked)" /></td>
+                  <td><button class="btn" style="padding:3px 7px;font-size:11px;color:var(--danger);" onclick="deleteMenuItem('${cat.id}','${it.id}')">Sil</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
         </div>
       `).join('');
     }
 
-    /* Masa Düzenleyici */
-    function openTableEditor() {
-      renderTableEditorList();
-      document.getElementById('tableEditorModal').classList.add('show');
+    function addCategory() {
+      const name = document.getElementById('newCatName').value.trim();
+      if (!name) return;
+      const id = 'cat-' + Date.now();
+      menuData.push({ id, name, items: [] });
+      openCatIds.add(id);
+      document.getElementById('newCatName').value = '';
+      saveMenuLocal();
+      renderMenuEditor();
     }
+    function deleteCategory(catId) {
+      if (!confirm('Kategori silinsin mi?')) return;
+      menuData = menuData.filter(c => c.id !== catId);
+      saveMenuLocal();
+      renderMenuEditor();
+    }
+    function addMenuItem(catId) {
+      const cat = menuData.find(c => c.id === catId);
+      if (!cat) return;
+      cat.items.push({ id: 'i-' + Date.now(), name: 'Yeni Ürün', price: 0, is_active: true });
+      saveMenuLocal();
+      renderMenuEditor();
+    }
+    function updateMenuItem(catId, itemId, field, value) {
+      const cat = menuData.find(c => c.id === catId);
+      const it = cat?.items.find(x => x.id === itemId);
+      if (!it) return;
+      it[field] = value;
+      saveMenuLocal();
+    }
+    function deleteMenuItem(catId, itemId) {
+      const cat = menuData.find(c => c.id === catId);
+      if (!cat) return;
+      cat.items = cat.items.filter(x => x.id !== itemId);
+      saveMenuLocal();
+      renderMenuEditor();
+    }
+
+    /* Aktif Ürünleri Yönet — Matris (3. Resim) */
+    function renderActiveMatrix() {
+      document.getElementById('activeMatrix').innerHTML = menuData.map(cat => `
+        <div class="matrix-col">
+          <h4><span>${cat.name}</span><small style="color:var(--muted);">${(cat.items || []).length}</small></h4>
+          ${(cat.items || []).map(it => `
+            <label class="check-row">
+              <input type="checkbox" ${it.is_active !== false ? 'checked' : ''} onchange="toggleItemActive('${cat.id}','${it.id}',this.checked)" />
+              <span>${it.name}</span>
+            </label>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+    function toggleItemActive(catId, itemId, checked) {
+      updateMenuItem(catId, itemId, 'is_active', checked);
+    }
+    function setAllItemsActive(val) {
+      menuData.forEach(c => (c.items || []).forEach(i => { i.is_active = val; }));
+      saveMenuLocal();
+      renderActiveMatrix();
+    }
+
+    /* Opsiyonel Supabase Menü Senkronu (tablo varsa çalışır) */
+    async function syncMenuToSupabase() {
+      if (!sb) { alert('Yerel kayıt güncel. Supabase bağlantısı yok.'); return; }
+      try {
+        for (let idx = 0; idx < menuData.length; idx++) {
+          const cat = menuData[idx];
+          await sb.from('menu_categories').upsert({ id: cat.id, tenant_slug: TENANT, name: cat.name, sort_order: idx });
+          for (const it of (cat.items || [])) {
+            await sb.from('menu_items').upsert({
+              id: it.id, tenant_slug: TENANT, category_id: cat.id,
+              name: it.name, price: Number(it.price || 0), is_active: it.is_active !== false
+            });
+          }
+        }
+        alert('Menü Supabase ile eşitlendi.');
+      } catch (e) {
+        alert('Menü yerel tarayıcıya kaydedildi (Supabase menu_categories/menu_items tabloları henüz yoksa sorun değil).');
+      }
+    }
+
+    /* Kapatılanlar */
+    function renderClosed() {
+      const closed = orders.filter(o => o.is_paid || o.status === 'kapatildi');
+      document.getElementById('closedList').innerHTML = closed.length ? closed.map(o => `
+        <div class="item-row">
+          <div><strong>${o.location_label}</strong><small>${o.payment_method || o.status} • ${new Date(o.created_at).toLocaleString('tr-TR')}</small></div>
+          <b>${fmt(o.total_amount)}</b>
+        </div>
+      `).join('') : '<div style="color:var(--muted);font-size:13px;">Henüz kapatılan adisyon yok.</div>';
+    }
+
+    /* Masa Düzenleyici */
+    function openTableEditor() { renderTableEditorList(); document.getElementById('tableEditorModal').classList.add('show'); }
     function renderTableEditorList() {
-      const box = document.getElementById('tableEditorList');
-      box.innerHTML = venueTables.map((t, i) => `
+      document.getElementById('tableEditorList').innerHTML = venueTables.map((t, i) => `
         <div class="item-row">
           <span><b>${t.name}</b> <small>(${t.zone})</small></span>
           <button class="btn" style="padding:3px 8px;color:var(--danger);" onclick="removeVenueTable(${i})">Sil</button>
@@ -793,20 +1091,17 @@
       venueTables.push({ name, zone });
       localStorage.setItem('vb_tables', JSON.stringify(venueTables));
       document.getElementById('newTableName').value = '';
-      renderTableEditorList();
-      renderTables();
+      renderTableEditorList(); renderTables();
     }
-    function removeVenueTable(idx) {
-      venueTables.splice(idx, 1);
+    function removeVenueTable(i) {
+      venueTables.splice(i, 1);
       localStorage.setItem('vb_tables', JSON.stringify(venueTables));
-      renderTableEditorList();
-      renderTables();
+      renderTableEditorList(); renderTables();
     }
     function resetDefaultTables() {
       venueTables = [...DEFAULT_TABLES];
       localStorage.setItem('vb_tables', JSON.stringify(venueTables));
-      renderTableEditorList();
-      renderTables();
+      renderTableEditorList(); renderTables();
     }
 
     /* Taşı / Birleştir */
@@ -820,17 +1115,16 @@
     async function submitMoveOrder() {
       const fromId = document.getElementById('moveFrom').value;
       const toName = document.getElementById('moveTo').value;
-      const targetOrder = getOpenOrderForTable(toName);
-
-      if (!targetOrder) {
+      const target = getOpenOrderForTable(toName);
+      if (!target) {
         await sb.from('orders').update({ location_label: toName }).eq('id', fromId);
-      } else if (targetOrder.id !== fromId) {
-        await sb.from('order_items').update({ order_id: targetOrder.id }).eq('order_id', fromId);
+      } else if (target.id !== fromId) {
+        await sb.from('order_items').update({ order_id: target.id }).eq('order_id', fromId);
         await sb.from('orders').update({ status: 'kapatildi' }).eq('id', fromId);
-        await recalcOrderTotal(targetOrder.id);
+        await recalcOrderTotal(target.id);
       }
       closeModal('moveModal');
-      loadOrders();
+      await loadOrders();
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('show'); }
