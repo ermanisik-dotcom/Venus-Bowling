@@ -127,64 +127,24 @@
     .pad-pay { background: var(--pay-btn); border: 0; border-radius: 2px; color: #fff; font-size: 18px; cursor: pointer; grid-column: 4; }
     .pad-pay:hover { background: var(--pay-btn-hover); }
     .pad-close { background: var(--close-btn); border: 0; border-radius: 2px; color: #fff; font-size: 18px; cursor: pointer; grid-column: 4; grid-row: span 2; }
-    .waiter-workspace { display: grid; grid-template-columns: minmax(320px, 0.92fr) minmax(220px, 0.56fr) minmax(280px, 0.88fr); gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
+    .waiter-workspace { display: grid; grid-template-columns: minmax(340px, 1.05fr) minmax(240px, 0.72fr); gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
+    .waiter-workspace.picking { grid-template-columns: minmax(340px, 1.05fr) minmax(240px, 0.65fr) minmax(300px, 1fr); }
     .waiter-ticket-col { display: flex; flex-direction: column; min-height: 0; }
     .waiter-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
     .waiter-title { font-size: 26px; color: #1f2937; line-height: 1.2; }
     .waiter-ticket-box { flex: 1; min-height: 360px; background: #fff; border: 1px solid #c9cfd4; border-radius: 1px; overflow-y: auto; display: flex; flex-direction: column; }
     .waiter-empty { margin: auto; padding: 24px; font-size: 15px; color: #6b7280; text-align: center; }
+    .waiter-draft-bar { padding: 7px 12px; font-size: 11.5px; font-weight: 600; color: #4b5563; letter-spacing: 0.04em; text-transform: uppercase; background: #f3f4f6; border-bottom: 1px solid #d5d9de; }
+    .waiter-draft-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 14px; background: #ffc107; color: #1f2937; border-bottom: 1px solid #eab308; font-size: 15px; }
+    .waiter-draft-actions { padding: 12px; display: flex; gap: 8px; }
+    .waiter-confirm-btn { border: 0; border-radius: 2px; background: #43a867; color: #fff; padding: 9px 14px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .waiter-summary-footer { background: #fff; border: 1px solid #c9cfd4; border-top: 0; padding: 10px 14px; }
     .waiter-cats-col, .waiter-prods-col { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 4px; }
+    .waiter-prods-col.hidden { display: none; }
     .waiter-cat-btn, .waiter-prod-btn { width: 100%; border: 0; border-radius: 1px; background: var(--cat-bg); color: #1f2937; padding: 17px 16px; font-size: 14.5px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
     .waiter-cat-btn:hover, .waiter-prod-btn:hover { background: #869ca5; }
     .waiter-cat-btn.active { background: var(--cat-active); color: #fff; }
     .waiter-prod-btn span:last-child { font-variant-numeric: tabular-nums; }
-    .waiter-workspace.picking {
-  grid-template-columns: minmax(340px, 1.05fr) minmax(240px, 0.65fr) minmax(300px, 1fr);
-}
-.waiter-draft-bar {
-  padding: 7px 12px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #4b5563;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  background: #f3f4f6;
-  border-bottom: 1px solid #d5d9de;
-}
-.waiter-draft-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 13px 14px;
-  background: #ffc107;
-  color: #1f2937;
-  border-bottom: 1px solid #eab308;
-  font-size: 15px;
-}
-.waiter-draft-actions {
-  padding: 12px;
-  display: flex;
-  gap: 8px;
-}
-.waiter-confirm-btn {
-  border: 0;
-  border-radius: 2px;
-  background: #43a867;
-  color: #fff;
-  padding: 9px 14px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.waiter-summary-footer {
-  background: #fff;
-  border: 1px solid #c9cfd4;
-  border-top: 0;
-  padding: 10px 14px;
-}
-.waiter-prods-col.hidden {
-  display: none;
-}
     .quick-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .quick-new-bar { padding: 6px 10px; font-size: 11px; font-weight: 600; color: #4b5563; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid #e5e7eb; background: #f9fafb; }
     .quick-item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #ffc107; color: #1f2937; border-bottom: 1px solid #f0b400; font-size: 15px; }
@@ -232,9 +192,9 @@
     .modal-backdrop.show, .lock-overlay.show { display: flex; }
     .modal, .lock-card { background: #fff; border-radius: 3px; width: 100%; max-width: 420px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     @media (max-width: 1180px) { .tables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 108px; } .table-card { height: 108px; } }
-    @media (max-width: 1020px) { .orders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .waiter-workspace { grid-template-columns: 1fr 190px 1fr; gap: 10px; } }
+    @media (max-width: 1020px) { .orders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .waiter-workspace, .waiter-workspace.picking { grid-template-columns: 1fr 190px 1fr; gap: 10px; } }
     @media (max-width: 900px) { .sidebar { position: fixed; top: 40px; bottom: 0; left: 0; transform: translateX(-100%); transition: transform .2s ease; } .sidebar.open { transform: translateX(0); } .pos-workspace { grid-template-columns: 1fr; } .amount-big { font-size: 38px; } .pad-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; } .pad-pay, .pad-close { grid-column: span 3; grid-row: auto; min-height: 48px; } .day-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 720px) { .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 102px; } .table-card { height: 102px; } .waiter-workspace { grid-template-columns: 1fr; } .orders-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 102px; } .table-card { height: 102px; } .waiter-workspace, .waiter-workspace.picking { grid-template-columns: 1fr; } .orders-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -375,33 +335,33 @@
         </div>
       </section>
 
-     <section id="view-waiter" class="view">
-  <div id="waiterWorkspace" class="waiter-workspace">
-    <div class="waiter-ticket-col">
-      <div class="waiter-head">
-        <div id="waiterTitle" class="waiter-title">İç Masa 1</div>
-        <div class="form-row">
-          <button class="btn" onclick="showView('waiter-tables')">Masalar</button>
-          <div class="bulk-wrap" style="padding-top:0;">
-            <span>Toplu</span>
-            <label class="switch"><input id="waiterBulkSwitch" type="checkbox" onchange="setBulkMode(this.checked)" /><span class="slider"></span></label>
+      <section id="view-waiter" class="view">
+        <div id="waiterWorkspace" class="waiter-workspace">
+          <div class="waiter-ticket-col">
+            <div class="waiter-head">
+              <div id="waiterTitle" class="waiter-title">İç Masa 1</div>
+              <div class="form-row">
+                <button class="btn" onclick="showView('waiter-tables')">Masalar</button>
+                <div class="bulk-wrap" style="padding-top:0;">
+                  <span>Toplu</span>
+                  <label class="switch"><input id="waiterBulkSwitch" type="checkbox" onchange="setBulkMode(this.checked)" /><span class="slider"></span></label>
+                </div>
+              </div>
+            </div>
+            <div id="waiterTicketBox" class="waiter-ticket-box">
+              <div class="waiter-empty">Bu masada adisyon yok</div>
+            </div>
+            <div class="waiter-summary-footer">
+              <div class="sum-line"><span>Toplam</span><span id="waiterSumTotal">0.00 TL</span></div>
+              <div class="sum-line"><span>Ödeme</span><span id="waiterSumPaid">0.00 TL</span></div>
+              <div class="sum-line"><span>İndirim</span><span id="waiterSumDiscount">0.00 TL</span></div>
+              <div class="sum-line remain"><span>Kalan</span><span id="waiterSumRemaining">0.00 TL</span></div>
+            </div>
           </div>
+          <div id="waiterCatsCol" class="waiter-cats-col"></div>
+          <div id="waiterProdsCol" class="waiter-prods-col hidden"></div>
         </div>
-      </div>
-      <div id="waiterTicketBox" class="waiter-ticket-box">
-        <div class="waiter-empty">Bu masada adisyon yok</div>
-      </div>
-      <div class="waiter-summary-footer">
-        <div class="sum-line"><span>Toplam</span><span id="waiterSumTotal">0.00 TL</span></div>
-        <div class="sum-line"><span>Ödeme</span><span id="waiterSumPaid">0.00 TL</span></div>
-        <div class="sum-line"><span>İndirim</span><span id="waiterSumDiscount">0.00 TL</span></div>
-        <div class="sum-line remain"><span>Kalan</span><span id="waiterSumRemaining">0.00 TL</span></div>
-      </div>
-    </div>
-    <div id="waiterCatsCol" class="waiter-cats-col"></div>
-    <div id="waiterProdsCol" class="waiter-prods-col hidden"></div>
-  </div>
-</section>
+      </section>
 
       <section id="view-quick" class="view">
         <div class="waiter-workspace">
@@ -602,6 +562,7 @@
     let selectedTableName = 'İç Masa 5', tableMode = 'cashier', activeZone = 'Tümü';
     let activeCatId = menuData[0].id, quickActiveCatId = menuData[0].id, padBuffer = '', isPaying = false;
     let bulkModeEnabled = false, bulkSelectedMap = {};
+    let pendingWaiterItems = {}, waiterPickingOpen = false;
     let moveModeActive = false, moveStep = 'source', moveSourceTable = '', moveTargetTable = '';
     let openRowMenuIdx = null, ordersSoundEnabled = true, ordersFilterReady = false;
     let orderNotes = {}, orderDiscounts = {}, quickDiscount = 0;
@@ -638,7 +599,7 @@
         tableMode = viewId === 'waiter-tables' ? 'waiter' : 'cashier';
         setActiveNav(viewId); document.getElementById('view-tables').classList.add('active');
         tablesTitle.textContent = tableMode === 'waiter' ? 'Garson' : 'Kasa';
-        tablesSub.textContent = tableMode === 'waiter' ? 'Sipariş açmak için masaya tıkla' : 'Ödeme almak için masaya tıkla';
+        tablesSub.textContent = tableMode === 'waiter' ? 'Sipariş almak için masaya tıkla' : 'Ödeme almak için masaya tıkla';
         renderZones(); renderTables(); renderMoveBar();
       } else if (viewId === 'cashier') {
         setActiveNav('cashier-tables'); document.getElementById('view-cashier').classList.add('active'); syncBulkSwitches(); renderCashier();
@@ -661,14 +622,10 @@
         window.applyCloudBootstrap?.(fresh);
       }
     }
-
     async function refreshFromCloud() {
       if (!window.krCloud?.loadBootstrap) return;
       const fresh = await window.krCloud.loadBootstrap().catch(() => null);
-      if (fresh) {
-        window.krCloud.bootstrap = fresh;
-        window.applyCloudBootstrap?.(fresh);
-      }
+      if (fresh) { window.krCloud.bootstrap = fresh; window.applyCloudBootstrap?.(fresh); }
     }
 
     const getOpenOrder = (name) => orders.find(o => o.location_label === name && !o.is_paid && o.status !== 'kapatildi');
@@ -736,9 +693,7 @@
           need -= take;
         }
       }
-      bulkSelectedMap[String(tableName || '')] = {};
-      recalcOrder(o);
-      return consumedIds;
+      bulkSelectedMap[String(tableName || '')] = {}; recalcOrder(o); return consumedIds;
     }
 
     function openMoveModal() { moveModeActive = true; moveStep = 'source'; moveSourceTable = ''; moveTargetTable = ''; renderMoveBar(); }
@@ -757,15 +712,14 @@
         if (tableName === moveSourceTable) { moveSourceTable = ''; moveStep = 'source'; renderMoveBar(); return; }
         moveTargetTable = tableName; renderMoveBar(); return;
       }
-      selectedTableName = tableName; padBuffer = ''; showView(tableMode === 'waiter' ? 'waiter' : 'cashier');
+      selectedTableName = tableName; padBuffer = ''; waiterPickingOpen = false;
+      showView(tableMode === 'waiter' ? 'waiter' : 'cashier');
     }
     async function executeMoveMode() {
       if (!moveSourceTable || !moveTargetTable || moveSourceTable === moveTargetTable) return;
       const srcOrder = getOpenOrder(moveSourceTable); if (!srcOrder) return;
       const dstOrder = getOpenOrder(moveTargetTable);
-      const srcId = srcOrder.id;
-      const dstId = dstOrder?.id || null;
-      const dstTableId = cloudTableMap.get(moveTargetTable) || null;
+      const srcId = srcOrder.id, dstId = dstOrder?.id || null, dstTableId = cloudTableMap.get(moveTargetTable) || null;
       if (dstOrder) {
         dstOrder.order_items = [...(dstOrder.order_items || []), ...(srcOrder.order_items || [])];
         dstOrder.paid_items = [...(dstOrder.paid_items || []), ...(srcOrder.paid_items || [])];
@@ -773,8 +727,7 @@
         recalcOrder(dstOrder);
         srcOrder.status = 'kapatildi'; srcOrder.order_items = []; srcOrder.paid_items = []; srcOrder.manual_paid_amount = 0; recalcOrder(srcOrder);
       } else {
-        srcOrder.location_label = moveTargetTable;
-        if (dstTableId) srcOrder.table_id = dstTableId;
+        srcOrder.location_label = moveTargetTable; if (dstTableId) srcOrder.table_id = dstTableId;
       }
       selectedTableName = moveTargetTable; cancelMoveMode(); renderTables();
       if (window.krCloud?.enqueueOrRun && !String(srcId).startsWith('loc-')) {
@@ -804,23 +757,17 @@
     async function incItemQty(idx) {
       const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it || it.is_cancelled) return;
       it.qty = Number(it.qty||1)+1; recalcOrder(o); openRowMenuIdx=null; renderCashier();
-      if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) {
-        await window.krCloud.enqueueOrRun({ type: 'update_item_qty', orderId: o.id, itemId: it.id, quantity: it.qty, totalAmount: o.total_amount });
-      }
+      if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) await window.krCloud.enqueueOrRun({ type: 'update_item_qty', orderId: o.id, itemId: it.id, quantity: it.qty, totalAmount: o.total_amount });
     }
     async function compItem(idx) {
       const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it || it.is_cancelled) return;
       it.is_comp = !it.is_comp; recalcOrder(o); openRowMenuIdx=null; renderCashier();
-      if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) {
-        await window.krCloud.enqueueOrRun({ type: 'update_order_total', orderId: o.id, totalAmount: o.total_amount });
-      }
+      if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) await window.krCloud.enqueueOrRun({ type: 'update_order_total', orderId: o.id, totalAmount: o.total_amount });
     }
     async function cancelItem(idx) {
       const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it) return;
       it.is_cancelled = true; it.is_comp = false; recalcOrder(o); openRowMenuIdx=null; renderCashier();
-      if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) {
-        await window.krCloud.enqueueOrRun({ type: 'delete_order_item', orderId: o.id, itemId: it.id, totalAmount: o.total_amount });
-      }
+      if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) await window.krCloud.enqueueOrRun({ type: 'delete_order_item', orderId: o.id, itemId: it.id, totalAmount: o.total_amount });
     }
 
     function renderCashier() {
@@ -861,72 +808,91 @@
         orders.unshift(o);
       }
       const localItem = { id: 'it-' + Date.now(), product_name: name, qty: 1, unit_price: price };
-      o.order_items.push(localItem);
-      recalcOrder(o);
+      o.order_items.push(localItem); recalcOrder(o);
       if (window.krCloud?.enqueueOrRun) {
-        const res = await window.krCloud.enqueueOrRun({
-          type: 'add_item',
-          orderId: String(o.id).startsWith('loc-') ? null : o.id,
-          tableId,
-          locationLabel: locationName,
-          itemName: name,
-          qty: 1,
-          unitPrice: price,
-          totalAmount: o.total_amount
-        });
-        if (res?.data?.orderId) {
-          o.id = res.data.orderId;
-          if (res.data.itemId) localItem.id = res.data.itemId;
-        }
+        const res = await window.krCloud.enqueueOrRun({ type: 'add_item', orderId: String(o.id).startsWith('loc-') ? null : o.id, tableId, locationLabel: locationName, itemName: name, qty: 1, unitPrice: price, totalAmount: o.total_amount });
+        if (res?.data?.orderId) { o.id = res.data.orderId; if (res.data.itemId) localItem.id = res.data.itemId; }
       }
     }
 
+    function getWaiterDraft(tableName = selectedTableName) { const k = String(tableName || ''); if (!pendingWaiterItems[k]) pendingWaiterItems[k] = []; return pendingWaiterItems[k]; }
+    function addDraftItem(name, price) {
+      const draft = getWaiterDraft(selectedTableName);
+      const existing = draft.find(x => x.product_name === name && Number(x.unit_price) === Number(price));
+      if (existing) existing.qty = Number(existing.qty || 1) + 1;
+      else draft.push({ product_name: name, qty: 1, unit_price: Number(price || 0) });
+      renderWaiter();
+    }
+    function changeDraftQty(idx, delta) {
+      const draft = getWaiterDraft(selectedTableName); if (!draft[idx]) return;
+      const nextQty = Number(draft[idx].qty || 1) + delta;
+      if (nextQty <= 0) draft.splice(idx, 1); else draft[idx].qty = nextQty;
+      renderWaiter();
+    }
+    async function confirmWaiterDraft() {
+      const draft = getWaiterDraft(selectedTableName); if (!draft.length) return;
+      const snapshot = draft.map(x => ({ ...x }));
+      pendingWaiterItems[String(selectedTableName || '')] = [];
+      for (const item of snapshot) {
+        for (let i = 0; i < Number(item.qty || 1); i++) await addItemToLocation(selectedTableName, item.product_name, item.unit_price);
+      }
+      renderWaiter(); renderTables();
+    }
+    function selectWaiterCategory(catId) { activeCatId = catId; waiterPickingOpen = true; renderWaiter(); }
+
     function renderWaiter() {
       waiterTitle.textContent = selectedTableName || 'İç Masa 1';
-      const o = getOpenOrder(selectedTableName); const items = o?.order_items || [];
-      if (!items.length) { waiterTicketBox.innerHTML = '<div class="waiter-empty">Bu masada adisyon yok</div>'; }
-      else if (bulkModeEnabled) {
-        const groups = groupOrderItemsForBulk(items); const picked = getTablePickedMap(selectedTableName); const selectedAmt = getBulkSelectedAmount(o, selectedTableName);
-        waiterTicketBox.innerHTML = `<div class="bulk-header">ÖDENECEK ÜRÜNLERİ SEÇ${selectedAmt>0?` — ${fmt(selectedAmt)}`:''}</div>` + groups.map(g => {
-          const selCount = Math.min(g.totalQty, Number(picked[g.key] || 0));
-          return `<div class="${selCount>0?'ticket-row bulk-row selected':'ticket-row bulk-row'}" onclick="toggleBulkGroupSelect('${g.key.replace(/'/g,"\\'")}',${g.totalQty})"><span>${g.product_name} <span class="bulk-qty">x${g.totalQty}</span>${selCount>0?`<span class="bulk-picked-tag">${selCount} seçili</span>`:''}</span><span>${fmt(g.lineTotal)}</span></div>`;
-        }).join('');
+      const o = getOpenOrder(selectedTableName);
+      const items = (o?.order_items || []).filter(it => !it.is_cancelled);
+      const draft = getWaiterDraft(selectedTableName);
+      const draftSum = round2(draft.reduce((s, x) => s + Number(x.qty || 1) * Number(x.unit_price || 0), 0));
+
+      const ws = document.getElementById('waiterWorkspace');
+      const prodsCol = document.getElementById('waiterProdsCol');
+      if (ws) ws.classList.toggle('picking', waiterPickingOpen);
+      if (prodsCol) prodsCol.classList.toggle('hidden', !waiterPickingOpen);
+
+      if (!items.length && !draft.length) {
+        waiterTicketBox.innerHTML = '<div class="waiter-empty">Bu masada adisyon yok</div>';
       } else {
-        waiterTicketBox.innerHTML = items.map(it => `<div class="ticket-row ${it.is_cancelled?'is-cancelled':''}"><span>${Number(it.qty||1)>1?`${it.qty}x `:''}${it.product_name}</span><span>${fmt(calcItemLineTotal(it))}</span></div>`).join('');
+        const draftHtml = draft.length ? `
+          <div class="waiter-draft-bar">YENİ SİPARİŞLER</div>
+          ${draft.map((it, idx) => `<div class="waiter-draft-row"><span>${it.product_name} <strong>x${Number(it.qty || 1)}</strong></span><span class="quick-item-actions"><button class="quick-qty-btn plus" onclick="changeDraftQty(${idx}, 1)">+</button><button class="quick-qty-btn minus" onclick="changeDraftQty(${idx}, -1)">−</button></span></div>`).join('')}
+          <div class="waiter-draft-actions"><button class="waiter-confirm-btn" onclick="confirmWaiterDraft()">✓ Onayla ${fmt(draftSum)}</button></div>
+        ` : '';
+        const confirmedHtml = items.map(it => `<div class="ticket-row"><span>${Number(it.qty||1)>1?`${it.qty}x `:''}${it.product_name}</span><span>${fmt(calcItemLineTotal(it))}</span></div>`).join('');
+        waiterTicketBox.innerHTML = draftHtml + confirmedHtml;
       }
-      waiterCatsCol.innerHTML = menuData.map(c => `<button class="waiter-cat-btn ${c.id===activeCatId?'active':''}" onclick="activeCatId='${c.id}';renderWaiter();"><span>${c.name}</span><span>›</span></button>`).join('');
+
+      const total = round2(o?.total_amount || 0); const paid = round2(o?.paid_amount || 0); const disc = round2(orderDiscounts[selectedTableName] || 0);
+      const rem = Math.max(0, round2(total - paid - disc));
+      document.getElementById('waiterSumTotal').textContent = fmt(total);
+      document.getElementById('waiterSumPaid').textContent = fmt(paid);
+      document.getElementById('waiterSumDiscount').textContent = fmt(disc);
+      document.getElementById('waiterSumRemaining').textContent = fmt(rem);
+
+      waiterCatsCol.innerHTML = menuData.map(c => `<button class="waiter-cat-btn ${waiterPickingOpen && c.id===activeCatId?'active':''}" onclick="selectWaiterCategory('${c.id}')"><span>${c.name}</span><span>›</span></button>`).join('');
       const cat = menuData.find(c => c.id === activeCatId) || menuData[0];
-      waiterProdsCol.innerHTML = (cat?.items || []).map(i => `<button class="waiter-prod-btn" onclick="addItemToLocation(selectedTableName,'${String(i.name).replace(/'/g,"\\'")}',${Number(i.price||0)}).then(renderWaiter)"><span>${i.name}</span><span>${fmt(i.price)}</span></button>`).join('');
+      waiterProdsCol.innerHTML = (cat?.items || []).map(i => `<button class="waiter-prod-btn" onclick="addDraftItem('${String(i.name).replace(/'/g,"\\'")}',${Number(i.price||0)})"><span>${i.name}</span><span>${fmt(i.price)}</span></button>`).join('');
     }
 
     function changeQuickItemQty(idx, delta) {
       const o = getOpenOrder(QUICK_LOCATION); if (!o?.order_items?.[idx]) return;
-      const it = o.order_items[idx];
-      const nextQty = Number(it.qty || 1) + delta;
+      const it = o.order_items[idx]; const nextQty = Number(it.qty || 1) + delta;
       if (nextQty <= 0) {
-        o.order_items.splice(idx, 1);
-        recalcOrder(o); renderQuickOrder();
-        if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) {
-          window.krCloud.enqueueOrRun({ type: 'delete_order_item', orderId: o.id, itemId: it.id, totalAmount: o.total_amount }).catch(() => {});
-        }
+        o.order_items.splice(idx, 1); recalcOrder(o); renderQuickOrder();
+        if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) window.krCloud.enqueueOrRun({ type: 'delete_order_item', orderId: o.id, itemId: it.id, totalAmount: o.total_amount }).catch(() => {});
       } else {
-        it.qty = nextQty;
-        recalcOrder(o); renderQuickOrder();
-        if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) {
-          window.krCloud.enqueueOrRun({ type: 'update_item_qty', orderId: o.id, itemId: it.id, quantity: it.qty, totalAmount: o.total_amount }).catch(() => {});
-        }
+        it.qty = nextQty; recalcOrder(o); renderQuickOrder();
+        if (window.krCloud?.enqueueOrRun && it.id && !String(it.id).startsWith('it-')) window.krCloud.enqueueOrRun({ type: 'update_item_qty', orderId: o.id, itemId: it.id, quantity: it.qty, totalAmount: o.total_amount }).catch(() => {});
       }
     }
     function setQuickDiscount(val) { quickDiscount = Math.max(0, round2(Number(val) || 0)); renderQuickOrder(); }
     async function payQuickOrder(method) {
       const o = getOpenOrder(QUICK_LOCATION); if (!o) return; recalcOrder(o);
-      const net = Math.max(0, round2(Number(o.total_amount || 0) - quickDiscount));
-      const orderId = o.id;
+      const net = Math.max(0, round2(Number(o.total_amount || 0) - quickDiscount)); const orderId = o.id;
       o.payment_method = method; o.manual_paid_amount = net; o.paid_amount = net; o.is_paid = true; o.status = 'odendi'; quickDiscount = 0;
-      if (window.krCloud?.enqueueOrRun && !String(orderId).startsWith('loc-')) {
-        await window.krCloud.enqueueOrRun({ type: 'record_payment', orderId, method, amount: net, closeOrder: true });
-        await refreshFromCloud();
-      }
+      if (window.krCloud?.enqueueOrRun && !String(orderId).startsWith('loc-')) { await window.krCloud.enqueueOrRun({ type: 'record_payment', orderId, method, amount: net, closeOrder: true }); await refreshFromCloud(); }
       showView('cashier-tables');
     }
     function renderQuickOrder() {
@@ -966,33 +932,20 @@
         const bulkSelectedAmt = bulkModeEnabled ? getBulkSelectedAmount(o, selectedTableName) : 0;
         const typedAmt = padBuffer ? round2(Number(padBuffer)) : 0;
         let amt = 0, consumedIds = [];
-        if (bulkModeEnabled && bulkSelectedAmt > 0 && typedAmt <= 0) {
-          amt = Math.min(rem, bulkSelectedAmt);
-          consumedIds = consumeBulkSelectedItems(o, selectedTableName);
-        } else if (typedAmt > 0) {
-          amt = Math.min(rem, typedAmt);
-          o.manual_paid_amount = round2(Number(o.manual_paid_amount || 0) + amt);
-        } else {
-          amt = rem;
-          o.manual_paid_amount = round2(Number(o.manual_paid_amount || 0) + amt);
-        }
+        if (bulkModeEnabled && bulkSelectedAmt > 0 && typedAmt <= 0) { amt = Math.min(rem, bulkSelectedAmt); consumedIds = consumeBulkSelectedItems(o, selectedTableName); }
+        else if (typedAmt > 0) { amt = Math.min(rem, typedAmt); o.manual_paid_amount = round2(Number(o.manual_paid_amount || 0) + amt); }
+        else { amt = rem; o.manual_paid_amount = round2(Number(o.manual_paid_amount || 0) + amt); }
         if (amt <= 0) return;
         o.payment_method = method; recalcOrder(o);
         const nextRem = Math.max(0, round2(Number(o.total_amount || 0) - Number(o.paid_amount || 0) - disc));
         const activeItems = (o.order_items || []).filter(it => !it.is_cancelled);
         const shouldClose = nextRem <= 0 && activeItems.length === 0;
-        if (shouldClose) {
-          o.is_paid = true; o.status = 'odendi'; o.order_items = []; o.paid_items = []; o.manual_paid_amount = 0; o.paid_amount = 0; o.total_amount = 0; orderDiscounts[selectedTableName] = 0;
-        }
+        if (shouldClose) { o.is_paid = true; o.status = 'odendi'; o.order_items = []; o.paid_items = []; o.manual_paid_amount = 0; o.paid_amount = 0; o.total_amount = 0; orderDiscounts[selectedTableName] = 0; }
         padBuffer = '';
-        if (window.krCloud?.enqueueOrRun && !String(o.id).startsWith('loc-')) {
-          await window.krCloud.enqueueOrRun({ type: 'record_payment', orderId: o.id, method, amount: amt, closeOrder: shouldClose, consumedIds });
-          await refreshFromCloud();
-        }
+        if (window.krCloud?.enqueueOrRun && !String(o.id).startsWith('loc-')) { await window.krCloud.enqueueOrRun({ type: 'record_payment', orderId: o.id, method, amount: amt, closeOrder: shouldClose, consumedIds }); await refreshFromCloud(); }
         renderCashier(); renderWaiter(); renderTables();
       } finally { isPaying = false; }
     }
-
     async function closeOrderWithoutPay() {
       const o = getOpenOrder(selectedTableName);
       if (o) {
@@ -1002,9 +955,7 @@
         const activeItems = (o.order_items || []).filter(it => !it.is_cancelled);
         if (rem <= 0 && activeItems.length === 0) {
           o.is_paid = true; o.status = 'odendi'; o.order_items = []; o.paid_items = []; o.manual_paid_amount = 0; o.paid_amount = 0; o.total_amount = 0;
-          if (window.krCloud?.enqueueOrRun && !String(o.id).startsWith('loc-')) {
-            await window.krCloud.enqueueOrRun({ type: 'close_order', orderId: o.id });
-          }
+          if (window.krCloud?.enqueueOrRun && !String(o.id).startsWith('loc-')) await window.krCloud.enqueueOrRun({ type: 'close_order', orderId: o.id });
         }
       }
       padBuffer = ''; bulkSelectedMap[String(selectedTableName || '')] = {}; showView('cashier-tables');
@@ -1031,22 +982,8 @@
     }
     function exportCsv() { const rows = [['Masa','Yöntem','Tutar'], ...orders.filter(o=>o.is_paid).map(o=>[o.location_label,o.payment_method||'',o.paid_amount || o.total_amount])]; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'})); a.download='caferasyon-rapor.csv'; a.click(); }
     function closeDayPrompt() { exportCsv(); alert('Gün sonu raporu CSV olarak indirildi.'); }
-    async function addAccount() {
-      const name = accName.value.trim(), amt = Number(accAmount.value||0); if (!name) return;
-      const row = { id: null, name, balance: amt }; accounts.push(row); accName.value=''; accAmount.value=''; renderAccounts();
-      if (window.krCloud?.enqueueOrRun) {
-        const res = await window.krCloud.enqueueOrRun({ type: 'upsert_account', name, balance: amt });
-        if (res?.data?.id) row.id = res.data.id;
-      }
-    }
-    async function collectAccount(idx) {
-      const acc = accounts[idx]; if (!acc) return;
-      const val = Number(prompt(`${acc.name} tahsilat tutarı (TL):`,String(acc.balance||0))||0); if (val<=0) return;
-      acc.balance = Math.max(0,Number(acc.balance||0)-val); renderAccounts();
-      if (window.krCloud?.enqueueOrRun && acc.id) {
-        await window.krCloud.enqueueOrRun({ type: 'upsert_account', id: acc.id, name: acc.name, balance: acc.balance });
-      }
-    }
+    async function addAccount() { const name = accName.value.trim(), amt = Number(accAmount.value||0); if (!name) return; const row = { id: null, name, balance: amt }; accounts.push(row); accName.value=''; accAmount.value=''; renderAccounts(); if (window.krCloud?.enqueueOrRun) { const res = await window.krCloud.enqueueOrRun({ type: 'upsert_account', name, balance: amt }); if (res?.data?.id) row.id = res.data.id; } }
+    async function collectAccount(idx) { const acc = accounts[idx]; if (!acc) return; const val = Number(prompt(`${acc.name} tahsilat tutarı (TL):`,String(acc.balance||0))||0); if (val<=0) return; acc.balance = Math.max(0,Number(acc.balance||0)-val); renderAccounts(); if (window.krCloud?.enqueueOrRun && acc.id) await window.krCloud.enqueueOrRun({ type: 'upsert_account', id: acc.id, name: acc.name, balance: acc.balance }); }
     function renderAccounts() { accountsWrap.innerHTML = `<table class="data-table"><thead><tr><th>Cari Hesap</th><th>Bakiye</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>${accounts.map((a,i)=>`<tr><td>${a.name}</td><td>${fmt(a.balance)}</td><td><span class="status-tag ${Number(a.balance)>0?'open':'paid'}">${Number(a.balance)>0?'Açık':'Kapalı'}</span></td><td><button class="btn success" onclick="collectAccount(${i})">Tahsilat Al</button></td></tr>`).join('')}</tbody></table>`; }
     function addStaffPrompt() { const name = prompt('Personel adı:'), pin = prompt('PIN:'); if (name && pin) { staffList.push({name,pin,role:'Garson',active:true}); renderStaff(); } }
     async function createStaffAccountFromUI() {
@@ -1075,10 +1012,7 @@
       if (!bootstrap) return;
       cloudTableMap = new Map();
       if (Array.isArray(bootstrap.tables) && bootstrap.tables.length) {
-        venueTables = bootstrap.tables.map(t => {
-          cloudTableMap.set(t.name, t.id);
-          return { name: t.name, zone: t.zone || 'İç masa' };
-        });
+        venueTables = bootstrap.tables.map(t => { cloudTableMap.set(t.name, t.id); return { name: t.name, zone: t.zone || 'İç masa' }; });
         if (!venueTables.some(t => t.name === selectedTableName)) selectedTableName = venueTables[0].name;
       }
       if (Array.isArray(bootstrap.categories) && bootstrap.categories.length && Array.isArray(bootstrap.items) && bootstrap.items.length) {
@@ -1095,17 +1029,9 @@
           const dbTotal = Number(o.total_amount || 0);
           const lastPay = Array.isArray(o.payments) && o.payments.length ? o.payments[o.payments.length - 1].method : '';
           return {
-            id: o.id,
-            table_id: o.table_id,
-            location_label: tableById.get(o.table_id) || o.location_label || 'Masa',
-            status: o.status || 'acik',
-            is_paid: o.status === 'odendi',
-            payment_method: o.payment_method || lastPay || prev?.payment_method || '',
-            db_paid_amount: dbPaid,
-            db_total_amount: dbTotal,
-            manual_paid_amount: 0,
-            paid_amount: dbPaid,
-            total_amount: dbTotal,
+            id: o.id, table_id: o.table_id, location_label: tableById.get(o.table_id) || o.location_label || 'Masa',
+            status: o.status || 'acik', is_paid: o.status === 'odendi', payment_method: o.payment_method || lastPay || prev?.payment_method || '',
+            db_paid_amount: dbPaid, db_total_amount: dbTotal, manual_paid_amount: 0, paid_amount: dbPaid, total_amount: dbTotal,
             created_at: o.created_at,
             order_items: (o.order_items || []).map(it => ({ id: it.id, product_name: it.item_name || it.product_name || 'Ürün', qty: Number(it.quantity || 1), unit_price: Number(it.unit_price || 0) })),
             paid_items: []
@@ -1147,54 +1073,31 @@
       return data.user;
     };
     async function runOp(op) {
-      if (op.type === "mark_order_ready") {
-        const { error } = await sb.from("orders").update({ status: "hazir" }).eq("id", op.orderId);
-        if (error) throw error;
-      } else if (op.type === "close_order") {
-        const { error } = await sb.from("orders").update({ status: "odendi" }).eq("id", op.orderId);
-        if (error) throw error;
-      } else if (op.type === "add_item") {
+      if (op.type === "mark_order_ready") { const { error } = await sb.from("orders").update({ status: "hazir" }).eq("id", op.orderId); if (error) throw error; }
+      else if (op.type === "close_order") { const { error } = await sb.from("orders").update({ status: "odendi" }).eq("id", op.orderId); if (error) throw error; }
+      else if (op.type === "add_item") {
         let orderId = op.orderId;
         if (!orderId) {
-          const { data: created, error: cErr } = await sb.from("orders").insert({
-            table_id: op.tableId,
-            location_label: op.locationLabel,
-            status: "bekliyor",
-            total_amount: 0,
-            paid_amount: 0,
-          }).select("id").single();
-          if (cErr) throw cErr;
-          orderId = created.id;
+          const { data: created, error: cErr } = await sb.from("orders").insert({ table_id: op.tableId, location_label: op.locationLabel, status: "bekliyor", total_amount: 0, paid_amount: 0 }).select("id").single();
+          if (cErr) throw cErr; orderId = created.id;
         }
-        const { data: itemRow, error: iErr } = await sb.from("order_items").insert({
-          order_id: orderId,
-          item_name: op.itemName,
-          quantity: op.qty || 1,
-          unit_price: op.unitPrice || 0,
-        }).select("id").single();
+        const { data: itemRow, error: iErr } = await sb.from("order_items").insert({ order_id: orderId, item_name: op.itemName, quantity: op.qty || 1, unit_price: op.unitPrice || 0 }).select("id").single();
         if (iErr) throw iErr;
-        if (typeof op.totalAmount === "number") {
-          await sb.from("orders").update({ total_amount: op.totalAmount }).eq("id", orderId);
-        }
+        if (typeof op.totalAmount === "number") await sb.from("orders").update({ total_amount: op.totalAmount }).eq("id", orderId);
         return { orderId, itemId: itemRow?.id || null };
       } else if (op.type === "update_item_qty") {
-        const { error } = await sb.from("order_items").update({ quantity: op.quantity }).eq("id", op.itemId);
-        if (error) throw error;
+        const { error } = await sb.from("order_items").update({ quantity: op.quantity }).eq("id", op.itemId); if (error) throw error;
         await sb.from("orders").update({ total_amount: op.totalAmount }).eq("id", op.orderId);
       } else if (op.type === "delete_order_item") {
-        const { error } = await sb.from("order_items").delete().eq("id", op.itemId);
-        if (error) throw error;
+        const { error } = await sb.from("order_items").delete().eq("id", op.itemId); if (error) throw error;
         await sb.from("orders").update({ total_amount: op.totalAmount }).eq("id", op.orderId);
       } else if (op.type === "update_order_total") {
-        const { error } = await sb.from("orders").update({ total_amount: op.totalAmount }).eq("id", op.orderId);
-        if (error) throw error;
+        const { error } = await sb.from("orders").update({ total_amount: op.totalAmount }).eq("id", op.orderId); if (error) throw error;
       } else if (op.type === "move_order") {
         if (op.targetOrderId) {
           const { data: srcItems } = await sb.from("order_items").select("*").eq("order_id", op.sourceOrderId);
           if (srcItems?.length) {
-            await sb.from("order_items").insert(srcItems.map(it => ({
-              order_id: op.targetOrderId, item_name: it.item_name, quantity: it.quantity, unit_price: it.unit_price,
-            })));
+            await sb.from("order_items").insert(srcItems.map(it => ({ order_id: op.targetOrderId, item_name: it.item_name, quantity: it.quantity, unit_price: it.unit_price })));
             await sb.from("order_items").delete().eq("order_id", op.sourceOrderId);
           }
           await sb.from("orders").update({ status: "kapatildi", total_amount: 0 }).eq("id", op.sourceOrderId);
@@ -1202,29 +1105,18 @@
           await sb.from("orders").update({ table_id: op.targetTableId, location_label: op.targetLocation }).eq("id", op.sourceOrderId);
         }
       } else if (op.type === "upsert_account") {
-        if (op.id) {
-          const { data, error } = await sb.from("accounts").update({ name: op.name, balance: op.balance }).eq("id", op.id).select("id").single();
-          if (error) throw error;
-          return data;
-        }
-        const { data, error } = await sb.from("accounts").insert({ name: op.name, balance: op.balance }).select("id").single();
-        if (error) throw error;
-        return data;
+        if (op.id) { const { data, error } = await sb.from("accounts").update({ name: op.name, balance: op.balance }).eq("id", op.id).select("id").single(); if (error) throw error; return data; }
+        const { data, error } = await sb.from("accounts").insert({ name: op.name, balance: op.balance }).select("id").single(); if (error) throw error; return data;
       } else if (op.type === "record_payment") {
-        const { error: pErr } = await sb.from("payments").insert({ order_id: op.orderId, method: op.method, amount: op.amount });
-        if (pErr) throw pErr;
+        const { error: pErr } = await sb.from("payments").insert({ order_id: op.orderId, method: op.method, amount: op.amount }); if (pErr) throw pErr;
         if (Array.isArray(op.consumedIds) && op.consumedIds.length) {
-          for (const c of op.consumedIds) {
-            if (c.deleteRow) await sb.from("order_items").delete().eq("id", c.id);
-            else await sb.from("order_items").update({ quantity: c.quantity }).eq("id", c.id);
-          }
+          for (const c of op.consumedIds) { if (c.deleteRow) await sb.from("order_items").delete().eq("id", c.id); else await sb.from("order_items").update({ quantity: c.quantity }).eq("id", c.id); }
         }
         const { data: allPays } = await sb.from("payments").select("amount").eq("order_id", op.orderId);
         const paidSum = (allPays || []).reduce((s, r) => s + Number(r.amount || 0), 0);
         const patch = { paid_amount: paidSum, payment_method: op.method };
         if (op.closeOrder) { patch.status = "odendi"; patch.total_amount = paidSum; }
-        const { error: oErr } = await sb.from("orders").update(patch).eq("id", op.orderId);
-        if (oErr) throw oErr;
+        const { error: oErr } = await sb.from("orders").update(patch).eq("id", op.orderId); if (oErr) throw oErr;
       }
     }
     async function enqueueOrRun(op) {
