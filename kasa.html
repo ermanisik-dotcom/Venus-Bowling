@@ -868,5 +868,177 @@
 
     renderZones(); renderTables(); renderCashier(); initSupabase(false);
   </script>
+  <!-- BULUT BAĞLANTISI (TEK PARÇA) -->
+<div id="krAuthModal" style="display:none;position:fixed;inset:0;z-index:9999;background:#1f2933;align-items:center;justify-content:center;padding:16px;">
+  <form id="krAuthForm" style="width:100%;max-width:380px;background:#ffffff;border-radius:14px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35);">
+    <h2 style="margin:0 0 6px;font-size:20px;color:#1f2933;">Venüs Bowling Girişi</h2>
+    <p style="margin:0 0 18px;font-size:13px;color:#52606d;">Personel veya kasa hesabınızla oturum açın.</p>
+    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334e68;">E-posta</label>
+    <input id="krAuthEmail" type="email" required autocomplete="email" style="width:100%;padding:10px 12px;border:1px solid #cbd2d9;border-radius:8px;margin-bottom:12px;box-sizing:border-box;" />
+    <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334e68;">Şifre</label>
+    <input id="krAuthPassword" type="password" required autocomplete="current-password" style="width:100%;padding:10px 12px;border:1px solid #cbd2d9;border-radius:8px;margin-bottom:14px;box-sizing:border-box;" />
+    <div id="krAuthError" style="color:#c81e1e;font-size:12px;min-height:18px;margin-bottom:10px;"></div>
+    <button type="submit" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">Giriş Yap</button>
+  </form>
+</div>
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://velpbddkpliwdspcxavp.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_-48agtbODYJjNWEy9uxgXQ_MvmNAvYS";
+  const QUEUE_KEY = "kr_offline_queue_v1";
+
+  Object.keys(localStorage)
+    .filter((k) => k.startsWith("sb_url_") || k.startsWith("sb_key_"))
+    .forEach((k) => localStorage.removeItem(k));
+
+  const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, storageKey: "venus-bowling-auth" },
+  });
+
+  let channel = null;
+
+  const setStatus = (text) => {
+    const el = document.getElementById("krCloudStatus");
+    if (el) el.textContent = text;
+    window.dispatchEvent(new CustomEvent("kr:status", { detail: text }));
+  };
+
+  const toggleAuthModal = (show) => {
+    const el = document.getElementById("krAuthModal");
+    if (el) el.style.display = show ? "flex" : "none";
+  };
+
+  const readQueue = () => {
+    try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch { return []; }
+  };
+  const writeQueue = (q) => localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+
+  async function runOp(op) {
+    if (op.type === "insert_order_items") {
+      const { error } = await sb.from("order_items").insert(op.payload);
+      if (error) throw error;
+    } else if (op.type === "mark_order_ready") {
+      const { error } = await sb.from("orders").update({ status: "hazir" }).eq("id", op.orderId);
+      if (error) throw error;
+    } else if (op.type === "record_payment") {
+      const { data, error } = await sb.rpc("record_order_payment", {
+        p_order_id: op.orderId,
+        p_method: op.method,
+        p_amount: op.amount,
+      });
+      if (error) throw error;
+      return data;
+    }
+  }
+
+  async function flushQueue() {
+    const queue = readQueue();
+    if (!queue.length || !navigator.onLine) return;
+    const remaining = [];
+    for (const op of queue) {
+      try { await runOp(op); } catch { remaining.push(op); }
+    }
+    writeQueue(remaining);
+    if (!remaining.length) setStatus("Canlı");
+  }
+
+  async function enqueueOrRun(op) {
+    if (!navigator.onLine) {
+      const q = readQueue();
+      q.push({ id: crypto.randomUUID(), ...op, created_at: Date.now() });
+      writeQueue(q);
+      setStatus("Çevrimdışı kuyruk");
+      return { queued: true };
+    }
+    try {
+      const data = await runOp(op);
+      return { queued: false, data };
+    } catch {
+      const q = readQueue();
+      q.push({ id: crypto.randomUUID(), ...op, created_at: Date.now() });
+      writeQueue(q);
+      setStatus("Çevrimdışı kuyruk");
+      return { queued: true };
+    }
+  }
+
+  async function loadBootstrap() {
+    const [tablesRes, catsRes, itemsRes, ordersRes, accountsRes] = await Promise.all([
+      sb.from("tables").select("*").eq("is_active", true).order("sort_order"),
+      sb.from("menu_categories").select("*").eq("is_active", true).order("sort_order"),
+      sb.from("menu_items").select("*").eq("is_available", true).order("sort_order"),
+      sb.from("orders").select("*, order_items(*), payments(*)").order("created_at", { ascending: false }).limit(200),
+      sb.from("accounts").select("*").order("name"),
+    ]);
+    if (ordersRes.error) throw ordersRes.error;
+    return {
+      tables: tablesRes.data || [],
+      categories: catsRes.data || [],
+      items: itemsRes.data || [],
+      orders: ordersRes.data || [],
+      accounts: accountsRes.data || [],
+    };
+  }
+
+  async function subscribeRealtime() {
+    if (channel) await sb.removeChannel(channel);
+    channel = sb
+      .channel("kitchen-cashier-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => window.dispatchEvent(new Event("kr:orders-changed")))
+      .on("postgres_changes", { event: "*", schema: "public", table: "order_items" }, () => window.dispatchEvent(new Event("kr:orders-changed")))
+      .on("postgres_changes", { event: "*", schema: "public", table: "payments" }, () => window.dispatchEvent(new Event("kr:orders-changed")))
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") { setStatus("Canlı"); flushQueue(); }
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { setStatus("Çevrimdışı kuyruk"); }
+      });
+  }
+
+  async function boot(user) {
+    toggleAuthModal(false);
+    await subscribeRealtime();
+    await flushQueue();
+    const bootstrap = await loadBootstrap();
+    window.krCloud = {
+      sb,
+      user,
+      bootstrap,
+      enqueueOrRun,
+      flushQueue,
+      loadBootstrap,
+      signOut: async () => {
+        await sb.auth.signOut();
+        toggleAuthModal(true);
+        setStatus("Giriş bekleniyor");
+      },
+    };
+    window.dispatchEvent(new CustomEvent("kr:ready", { detail: { bootstrap, user } }));
+  }
+
+  document.getElementById("krAuthForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("krAuthEmail")?.value?.trim();
+    const password = document.getElementById("krAuthPassword")?.value || "";
+    const errEl = document.getElementById("krAuthError");
+    if (errEl) errEl.textContent = "";
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) {
+      if (errEl) errEl.textContent = error.message || "Giriş başarısız";
+      return;
+    }
+    await boot(data.user);
+  });
+
+  window.addEventListener("online", flushQueue);
+
+  const { data: sessionData } = await sb.auth.getSession();
+  if (sessionData?.session?.user) {
+    await boot(sessionData.session.user);
+  } else {
+    setStatus("Giriş bekleniyor");
+    toggleAuthModal(true);
+  }
+</script>
 </body>
 </html>
