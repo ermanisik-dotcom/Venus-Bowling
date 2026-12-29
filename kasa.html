@@ -1011,8 +1011,10 @@
     recalcOrder(o);
     const disc = round2(orderDiscounts[selectedTableName] || 0);
     const rem = Math.max(0, round2(Number(o.total_amount || 0) - Number(o.paid_amount || 0) - disc));
+    const orderId = o.id;
+
+    // Kalan borç yoksa (ödenmiş adisyon) masayı kapat ve buluta işle
     if (rem <= 0) {
-      const orderId = o.id;
       o.is_paid = true;
       o.status = 'odendi';
       o.order_items = [];
@@ -1021,14 +1023,21 @@
       o.paid_amount = 0;
       o.total_amount = 0;
       delete orderDiscounts[selectedTableName];
+
       if (window.krCloud?.enqueueOrRun && !String(orderId).startsWith('loc-')) {
-        await window.krCloud.enqueueOrRun({ type: 'close_order', orderId });
-        await refreshFromCloud();
+        try {
+          await window.krCloud.enqueueOrRun({ type: 'close_order', orderId });
+          await refreshFromCloud();
+        } catch (err) {
+          console.error('close_order hatası:', err);
+        }
       }
     }
   }
+
   padBuffer = '';
   bulkSelectedMap[String(selectedTableName || '')] = {};
+  renderTables();
   showView('cashier-tables');
 }
     function openNoteModal() { noteInput.value = orderNotes[selectedTableName] || ''; noteModal.classList.add('show'); }
