@@ -8,236 +8,155 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #eef1f4;
-      --side: #1f2933;
-      --side-active: #0284c7;
-      --card: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --border: #d1d5db;
-      --ok: #16a34a;
-      --warn: #f59e0b;
-      --danger: #dc2626;
-      --accent: #0284c7;
+      --side: #263238;
+      --side-hover: #0097d8;
+      --canvas: #e6e9ec;
+      --paper: #ffffff;
+      --ink: #222831;
+      --muted: #6c757d;
+      --line: #d4d9df;
+      --cat: #90a4ae;
+      --cat-active: #0097d8;
+      --ok: #43a047;
+      --warn: #f4a100;
+      --danger: #e53935;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--canvas); color: var(--ink); }
 
     /* Auth */
-    .auth-wrap {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: #8ec06c;
-    }
-    .brand-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 32px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 18px;
-      text-shadow: 0 1px 2px rgba(0,0,0,.2);
-    }
-    .auth-card {
-      width: 100%;
-      max-width: 760px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 14px 35px rgba(0,0,0,.18);
-    }
-    .auth-left { padding: 32px; display: flex; flex-direction: column; gap: 12px; }
-    .auth-right {
-      background: #1496c4;
-      color: #fff;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 14px;
-    }
-    .auth-input {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 14px;
-    }
-    .auth-msg { font-size: 13px; min-height: 18px; }
-    .auth-msg.err { color: var(--danger); }
-    .auth-msg.ok { color: var(--ok); }
+    .auth-wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #8bc34a; padding: 16px; }
+    .auth-logo { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 32px; font-weight: 700; margin-bottom: 16px; }
+    .auth-box { width: 100%; max-width: 740px; display: grid; grid-template-columns: 1.2fr 0.8fr; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+    .auth-form { padding: 30px; display: flex; flex-direction: column; gap: 11px; }
+    .auth-side { background: #1496c4; color: #fff; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; }
+    .inp { width: 100%; padding: 10px 12px; border: 1px solid var(--line); font-size: 14px; }
+    .msg { font-size: 13px; min-height: 18px; }
+    .msg.err { color: var(--danger); }
+    .msg.ok { color: var(--ok); }
 
-    /* App Shell */
-    .app { display: none; min-height: 100vh; grid-template-columns: 220px 1fr; }
-    .app.active { display: grid; }
-    .sidebar {
-      background: var(--side);
-      color: #e5e7eb;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px 0;
-    }
-    .side-brand { padding: 0 16px 14px; font-weight: 800; font-size: 18px; color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      color: #cbd5e1;
-      padding: 12px 18px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .nav-btn.active, .nav-btn:hover { background: var(--side-active); color: #fff; }
-    .side-foot { padding: 12px 16px; font-size: 12px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,.08); }
+    /* Shell */
+    .shell { display: none; min-height: 100vh; grid-template-columns: 195px 1fr; }
+    .shell.active { display: grid; }
+    .side { background: var(--side); color: #cfd8dc; display: flex; flex-direction: column; justify-content: space-between; }
+    .side-top { padding: 14px 14px; font-weight: 700; color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; align-items: center; }
+    .live-dot { font-size: 11px; background: #2e7d32; color: #fff; padding: 2px 7px; border-radius: 3px; }
+    .nav { width: 100%; border: none; background: none; color: #cfd8dc; text-align: left; padding: 12px 16px; font-size: 13px; cursor: pointer; }
+    .nav.active, .nav:hover { background: var(--side-hover); color: #fff; }
+    .side-sub { padding: 10px 16px 4px; font-size: 11px; text-transform: uppercase; color: #78909c; }
+    .side-foot { padding: 10px 14px; font-size: 12px; color: #90a4ae; border-top: 1px solid rgba(255,255,255,.08); }
 
-    .main { display: flex; flex-direction: column; min-width: 0; }
-    .topbar {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .badge-live {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .content { padding: 16px; flex: 1; }
+    .view { padding: 16px 20px; min-width: 0; }
+    .head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .head-row h1 { margin: 0; font-size: 26px; font-weight: 400; }
+    .head-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .legend { text-align: right; font-size: 11px; line-height: 1.45; color: var(--muted); }
+    .legend .l-ok { color: #2e7d32; }
+    .legend .l-ready { color: #d4a000; }
+    .legend .l-wait { color: #e53935; }
+    .legend .l-print { color: #0288d1; }
 
-    /* Buttons */
-    .btn { border: none; border-radius: 6px; padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-ok { background: var(--ok); color: #fff; }
-    .btn-warn { background: var(--warn); color: #111827; }
-    .btn-ghost { background: #e5e7eb; color: #111827; }
-    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.7); }
+    .btn { border: none; padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-blue { background: var(--side-hover); color: #fff; }
+    .btn-green { background: var(--ok); color: #fff; }
+    .btn-amber { background: var(--warn); color: #111; }
+    .btn-gray { background: #dfe3e8; color: #222; }
+    .btn-line { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.75); }
 
-    /* Garson Tables */
-    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab { border: 1px solid var(--border); background: #fff; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-    .tab.active { background: #111827; color: #fff; border-color: #111827; }
-    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); }
-    .table-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-    .t-card {
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 18px 10px;
-      text-align: center;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .t-card.open { background: #dcfce7; border-color: #16a34a; }
-    .t-card.pending { background: #fef3c7; border-color: #d97706; }
-    .t-card.ready { background: #fde047; border-color: #ca8a04; }
-    .t-card.printed { background: #dbeafe; border-color: #2563eb; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+    .tab { border: none; background: transparent; color: #0288d1; padding: 7px 11px; font-size: 13px; cursor: pointer; }
+    .tab.active { background: #263238; color: #fff; }
 
-    /* Desk 3-column */
-    .desk { display: grid; grid-template-columns: 1.05fr 0.75fr 1.2fr; gap: 12px; }
-    .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .draft-row { background: #facc15; color: #111827; padding: 8px 10px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
-    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f1f5f9; }
-    .summary { margin-top: auto; border-top: 1px solid #e5e7eb; padding-top: 10px; font-size: 14px; }
-    .summary > div { display: flex; justify-content: space-between; margin: 4px 0; }
-    .pay-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; display: flex; flex-direction: column; gap: 8px; }
+    /* 5-column tables */
+    .tables { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .t-box { background: var(--paper); border: 1px solid var(--line); padding: 22px 10px; text-align: center; cursor: pointer; min-height: 82px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+    .t-box.open { background: #4caf50; border-color: #388e3c; color: #fff; }
+    .t-box.printed { background: #0288d1; border-color: #0277bd; color: #fff; }
+    .t-name { font-size: 14px; font-weight: 500; }
+    .t-meta { font-size: 11px; opacity: .9; }
+
+    /* Desk */
+    .desk-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .desk-grid { display: grid; grid-template-columns: 1.05fr 0.72fr 1.15fr; gap: 12px; align-items: start; }
+    .card { background: var(--paper); border: 1px solid var(--line); padding: 12px; }
+    .draft-hdr { font-size: 11px; font-weight: 700; color: #795548; margin-bottom: 6px; }
+    .draft-item { background: #fbc02d; color: #111; padding: 9px 10px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin-bottom: 6px; }
+    .line-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid #eef1f4; font-size: 13px; }
+    .totals { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; }
+    .totals > div { display: flex; justify-content: space-between; margin: 5px 0; }
+    .pay-panel { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 7px; }
     .pay-row { display: flex; gap: 6px; }
-    .pay-input { flex: 1; padding: 8px 10px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 15px; font-weight: 700; }
-    .cat-btn { width: 100%; text-align: left; padding: 12px; border: none; border-radius: 6px; background: #94a3b8; color: #fff; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
-    .cat-btn.active { background: var(--accent); }
-    .prod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
-    .prod-btn { background: #94a3b8; color: #fff; border: none; border-radius: 6px; padding: 12px; cursor: pointer; display: flex; justify-content: space-between; font-weight: 700; text-align: left; }
-    .prod-btn:hover { background: #475569; }
+    .pay-inp { flex: 1; padding: 8px 10px; border: 1px solid #90a4ae; font-size: 14px; font-weight: 700; }
 
-    @media (max-width: 960px) {
-      .auth-card, .app, .desk { grid-template-columns: 1fr; }
-      .table-grid { grid-template-columns: repeat(2, 1fr); }
+    .cat-list { display: flex; flex-direction: column; gap: 6px; }
+    .cat-btn { width: 100%; border: none; background: var(--cat); color: #fff; padding: 13px 14px; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
+    .cat-btn.active { background: var(--cat-active); }
+    .prod-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .prod-btn { border: none; background: var(--cat); color: #fff; padding: 13px 12px; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
+    .prod-btn:hover { background: #607d8b; }
+
+    @media (max-width: 980px) {
+      .auth-box, .shell, .desk-grid { grid-template-columns: 1fr; }
+      .tables { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
   <!-- AUTH -->
-  <section id="auth-view" class="auth-wrap">
-    <div class="brand-head"><span>🥣</span><span>Caferasyon</span></div>
-    <div class="auth-card">
-      <form id="auth-form" class="auth-left">
-        <h2 id="auth-title" style="margin:0 0 4px">Giriş</h2>
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px">
-          <input type="checkbox" id="staff-toggle" /> Personel girişi
+  <section id="auth-sec" class="auth-wrap">
+    <div class="auth-logo"><span>🥣</span><span>Caferasyon</span></div>
+    <div class="auth-box">
+      <form id="auth-form" class="auth-form">
+        <h2 id="auth-title" style="margin:0">Giriş</h2>
+        <label style="display:flex;align-items:center;gap:7px;font-size:13px">
+          <input type="checkbox" id="staff-chk" /> Personel girişi
         </label>
-        <input id="owner-name" class="auth-input" type="text" placeholder="Ad Soyad" style="display:none" />
-        <input id="venue-name" class="auth-input" type="text" placeholder="İşletme Adı (örn. Venüs Bowling)" style="display:none" />
-        <input id="auth-email" class="auth-input" type="email" placeholder="E-posta" required />
-        <input id="auth-password" class="auth-input" type="password" placeholder="Şifre (en az 6 karakter)" required />
-        <div id="auth-msg" class="auth-msg"></div>
+        <input id="owner-inp" class="inp" type="text" placeholder="Ad Soyad" style="display:none" />
+        <input id="venue-inp" class="inp" type="text" placeholder="İşletme Adı (örn. Venüs Bowling)" style="display:none" />
+        <input id="email-inp" class="inp" type="email" placeholder="E-posta" required />
+        <input id="pass-inp" class="inp" type="password" placeholder="Şifre" required />
+        <div id="auth-msg" class="msg"></div>
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <button id="auth-submit" class="btn btn-warn" type="submit">Giriş</button>
-          <a href="#" id="reset-link" style="font-size:13px;color:#0284c7">Şifremi unuttum</a>
+          <button id="auth-submit" class="btn btn-amber" type="submit">Giriş</button>
+          <a href="#" id="reset-a" style="font-size:13px;color:#0288d1">Şifremi unuttum</a>
         </div>
       </form>
-      <div class="auth-right">
-        <h3 id="side-title" style="margin:0">Hesabınız yok mu?</h3>
-        <p id="side-desc" style="margin:0;font-size:14px;opacity:.95">Caferasyon bulut hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.</p>
-        <button id="switch-mode" class="btn btn-outline" type="button">Hesabımı oluştur</button>
+      <div class="auth-side">
+        <h3 id="side-h" style="margin:0">Hesabınız yok mu?</h3>
+        <p id="side-p" style="margin:0;font-size:13px">Caferasyon bulut hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.</p>
+        <button id="mode-btn" class="btn btn-line" type="button">Hesabımı oluştur</button>
       </div>
     </div>
   </section>
 
-  <!-- APP -->
-  <div id="app-view" class="app">
-    <aside class="sidebar">
+  <!-- SHELL -->
+  <div id="app-shell" class="shell">
+    <aside class="side">
       <div>
-        <div class="side-brand">🥣 Caferasyon</div>
-        <button class="nav-btn active" data-nav="garson">Garson</button>
-        <button class="nav-btn" data-nav="kasa">Kasa</button>
-        <button class="nav-btn" data-nav="siparisler">Siparişler</button>
-        <button class="nav-btn" data-nav="raporlar">Raporlar</button>
+        <div class="side-top"><span>Caferasyon</span><span class="live-dot">Canlı</span></div>
+        <div class="side-sub">Restoran</div>
+        <button class="nav active" data-nav="garson">Garson</button>
+        <button class="nav" data-nav="kasa">Kasa</button>
+        <button class="nav" data-nav="siparisler">Siparişler</button>
+        <button class="nav" data-nav="gun">Gün</button>
+        <div class="side-sub">Diğer</div>
+        <button class="nav" data-nav="raporlar">Raporlar</button>
+        <button class="nav" data-nav="cari">Cari hesaplar</button>
       </div>
       <div class="side-foot">
-        <div id="user-label">Bulut oturumu</div>
-        <button id="logout-btn" class="btn btn-ghost" style="margin-top:8px;width:100%">Çıkış</button>
+        <div id="session-email">Bulut oturumu</div>
+        <button id="logout-btn" class="btn btn-gray" style="width:100%;margin-top:8px">Çıkış</button>
       </div>
     </aside>
 
-    <div class="main">
-      <header class="topbar">
-        <div style="display:flex;align-items:center;gap:10px">
-          <strong id="page-title">Garson</strong>
-          <span class="badge-live">Canlı</span>
-        </div>
-        <span id="status-banner" style="font-size:13px;color:#475569"></span>
-      </header>
-      <main id="content" class="content"></main>
-    </div>
+    <main id="view" class="view"></main>
   </div>
 
   <script>
-    const DEFAULT_SB_URL = "https://velpbddkpliwdspcxavp.supabase.co";
-    const DEFAULT_SB_KEY = "YOUR_SUPABASE_ANON_KEY";
-    const sb = window.supabase.createClient(DEFAULT_SB_URL, DEFAULT_SB_KEY);
+    const SB_URL = "https://velpbddkpliwdspcxavp.supabase.co";
+    const SB_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const sb = window.supabase.createClient(SB_URL, SB_KEY);
     window.sb = sb;
 
     const FILTERS = ["Tümü","Açık","İç masa","Balkon","Bowling","Bilardo","Playstation","Boş masa","Diğer","Yemeksepeti"];
@@ -246,82 +165,73 @@
         { id:"su", name:"Su", price:25 },
         { id:"cay", name:"Bardak Çay", price:40 },
         { id:"tkahve", name:"Türk Kahvesi", price:100 },
+        { id:"okahve", name:"Osmanlı Kahvesi", price:100 },
+        { id:"salep", name:"Salep", price:130 },
         { id:"limonata", name:"Ev Yapımı Limonata", price:130 }
       ]},
-      { id:"bowling", name:"BOWLING", items:[{ id:"bowl-1", name:"Bowling 1 Saat", price:600 }]},
-      { id:"bilardo", name:"BILARDO", items:[{ id:"bil-1", name:"Bilardo 1 Saat", price:300 }]},
-      { id:"ps", name:"PLAYSTATION", items:[{ id:"ps-1", name:"PS5 1 Saat", price:250 }]},
+      { id:"bowling", name:"BOWLING", items:[{ id:"b1", name:"Bowling 1 Saat", price:600 }]},
+      { id:"bilardo", name:"BILARDO", items:[{ id:"bi1", name:"Bilardo 1 Saat", price:300 }]},
+      { id:"ps", name:"PLAYSTATION", items:[{ id:"ps1", name:"PS5 1 Saat", price:250 }]},
+      { id:"vr", name:"VR", items:[{ id:"vr1", name:"VR Seans", price:200 }]},
+      { id:"kamp", name:"KAMPANYALI ÜRÜNLER", items:[{ id:"k1", name:"Bowling + İçecek", price:680 }]},
+      { id:"ozsut", name:"Özsüt KAMPANYALARI", items:[{ id:"o1", name:"Dilim Pasta + Kahve", price:260 }]},
       { id:"penne", name:"PENNELER", items:[
         { id:"p1", name:"Tavuklu Penne", price:290 },
         { id:"p2", name:"Tavuklu Sebzeli", price:320 },
         { id:"p3", name:"Kremalı", price:230 }
       ]},
-      { id:"tavuk", name:"TAVUK MENÜ", items:[
-        { id:"t1", name:"Barbekü Soslu", price:320 },
-        { id:"t2", name:"Çıtır Tavuklu", price:320 }
-      ]},
-      { id:"ozsut", name:"Özsüt KAMPANYALARI", items:[
-        { id:"o1", name:"San Sebastian Dilim", price:240 },
-        { id:"o2", name:"Profiterol", price:210 }
-      ]}
+      { id:"tavuk", name:"TAVUK MENÜ", items:[{ id:"t1", name:"Barbekü Soslu", price:320 }, { id:"t2", name:"Çıtır Tavuklu", price:320 }]},
+      { id:"aperatif", name:"APERATİFLER", items:[{ id:"a1", name:"Hamburger Menü", price:400 }, { id:"a2", name:"Cips (350 gr)", price:150 }]},
+      { id:"izgara", name:"IZGARALAR", items:[{ id:"i1", name:"Sac Kavurma", price:500 }, { id:"i2", name:"Izgara Köfte", price:480 }]},
+      { id:"salata", name:"SALATALAR", items:[{ id:"s1", name:"Akdeniz Salata", price:240 }, { id:"s2", name:"Tavuklu Salata", price:300 }]}
     ];
 
-    function makeTables() {
-      const arr = [];
-      for (let i = 1; i <= 9; i++) arr.push({ id:`ic-${i}`, name:`İç Masa ${i}`, zone:"İç masa", status:"empty", items:[], paid:0, discount:0, printed:false });
-      for (let i = 10; i <= 24; i++) arr.push({ id:`bal-${i}`, name:`Balkon ${i}`, zone:"Balkon", status:(i===17||i===18)?"open":"empty", items:[], paid:0, discount:0, printed:false });
-      arr.push({ id:"bowl-1", name:"Bowling 1", zone:"Bowling", status:"empty", items:[], paid:0, discount:0, printed:false });
-      return arr;
+    function initTables() {
+      const t = [];
+      for (let i = 1; i <= 9; i++) t.push({ id:`ic-${i}`, name:`İç Masa ${i}`, zone:"İç masa", status:"empty", items:[], paid:0, discount:0, printed:false });
+      for (let i = 10; i <= 24; i++) t.push({ id:`bal-${i}`, name:`Balkon ${i}`, zone:"Balkon", status:(i===17||i===18)?"open":"empty", items:[], paid:0, discount:0, printed:false });
+      t.push({ id:"bowl-1", name:"Bowling 1", zone:"Bowling", status:"empty", items:[], paid:0, discount:0, printed:false });
+      return t;
     }
 
     const state = {
       session: null,
-      isSignup: false,
+      signup: false,
       nav: "garson",
-      view: "tables", // tables | desk
+      step: "tables", // tables | desk
       filter: "Tümü",
-      tables: makeTables(),
-      activeTableId: null,
-      activeCatId: "fav",
+      tables: initTables(),
+      tableId: null,
+      catId: "fav",
       draft: [],
-      bulkMode: false,
-      selectedUids: new Set(),
-      payAmount: "",
-      mergeMode: false,
-      mergeSourceId: null,
-      paymentsLog: []
+      bulk: false,
+      selected: new Set(),
+      payInput: "",
+      merge: false,
+      mergeFrom: null,
+      notice: "",
+      logs: []
     };
 
     const fmt = (n) => `${Number(n || 0).toFixed(2)} TL`;
-    const setStatus = (msg) => { document.getElementById("status-banner").textContent = msg || ""; };
-
-    function calcTotals(table) {
-      const subtotal = (table.items || []).reduce((s, it) => s + Number(it.price) * Number(it.qty), 0);
-      const discount = Number(table.discount || 0);
+    const totals = (table) => {
+      const sub = (table.items || []).reduce((s, x) => s + Number(x.price) * Number(x.qty), 0);
+      const disc = Number(table.discount || 0);
       const paid = Number(table.paid || 0);
-      const total = Math.max(0, subtotal - discount);
-      const remaining = Math.max(0, total - paid);
-      return { subtotal, discount, total, paid, remaining };
-    }
+      const total = Math.max(0, sub - disc);
+      const rem = Math.max(0, total - paid);
+      return { sub, disc, paid, total, rem };
+    };
+    const bulkTarget = (table) => {
+      if (!state.bulk) return totals(table).rem;
+      if (!state.selected.size) return 0;
+      return (table.items || []).filter(x => state.selected.has(x.uid)).reduce((s, x) => s + Number(x.price) * Number(x.qty), 0);
+    };
 
-    function calcBulkTarget(table) {
-      if (!state.bulkMode) return calcTotals(table).remaining;
-      if (!state.selectedUids.size) return 0;
-      return (table.items || [])
-        .filter(it => state.selectedUids.has(it.uid))
-        .reduce((s, it) => s + Number(it.price) * Number(it.qty), 0);
-    }
-
-    async function syncTable(table) {
+    async function saveCloud(table) {
       const { error } = await sb.from("caferasyon_tables").upsert({
-        id: table.id,
-        name: table.name,
-        zone: table.zone,
-        status: table.status,
-        items: table.items,
-        paid: table.paid,
-        discount: table.discount,
-        printed: table.printed,
+        id: table.id, name: table.name, zone: table.zone, status: table.status,
+        items: table.items, paid: table.paid, discount: table.discount, printed: table.printed,
         updated_at: new Date().toISOString()
       }, { onConflict: "id" });
       if (error) throw error;
@@ -330,106 +240,90 @@
     async function loadCloud() {
       const { data, error } = await sb.from("caferasyon_tables").select("*").order("id");
       if (!error && Array.isArray(data) && data.length) {
-        const map = new Map(data.map(r => [r.id, r]));
-        state.tables = state.tables.map(t => map.has(t.id) ? { ...t, ...map.get(t.id), items: map.get(t.id).items || [] } : t);
-        renderApp();
+        const m = new Map(data.map(r => [r.id, r]));
+        state.tables = state.tables.map(t => m.has(t.id) ? { ...t, ...m.get(t.id), items: m.get(t.id).items || [] } : t);
+        render();
       }
-      sb.channel("caferasyon-rt")
+      sb.channel("caferasyon-tables-rt")
         .on("postgres_changes", { event: "*", schema: "public", table: "caferasyon_tables" }, () => loadCloud())
         .subscribe();
     }
 
-    // AUTH UI
-    const authForm = document.getElementById("auth-form");
-    const switchBtn = document.getElementById("switch-mode");
-    switchBtn.onclick = () => {
-      state.isSignup = !state.isSignup;
-      document.getElementById("auth-title").textContent = state.isSignup ? "Sahip Hesabı Oluştur" : "Giriş";
-      document.getElementById("owner-name").style.display = state.isSignup ? "block" : "none";
-      document.getElementById("venue-name").style.display = state.isSignup ? "block" : "none";
-      document.getElementById("auth-submit").textContent = state.isSignup ? "Oluştur" : "Giriş";
-      document.getElementById("side-title").textContent = state.isSignup ? "Zaten hesabınız var mı?" : "Hesabınız yok mu?";
-      document.getElementById("side-desc").textContent = state.isSignup
-        ? "Mevcut yönetici veya personel e-postanla giriş yap."
-        : "Caferasyon bulut hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.";
-      switchBtn.textContent = state.isSignup ? "Girişe dön" : "Hesabımı oluştur";
+    // Auth
+    const modeBtn = document.getElementById("mode-btn");
+    modeBtn.onclick = () => {
+      state.signup = !state.signup;
+      document.getElementById("auth-title").textContent = state.signup ? "Sahip Hesabı Oluştur" : "Giriş";
+      document.getElementById("owner-inp").style.display = state.signup ? "block" : "none";
+      document.getElementById("venue-inp").style.display = state.signup ? "block" : "none";
+      document.getElementById("auth-submit").textContent = state.signup ? "Oluştur" : "Giriş";
+      document.getElementById("side-h").textContent = state.signup ? "Zaten hesabınız var mı?" : "Hesabınız yok mu?";
+      document.getElementById("side-p").textContent = state.signup ? "Mevcut yönetici veya personel e-postanla giriş yap." : "Caferasyon bulut hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.";
+      modeBtn.textContent = state.signup ? "Girişe dön" : "Hesabımı oluştur";
       document.getElementById("auth-msg").textContent = "";
     };
 
-    authForm.onsubmit = async (e) => {
+    document.getElementById("auth-form").onsubmit = async (e) => {
       e.preventDefault();
-      const email = document.getElementById("auth-email").value.trim();
-      const password = document.getElementById("auth-password").value;
-      const msgEl = document.getElementById("auth-msg");
-      msgEl.className = "auth-msg";
-      msgEl.textContent = "İşleniyor...";
+      const email = document.getElementById("email-inp").value.trim();
+      const password = document.getElementById("pass-inp").value;
+      const msg = document.getElementById("auth-msg");
+      msg.className = "msg"; msg.textContent = "İşleniyor...";
       try {
-        if (state.isSignup) {
+        if (state.signup) {
           const { error } = await sb.auth.signUp({
-            email,
-            password,
-            options: {
-              data: {
-                full_name: document.getElementById("owner-name").value.trim(),
-                venue: document.getElementById("venue-name").value.trim(),
-                role: "owner"
-              }
-            }
+            email, password,
+            options: { data: { full_name: document.getElementById("owner-inp").value.trim(), venue: document.getElementById("venue-inp").value.trim(), role: "owner" } }
           });
           if (error) throw error;
-          msgEl.className = "auth-msg ok";
-          msgEl.textContent = "Caferasyon sahip hesabı oluşturuldu. E-posta onayını tamamlayıp giriş yap.";
+          msg.className = "msg ok"; msg.textContent = "Caferasyon sahip hesabı oluşturuldu. E-posta onayını tamamlayıp giriş yap.";
         } else {
           const { data, error } = await sb.auth.signInWithPassword({ email, password });
           if (error) throw error;
           state.session = data.session;
-          showApp();
+          enterApp();
         }
-      } catch (err) {
-        msgEl.className = "auth-msg err";
-        msgEl.textContent = err.message;
-      }
+      } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
     };
 
-    document.getElementById("reset-link").onclick = async (e) => {
+    document.getElementById("reset-a").onclick = async (e) => {
       e.preventDefault();
-      const email = document.getElementById("auth-email").value.trim();
-      const msgEl = document.getElementById("auth-msg");
-      if (!email) { msgEl.className = "auth-msg err"; msgEl.textContent = "Önce e-posta girin."; return; }
+      const email = document.getElementById("email-inp").value.trim();
+      const msg = document.getElementById("auth-msg");
+      if (!email) { msg.className = "msg err"; msg.textContent = "Önce e-posta girin."; return; }
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href });
-      msgEl.className = error ? "auth-msg err" : "auth-msg ok";
-      msgEl.textContent = error ? error.message : "Şifre sıfırlama bağlantısı gönderildi.";
+      msg.className = error ? "msg err" : "msg ok";
+      msg.textContent = error ? error.message : "Sıfırlama bağlantısı gönderildi.";
     };
 
     document.getElementById("logout-btn").onclick = async () => {
       await sb.auth.signOut();
       state.session = null;
-      document.getElementById("app-view").classList.remove("active");
-      document.getElementById("auth-view").style.display = "flex";
+      document.getElementById("app-shell").classList.remove("active");
+      document.getElementById("auth-sec").style.display = "flex";
     };
 
-    function showApp() {
-      document.getElementById("auth-view").style.display = "none";
-      document.getElementById("app-view").classList.add("active");
-      document.getElementById("user-label").textContent = state.session?.user?.email || "Bulut oturumu";
-      renderApp();
+    function enterApp() {
+      document.getElementById("auth-sec").style.display = "none";
+      document.getElementById("app-shell").classList.add("active");
+      document.getElementById("session-email").textContent = state.session?.user?.email || "Bulut oturumu";
+      render();
       loadCloud().catch(() => {});
     }
 
-    // NAV
     document.querySelectorAll("[data-nav]").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll("[data-nav]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         state.nav = btn.dataset.nav;
-        state.view = "tables";
-        document.getElementById("page-title").textContent = btn.textContent;
-        renderApp();
+        state.step = "tables";
+        state.notice = "";
+        render();
       };
     });
 
     async function confirmDraft() {
-      const table = state.tables.find(t => t.id === state.activeTableId);
+      const table = state.tables.find(t => t.id === state.tableId);
       if (!table || !state.draft.length) return;
       for (const d of state.draft) {
         const ex = table.items.find(x => x.id === d.id);
@@ -438,227 +332,201 @@
       }
       state.draft = [];
       table.status = "open";
-      await syncTable(table);
-      setStatus(`${table.name} siparişi buluta onaylandı.`);
-      renderApp();
+      await saveCloud(table);
+      state.notice = "Sipariş buluta onaylandı.";
+      render();
     }
 
-    async function applyPayment(method) {
-      const table = state.tables.find(t => t.id === state.activeTableId);
+    async function pay(method) {
+      const table = state.tables.find(t => t.id === state.tableId);
       if (!table) return;
-      const parsed = parseFloat(String(state.payAmount || "").replace(",", "."));
-      const target = calcBulkTarget(table);
-      const amount = Number.isFinite(parsed) && parsed > 0 ? parsed : target;
-      if (amount <= 0) { setStatus("Ödenecek tutar girin veya Tümü seçin."); renderApp(); return; }
+      const typed = parseFloat(String(state.payInput || "").replace(",", "."));
+      const target = bulkTarget(table);
+      const amount = Number.isFinite(typed) && typed > 0 ? typed : target;
+      if (amount <= 0) { state.notice = "Tümü seçin veya tutar girin."; render(); return; }
 
-      if (state.bulkMode && state.selectedUids.size) {
-        table.items = table.items.filter(it => !state.selectedUids.has(it.uid));
-        state.selectedUids.clear();
+      if (state.bulk && state.selected.size) {
+        table.items = table.items.filter(x => !state.selected.has(x.uid));
+        state.selected.clear();
       } else {
         table.paid = Number(table.paid || 0) + amount;
       }
 
-      state.paymentsLog.unshift({ table: table.name, method, amount, at: new Date().toLocaleTimeString("tr-TR") });
-
-      const { remaining } = calcTotals(table);
-      if (remaining <= 0.01 || table.items.length === 0) {
-        table.items = [];
-        table.paid = 0;
-        table.discount = 0;
-        table.status = "empty";
-        table.printed = false;
+      state.logs.unshift({ table: table.name, method, amount, at: new Date().toLocaleTimeString("tr-TR") });
+      const { rem } = totals(table);
+      if (rem <= 0.01 || table.items.length === 0) {
+        table.items = []; table.paid = 0; table.discount = 0; table.status = "empty"; table.printed = false;
       }
-      state.payAmount = "";
-      await syncTable(table);
-      setStatus(`${table.name} — ${method} ile ${fmt(amount)} tahsil edildi.`);
-      renderApp();
+      state.payInput = "";
+      await saveCloud(table);
+      state.notice = `${method} ile ${fmt(amount)} tahsil edildi.`;
+      render();
     }
 
-    function renderApp() {
-      const el = document.getElementById("content");
+    function render() {
+      const view = document.getElementById("view");
       if (state.nav !== "garson") {
-        const openCount = state.tables.filter(t => t.status !== "empty").length;
-        const sumPaid = state.paymentsLog.reduce((s, p) => s + p.amount, 0);
-        el.innerHTML = `
-          <div class="panel">
-            <h3 style="margin:0">${document.getElementById("page-title").textContent}</h3>
-            <div>Açık Masa: <strong>${openCount}</strong> | Kaydedilen Tahsilat: <strong>${fmt(sumPaid)}</strong></div>
-            ${state.paymentsLog.map(p => `<div class="item-row"><span>${p.at} — ${p.table} (${p.method})</span><strong>${fmt(p.amount)}</strong></div>`).join("") || "<div style='color:#6b7280'>Henüz tahsilat yok.</div>"}
-          </div>
+        const sum = state.logs.reduce((s, x) => s + x.amount, 0);
+        view.innerHTML = `
+          <div class="head-row"><div><h1>${state.nav.toUpperCase()}</h1><div class="head-sub">Toplam tahsilat: ${fmt(sum)}</div></div></div>
+          <div class="card">${state.logs.map(l => `<div class="line-item"><span>${l.at} — ${l.table} (${l.method})</span><strong>${fmt(l.amount)}</strong></div>`).join("") || "Kayıt yok."}</div>
         `;
         return;
       }
 
-      if (state.view === "tables") {
+      if (state.step === "tables") {
         const list = state.tables.filter(t => {
           if (state.filter === "Tümü") return true;
           if (state.filter === "Açık") return t.status !== "empty";
           if (state.filter === "Boş masa") return t.status === "empty";
           return t.zone === state.filter;
         });
-        el.innerHTML = `
-          <div class="bar">
-            <div style="display:flex;gap:8px;align-items:center">
-              <button class="btn ${state.mergeMode ? "btn-warn" : "btn-primary"}" id="merge-btn">
-                ${state.mergeMode ? (state.mergeSourceId ? "Hedef Masayı Seç" : "Kaynak Masayı Seç") : "Taşı / Birleştir"}
-              </button>
-              <div class="tabs">
-                ${FILTERS.map(f => `<button class="tab ${state.filter===f?"active":""}" data-f="${f}">${f}</button>`).join("")}
-              </div>
-            </div>
+        view.innerHTML = `
+          <div class="head-row">
+            <div><h1>Garson</h1><div class="head-sub">Sipariş almak için masaya tıkla${state.notice ? " • " + state.notice : ""}</div></div>
             <div class="legend">
-              <span>onay bekliyor</span><span>siparişleri mutfakta hazır</span><span>sipariş bekliyor</span><span>hesap yazdırıldı</span>
+              <div>onay bekliyor <span class="l-wait">■</span></div>
+              <div>siparişleri mutfakta hazır <span class="l-ready">■</span></div>
+              <div>sipariş bekliyor <span class="l-ok">■</span></div>
+              <div>hesap yazdırıldı <span class="l-print">■</span></div>
             </div>
           </div>
-          <div class="table-grid">
-            ${list.map(t => `
-              <div class="t-card ${t.status === "open" ? "open" : t.printed ? "printed" : ""}" data-t="${t.id}">
-                <div>${t.name}</div>
-                <div style="font-size:12px;opacity:.8;margin-top:4px">${t.items.length ? fmt(calcTotals(t).remaining) : "Boş"}</div>
-              </div>
-            `).join("")}
+          <div class="filter-bar">
+            <button class="btn ${state.merge ? "btn-amber" : "btn-blue"}" id="merge-btn">
+              ${state.merge ? (state.mergeFrom ? "Hedef Masayı Seç" : "Kaynak Masayı Seç") : "Taşı / Birleştir"}
+            </button>
+            <div class="tabs">
+              ${FILTERS.map(f => `<button class="tab ${state.filter===f?"active":""}" data-f="${f}">${f}</button>`).join("")}
+            </div>
+          </div>
+          <div class="tables">
+            ${list.map(t => {
+              const cls = t.status === "open" ? "open" : t.printed ? "printed" : "";
+              const meta = t.status === "open" ? (t.items.length ? fmt(totals(t).rem) : "Açık") : "Boş";
+              return `<div class="t-box ${cls}" data-t="${t.id}"><div class="t-name">${t.name}</div><div class="t-meta">${meta}</div></div>`;
+            }).join("")}
           </div>
         `;
-        el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { state.filter = b.dataset.f; renderApp(); });
-        el.querySelector("#merge-btn").onclick = () => { state.mergeMode = !state.mergeMode; state.mergeSourceId = null; renderApp(); };
-        el.querySelectorAll("[data-t]").forEach(card => card.onclick = async () => {
-          const id = card.dataset.t;
-          if (state.mergeMode) {
-            if (!state.mergeSourceId) { state.mergeSourceId = id; renderApp(); return; }
-            if (state.mergeSourceId !== id) {
-              const src = state.tables.find(x => x.id === state.mergeSourceId);
+        view.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { state.filter = b.dataset.f; render(); });
+        view.querySelector("#merge-btn").onclick = () => { state.merge = !state.merge; state.mergeFrom = null; render(); };
+        view.querySelectorAll("[data-t]").forEach(el => el.onclick = async () => {
+          const id = el.dataset.t;
+          if (state.merge) {
+            if (!state.mergeFrom) { state.mergeFrom = id; render(); return; }
+            if (state.mergeFrom !== id) {
+              const src = state.tables.find(x => x.id === state.mergeFrom);
               const dst = state.tables.find(x => x.id === id);
               dst.items = [...dst.items, ...src.items];
               dst.paid = Number(dst.paid || 0) + Number(src.paid || 0);
               dst.status = "open";
               src.items = []; src.paid = 0; src.discount = 0; src.status = "empty";
-              await Promise.all([syncTable(src), syncTable(dst)]);
+              await Promise.all([saveCloud(src), saveCloud(dst)]);
             }
-            state.mergeMode = false; state.mergeSourceId = null; renderApp();
-            return;
+            state.merge = false; state.mergeFrom = null; render(); return;
           }
-          state.activeTableId = id;
-          state.draft = [];
-          state.selectedUids.clear();
-          state.payAmount = "";
-          state.view = "desk";
-          renderApp();
+          state.tableId = id; state.draft = []; state.selected.clear(); state.payInput = ""; state.notice = ""; state.step = "desk"; render();
         });
         return;
       }
 
-      const table = state.tables.find(t => t.id === state.activeTableId);
-      const { total, paid, discount, remaining } = calcTotals(table);
-      const draftTotal = state.draft.reduce((s, d) => s + d.price * d.qty, 0);
-      const cat = MENU.find(c => c.id === state.activeCatId) || MENU[0];
+      const table = state.tables.find(t => t.id === state.tableId);
+      const { total, paid, disc, rem } = totals(table);
+      const draftSum = state.draft.reduce((s, d) => s + d.price * d.qty, 0);
+      const cat = MENU.find(c => c.id === state.catId) || MENU[0];
 
-      el.innerHTML = `
-        <div class="bar">
-          <div style="display:flex;gap:10px;align-items:center">
-            <button class="btn btn-ghost" id="back-btn">← Masalar</button>
-            <h3 style="margin:0">${table.name}</h3>
+      view.innerHTML = `
+        <div class="desk-top">
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="btn btn-gray" id="back-btn">← Masalar</button>
+            <h1 style="margin:0;font-size:24px;font-weight:500">${table.name}</h1>
           </div>
-          <label style="display:flex;align-items:center;gap:6px;font-weight:700">
-            Toplu <input type="checkbox" id="bulk-cb" ${state.bulkMode ? "checked" : ""} />
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600">
+            Toplu <input type="checkbox" id="bulk-chk" ${state.bulk ? "checked" : ""} />
           </label>
         </div>
-        <div class="desk">
-          <div class="panel">
+        <div class="desk-grid">
+          <div class="card">
             ${state.draft.length ? `
-              <div style="font-size:12px;font-weight:800;color:#92400e">YENİ SİPARİŞLER</div>
+              <div class="draft-hdr">YENİ SİPARİŞLER</div>
               ${state.draft.map((d, i) => `
-                <div class="draft-row">
+                <div class="draft-item">
                   <span>${d.name} x${d.qty}</span>
                   <span>
-                    <button class="btn btn-ok" data-inc="${i}">+</button>
-                    <button class="btn btn-ghost" data-dec="${i}">-</button>
+                    <button class="btn btn-green" data-inc="${i}">+</button>
+                    <button class="btn btn-gray" data-dec="${i}">-</button>
                   </span>
                 </div>
               `).join("")}
-              <button class="btn btn-ok" id="confirm-btn">✓ Onayla ${fmt(draftTotal)}</button>
+              <button class="btn btn-green" style="width:100%;margin-bottom:8px" id="ok-btn">✓ Onayla ${fmt(draftSum)}</button>
             ` : ""}
             ${table.items.length ? table.items.map(it => `
-              <div class="item-row">
+              <div class="line-item">
                 <label style="display:flex;gap:6px;align-items:center;cursor:pointer">
-                  ${state.bulkMode ? `<input type="checkbox" data-sel="${it.uid}" ${state.selectedUids.has(it.uid)?"checked":""} />` : ""}
+                  ${state.bulk ? `<input type="checkbox" data-sel="${it.uid}" ${state.selected.has(it.uid)?"checked":""} />` : ""}
                   <span>${it.name} x${it.qty}</span>
                 </label>
                 <strong>${fmt(it.price * it.qty)}</strong>
               </div>
-            `).join("") : `<div style="color:#6b7280;text-align:center;padding:24px 0">Bu masada adisyon yok</div>`}
+            `).join("") : `<div style="color:#6c757d;text-align:center;padding:24px 0">Bu masada adisyon yok</div>`}
 
-            <div class="summary">
+            <div class="totals">
               <div><span>Toplam</span><strong>${fmt(total)}</strong></div>
               <div><span>Ödeme</span><span>${fmt(paid)}</span></div>
-              <div><span>İndirim</span><span>${fmt(discount)}</span></div>
-              <div><span>Kalan</span><strong>${fmt(remaining)}</strong></div>
-              <div class="pay-box">
+              <div><span>İndirim</span><span>${fmt(disc)}</span></div>
+              <div><span>Kalan</span><strong>${fmt(rem)}</strong></div>
+              <div class="pay-panel">
                 <div class="pay-row">
-                  <button class="btn btn-ghost" id="all-btn">Tümü</button>
-                  <input class="pay-input" id="pay-input" type="number" step="0.01" placeholder="Tutar girin" value="${state.payAmount}" />
+                  <button class="btn btn-gray" id="all-btn">Tümü</button>
+                  <input class="pay-inp" id="pay-inp" type="number" step="0.01" placeholder="Tutar girin" value="${state.payInput}" />
                 </div>
                 <div class="pay-row">
-                  <button class="btn btn-ok" style="flex:1" data-pay="Nakit">Nakit</button>
-                  <button class="btn btn-primary" style="flex:1" data-pay="Kart">Kart</button>
-                  <button class="btn btn-ghost" style="flex:1" data-pay="Havale">Havale</button>
+                  <button class="btn btn-green" style="flex:1" data-pay="Nakit">Nakit</button>
+                  <button class="btn btn-blue" style="flex:1" data-pay="Kart">Kart</button>
+                  <button class="btn btn-gray" style="flex:1" data-pay="Havale">Havale</button>
                 </div>
+                ${state.notice ? `<div style="font-size:12px;color:#00796b">${state.notice}</div>` : ""}
               </div>
             </div>
           </div>
 
-          <div class="panel">
+          <div class="card cat-list">
             ${MENU.map(c => `<button class="cat-btn ${c.id===cat.id?"active":""}" data-cat="${c.id}"><span>${c.name}</span><span>›</span></button>`).join("")}
           </div>
 
-          <div class="panel">
-            <div class="prod-grid">
-              ${cat.items.map(p => `<button class="prod-btn" data-prod="${p.id}"><span>${p.name}</span><span>${fmt(p.price)}</span></button>`).join("")}
-            </div>
+          <div class="card prod-list">
+            ${cat.items.map(p => `<button class="prod-btn" data-prod="${p.id}"><span>${p.name}</span><span>${fmt(p.price)}</span></button>`).join("")}
           </div>
         </div>
       `;
 
-      el.querySelector("#back-btn").onclick = () => { state.view = "tables"; renderApp(); };
-      el.querySelector("#bulk-cb").onchange = (e) => {
-        state.bulkMode = e.target.checked;
-        state.selectedUids.clear();
-        state.payAmount = "";
-        renderApp();
-      };
-      el.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { state.activeCatId = b.dataset.cat; renderApp(); });
-      el.querySelectorAll("[data-prod]").forEach(b => b.onclick = () => {
-        const prod = cat.items.find(x => x.id === b.dataset.prod);
-        const ex = state.draft.find(x => x.id === prod.id);
-        if (ex) ex.qty += 1; else state.draft.push({ ...prod, qty: 1 });
-        renderApp();
+      view.querySelector("#back-btn").onclick = () => { state.step = "tables"; render(); };
+      view.querySelector("#bulk-chk").onchange = (e) => { state.bulk = e.target.checked; state.selected.clear(); state.payInput = ""; render(); };
+      view.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { state.catId = b.dataset.cat; render(); });
+      view.querySelectorAll("[data-prod]").forEach(b => b.onclick = () => {
+        const p = cat.items.find(x => x.id === b.dataset.prod);
+        const ex = state.draft.find(x => x.id === p.id);
+        if (ex) ex.qty += 1; else state.draft.push({ ...p, qty: 1 });
+        render();
       });
-      el.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { state.draft[b.dataset.inc].qty += 1; renderApp(); });
-      el.querySelectorAll("[data-dec]").forEach(b => {
+      view.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { state.draft[b.dataset.inc].qty += 1; render(); });
+      view.querySelectorAll("[data-dec]").forEach(b => {
         const i = Number(b.dataset.dec);
         if (state.draft[i].qty > 1) state.draft[i].qty -= 1; else state.draft.splice(i, 1);
-        renderApp();
+        render();
       });
-      const confirmBtn = el.querySelector("#confirm-btn");
-      if (confirmBtn) confirmBtn.onclick = () => confirmDraft().catch(e => setStatus(e.message));
-
-      el.querySelectorAll("[data-sel]").forEach(cb => cb.onchange = () => {
-        if (cb.checked) state.selectedUids.add(cb.dataset.sel);
-        else state.selectedUids.delete(cb.dataset.sel);
-        state.payAmount = String(calcBulkTarget(table) || "");
-        renderApp();
+      const okBtn = view.querySelector("#ok-btn");
+      if (okBtn) okBtn.onclick = () => confirmDraft().catch(e => { state.notice = e.message; render(); });
+      view.querySelectorAll("[data-sel]").forEach(cb => cb.onchange = () => {
+        if (cb.checked) state.selected.add(cb.dataset.sel); else state.selected.delete(cb.dataset.sel);
+        state.payInput = String(bulkTarget(table) || "");
+        render();
       });
-
-      el.querySelector("#all-btn").onclick = () => {
-        state.payAmount = String(calcBulkTarget(table).toFixed(2));
-        renderApp();
-      };
-      el.querySelector("#pay-input").oninput = (e) => { state.payAmount = e.target.value; };
-      el.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => applyPayment(b.dataset.pay).catch(e => setStatus(e.message)));
+      view.querySelector("#all-btn").onclick = () => { state.payInput = String(bulkTarget(table).toFixed(2)); render(); };
+      view.querySelector("#pay-inp").oninput = (e) => { state.payInput = e.target.value; };
+      view.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => pay(b.dataset.pay).catch(e => { state.notice = e.message; render(); }));
     }
 
-    sb.auth.getSession().then(({ data }) => {
-      if (data.session) { state.session = data.session; showApp(); }
-    });
+    sb.auth.getSession().then(({ data }) => { if (data.session) { state.session = data.session; enterApp(); } });
   </script>
 </body>
 </html>
