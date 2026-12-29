@@ -864,13 +864,11 @@
 
       const snapshot = draft.map(x => ({ ...x }));
       const failed = [];
-      let anySaved = false;
 
       for (const item of snapshot) {
         const qty = Math.max(1, Number(item.qty || 1));
         try {
           await addItemToLocation(selectedTableName, item.product_name, item.unit_price, qty);
-          anySaved = true;
         } catch (err) {
           failed.push({ ...item, error: err?.message || 'Kayıt hatası' });
         }
@@ -1125,6 +1123,24 @@
     let channel = null, authMode = "login";
     const setStatus = (text) => { const el = document.getElementById("connStatus"); if (el) { el.textContent = text; el.className = "status-pill" + (text === "Canlı" ? " ok" : text === "Bulut hatası" ? " err" : ""); } };
     const toggleAuthModal = (show) => { const el = document.getElementById("krAuthModal"); if (el) el.style.display = show ? "flex" : "none"; };
+
+    async function resolveTenantId(user) {
+      let tenantId = user?.user_metadata?.tenant_id || user?.app_metadata?.tenant_id || null;
+      if (!tenantId && user?.id) {
+        const { data: prof } = await sb.from("staff_profiles").select("tenant_id").eq("user_id", user.id).maybeSingle().catch(() => ({ data: null }));
+        tenantId = prof?.tenant_id || null;
+      }
+      if (!tenantId) {
+        const { data: rpcTenant } = await sb.rpc("current_tenant_id").catch(() => ({ data: null }));
+        tenantId = rpcTenant || null;
+      }
+      if (!tenantId) {
+        const { data: tbl } = await sb.from("tables").select("tenant_id").limit(1).maybeSingle().catch(() => ({ data: null }));
+        tenantId = tbl?.tenant_id || null;
+      }
+      return tenantId;
+    }
+
     window.switchAuthTab = (mode) => {
       authMode = mode; const isSignup = mode === "signup";
       document.getElementById("tabLoginBtn").style.background = isSignup ? "#e4e7eb" : "#0f766e";
@@ -1140,19 +1156,25 @@
       const tempClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
       const { data, error } = await tempClient.auth.signUp({ email, password, options: { data: { full_name: fullName, role, tenant: "caferasyon-venus" } } });
       if (error) throw error;
-      if (data.user) await sb.from("staff_profiles").upsert({ user_id: data.user.id, email, full_name: fullName, role, is_active: true }, { onConflict: "user_id" }).catch(() => {});
+      const tenantId = window.krCloud?.tenantId || null;
+      if (data.user) await sb.from("staff_profiles").upsert({ user_id: data.user.id, email, full_name: fullName, role, is_active: true, ...(tenantId ? { tenant_id: tenantId } : {}) }, { onConflict: "user_id" }).catch(() => {});
       return data.user;
     };
     async function runOp(op) {
+      const tenantId = op.tenantId || window.krCloud?.tenantId || await resolveTenantId(window.krCloud?.user);
       if (op.type === "mark_order_ready") { const { error } = await sb.from("orders").update({ status: "hazir" }).eq("id", op.orderId); if (error) throw error; }
       else if (op.type === "close_order") { const { error } = await sb.from("orders").update({ status: "odendi" }).eq("id", op.orderId); if (error) throw error; }
       else if (op.type === "add_item") {
         let orderId = op.orderId;
         if (!orderId) {
-          const { data: created, error: cErr } = await sb.from("orders").insert({ table_id: op.tableId, location_label: op.locationLabel, status: "bekliyor", total_amount: 0, paid_amount: 0 }).select("id").single();
+          const orderPayload = { table_id: op.tableId, location_label: op.locationLabel, status: "bekliyor", total_amount: 0, paid_amount: 0 };
+          if (tenantId) orderPayload.tenant_id = tenantId;
+          const { data: created, error: cErr } = await sb.from("orders").insert(orderPayload).select("id").single();
           if (cErr) throw cErr; orderId = created.id;
         }
-        const { data: itemRow, error: iErr } = await sb.from("order_items").insert({ order_id: orderId, item_name: op.itemName, quantity: op.qty || 1, unit_price: op.unitPrice || 0 }).select("id").single();
+        const itemPayload = { order_id: orderId, item_name: op.itemName, quantity: op.qty || 1, unit_price: op.unitPrice || 0 };
+        if (tenantId) itemPayload.tenant_id = tenantId;
+        const { data: itemRow, error: iErr } = await sb.from("order_items").insert(itemPayload).select("id").single();
         if (iErr) throw iErr;
         if (typeof op.totalAmount === "number") await sb.from("orders").update({ total_amount: op.totalAmount }).eq("id", orderId);
         return { orderId, itemId: itemRow?.id || null };
@@ -1168,7 +1190,7 @@
         if (op.targetOrderId) {
           const { data: srcItems } = await sb.from("order_items").select("*").eq("order_id", op.sourceOrderId);
           if (srcItems?.length) {
-            await sb.from("order_items").insert(srcItems.map(it => ({ order_id: op.targetOrderId, item_name: it.item_name, quantity: it.quantity, unit_price: it.unit_price })));
+            await sb.from("order_items").insert(srcItems.map(it => ({ order_id: op.targetOrderId, item_name: it.item_name, quantity: it.quantity, unit_price: it.unit_price, ...(tenantId ? { tenant_id: tenantId } : {}) })));
             await sb.from("order_items").delete().eq("order_id", op.sourceOrderId);
           }
           await sb.from("orders").update({ status: "kapatildi", total_amount: 0 }).eq("id", op.sourceOrderId);
@@ -1177,9 +1199,13 @@
         }
       } else if (op.type === "upsert_account") {
         if (op.id) { const { data, error } = await sb.from("accounts").update({ name: op.name, balance: op.balance }).eq("id", op.id).select("id").single(); if (error) throw error; return data; }
-        const { data, error } = await sb.from("accounts").insert({ name: op.name, balance: op.balance }).select("id").single(); if (error) throw error; return data;
+        const accPayload = { name: op.name, balance: op.balance };
+        if (tenantId) accPayload.tenant_id = tenantId;
+        const { data, error } = await sb.from("accounts").insert(accPayload).select("id").single(); if (error) throw error; return data;
       } else if (op.type === "record_payment") {
-        const { error: pErr } = await sb.from("payments").insert({ order_id: op.orderId, method: op.method, amount: op.amount }); if (pErr) throw pErr;
+        const payPayload = { order_id: op.orderId, method: op.method, amount: op.amount };
+        if (tenantId) payPayload.tenant_id = tenantId;
+        const { error: pErr } = await sb.from("payments").insert(payPayload); if (pErr) throw pErr;
         if (Array.isArray(op.consumedIds) && op.consumedIds.length) {
           for (const c of op.consumedIds) { if (c.deleteRow) await sb.from("order_items").delete().eq("id", c.id); else await sb.from("order_items").update({ quantity: c.quantity }).eq("id", c.id); }
         }
@@ -1192,7 +1218,7 @@
     }
     async function enqueueOrRun(op) {
       if (!window.krCloud?.user) { setStatus("Bulut girişi gerekli"); toggleAuthModal(true); throw new Error("Bulut girişi gerekli"); }
-      try { const data = await runOp(op); return { queued: false, data }; } catch (err) { setStatus("Bulut hatası"); throw err; }
+      try { const data = await runOp(op); setStatus("Canlı"); return { queued: false, data }; } catch (err) { setStatus("Bulut hatası"); throw err; }
     }
     async function loadBootstrap() {
       const [tablesRes, catsRes, itemsRes, ordersRes, accountsRes] = await Promise.all([
@@ -1215,11 +1241,12 @@
     }
     async function boot(user) {
       toggleAuthModal(false); await subscribeRealtime();
+      const tenantId = await resolveTenantId(user);
       const bootstrap = await loadBootstrap().catch(() => null);
       window.krCloud = {
-        sb, user, bootstrap, enqueueOrRun, loadBootstrap,
+        sb, user, tenantId, bootstrap, enqueueOrRun, loadBootstrap,
         setRuntimeKey: (k) => { SUPABASE_ANON_KEY = k; sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "caferasyon-auth" } }); },
-        signOut: async () => { await sb.auth.signOut(); window.krCloud.user = null; setStatus("Bulut girişi gerekli"); },
+        signOut: async () => { await sb.auth.signOut(); window.krCloud.user = null; window.krCloud.tenantId = null; setStatus("Bulut girişi gerekli"); },
       };
       if (bootstrap) window.applyCloudBootstrap?.(bootstrap);
     }
