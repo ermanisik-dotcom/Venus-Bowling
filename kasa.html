@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Venüs Bowling — Kasa & Garson</title>
+  <title>Venüs Bowling — Caferasyon Kasa & Garson</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -253,7 +253,7 @@
     .modal-backdrop.show, .lock-overlay.show { display: flex; }
     .modal, .lock-card { background: #fff; border-radius: 3px; width: 100%; max-width: 420px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 
-    /* İki Sütunlu Giriş / Hesap Oluşturma Ekranı */
+    /* Zorunlu Bulut Giriş / Sahip Hesabı Ekranı */
     .auth-shell {
       position: fixed;
       inset: 0;
@@ -266,18 +266,6 @@
     }
     .auth-shell.show { display: flex; }
     .auth-wrap { width: 100%; max-width: 680px; position: relative; }
-    .auth-close-btn {
-      position: absolute;
-      top: -36px;
-      right: 0;
-      background: rgba(17, 24, 39, 0.25);
-      color: #fff;
-      border: 0;
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 13px;
-      cursor: pointer;
-    }
     .auth-brand { text-align: center; margin-bottom: 18px; color: #ffffff; }
     .auth-brand-mark { display: inline-flex; align-items: center; gap: 10px; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
     .auth-card {
@@ -369,7 +357,7 @@
     <div class="global-left">
       <button class="hamburger" onclick="openDrawer()">☰</button>
       <span>Venüs Bowling</span>
-      <span id="connStatus" class="status-pill">Yerel mod</span>
+      <span id="connStatus" class="status-pill">Bulut bekleniyor</span>
     </div>
     <div class="global-right">
       <button class="link-btn" onclick="toggleConfigBar()">Supabase</button>
@@ -412,7 +400,7 @@
       </div>
 
       <div class="sidebar-footer">
-        <span id="activeStaffLabel">KolayRestoran v1.6.35</span>
+        <span id="activeStaffLabel">Caferasyon Bulut</span>
         <button class="link-btn" style="color:#cfd6db;font-size:12px;" onclick="openPinLock()">PIN</button>
       </div>
     </aside>
@@ -607,11 +595,11 @@
           <div class="page-h1">Personel</div>
           <div class="form-row">
             <button class="btn" onclick="showPins=!showPins;renderStaff();">Şifreleri göster</button>
-            <button class="btn success" onclick="addStaffPrompt()">+ Yerel Personel</button>
+            <button class="btn success" onclick="addStaffPrompt()">+ Personel PIN</button>
           </div>
         </div>
         <div class="card" style="margin-bottom:10px;">
-          <div style="font-weight:500;margin-bottom:8px;">Personel İçin Ayrı Kullanıcı Hesabı Tanımla (Supabase Auth)</div>
+          <div style="font-weight:500;margin-bottom:8px;">Personel İçin Ayrı Kullanıcı Hesabı Tanımla (Caferasyon Bulut Auth)</div>
           <div class="form-row">
             <input id="staffAuthName" class="text-input" placeholder="Ad Soyad" />
             <input id="staffAuthEmail" class="text-input" type="email" placeholder="personel@ornek.com" />
@@ -647,8 +635,8 @@
         </div>
         <div id="mgrMenuWrap"></div>
       </section>
-      <section id="view-digital-menu" class="view"><div class="page-h1">Dijital Menü</div><div class="card">QR/Dijital menü görünürlüğü <code>menu_items</code> kayıtlarıyla senkronlanır.</div></section>
-      <section id="view-venue-info" class="view"><div class="page-h1">Restoran bilgileri</div><div class="card">İşletme: Venüs Bowling • Tenant: <code>venus-bowling</code></div></section>
+      <section id="view-digital-menu" class="view"><div class="page-h1">Dijital Menü</div><div class="card">QR/Dijital menü görünürlüğü <code>menu_items</code> kayıtlarıyla bulutta senkronlanır.</div></section>
+      <section id="view-venue-info" class="view"><div class="page-h1">Restoran bilgileri</div><div class="card">İşletme: Venüs Bowling • Sistem: Caferasyon Bulut • Tenant: <code>venus-bowling</code></div></section>
       <section id="view-beko-devices" class="view"><div class="page-h1">Beko OKC Cihazları</div><div class="card">Kayıtlı yazarkasa POS cihazı bulunmuyor.</div></section>
       <section id="view-beko-parts" class="view"><div class="page-h1">Beko OKC Kısımları</div><div class="card">Kısım eşleştirmesi henüz yapılmadı.</div></section>
     </main>
@@ -674,12 +662,11 @@
     </div>
   </div>
 
-  <!-- İki Sütunlu Giriş / Sahip Hesabı Oluşturma Ekranı -->
-  <div id="krAuthModal" class="auth-shell">
+  <!-- Zorunlu Bulut Giriş / Sahip Hesabı Oluşturma Ekranı -->
+  <div id="krAuthModal" class="auth-shell show">
     <div class="auth-wrap">
-      <button type="button" class="auth-close-btn" onclick="hideAuthModal()">Yerel modda devam et ✕</button>
       <div class="auth-brand">
-        <div class="auth-brand-mark"><span>🥣</span><span>KolayRestoran</span></div>
+        <div class="auth-brand-mark"><span>🥣</span><span>Caferasyon</span></div>
       </div>
 
       <div class="auth-card">
@@ -712,7 +699,7 @@
 
         <div class="auth-right">
           <h3 id="krRightTitle">Hesabınız yok mu?</h3>
-          <p id="krRightDesc">Uygulama sahibi olarak hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.</p>
+          <p id="krRightDesc">Caferasyon bulut hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.</p>
           <button id="krRightBtn" type="button" class="auth-signup-btn" onclick="switchAuthTab('signup')">Hesabımı oluştur</button>
         </div>
       </div>
@@ -766,42 +753,48 @@
       { id: 'cat-sal', name: 'SALATALAR', items: [{ id: 's-1', name: 'Akdeniz Salata', price: 240 }, { id: 's-2', name: 'Tavuklu Salata', price: 300 }] }
     ];
 
-    const loadJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch { return d; } };
-    const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
     const round2 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
     const fmt = (n) => round2(n).toFixed(2) + ' TL';
 
-    let venueTables = loadJson('vb_tables', DEFAULT_TABLES);
-    let menuData = (() => { const s = loadJson('vb_menu', null); return Array.isArray(s) && s.length ? s : JSON.parse(JSON.stringify(VENUS_MENU)); })();
-    let orders = loadJson('vb_orders', []);
+    let venueTables = DEFAULT_TABLES.map(t => ({ ...t }));
+    let menuData = JSON.parse(JSON.stringify(VENUS_MENU));
+    let orders = [];
     let selectedTableName = 'İç Masa 5', tableMode = 'cashier', activeZone = 'Tümü';
     let activeCatId = menuData[0].id, quickActiveCatId = menuData[0].id, padBuffer = '', isPaying = false;
     let bulkModeEnabled = false, bulkSelectedMap = {};
     let moveModeActive = false, moveStep = 'source', moveSourceTable = '', moveTargetTable = '';
-    let openRowMenuIdx = null, ordersSoundEnabled = loadJson('vb_orders_sound', true), ordersFilterReady = false;
-    let orderNotes = loadJson('vb_notes', {}), orderDiscounts = loadJson('vb_discounts', {}), quickDiscount = 0;
-    let accounts = loadJson('vb_accounts', [{ name: 'Tire Belediyesi', balance: 0 }]);
-    let staffList = loadJson('vb_staff', [{ name: 'Erman', pin: '1234', role: 'Yönetici', active: true }]), showPins = false;
-    const deviceId = localStorage.getItem('vb_device_id') || ('dev-' + Math.random().toString(36).slice(2, 9));
-    localStorage.setItem('vb_device_id', deviceId);
-    let devices = loadJson('vb_devices', [{ id: deviceId, platform: 'Bilgisayar', allowed: true }]);
+    let openRowMenuIdx = null, ordersSoundEnabled = true, ordersFilterReady = false;
+    let orderNotes = {}, orderDiscounts = {}, quickDiscount = 0;
+    let accounts = [];
+    let staffList = [], showPins = false;
+    const deviceId = localStorage.getItem('caferasyon_device_id') || ('dev-' + Math.random().toString(36).slice(2, 9));
+    localStorage.setItem('caferasyon_device_id', deviceId);
+    let devices = [{ id: deviceId, platform: 'Bilgisayar', allowed: true }];
+
+    const requireCloudAuth = () => {
+      if (!window.krCloud?.user) {
+        openAuthModalTab('login');
+        return false;
+      }
+      return true;
+    };
 
     const toggleConfigBar = () => configBar.classList.toggle('show');
     const toggleSettingsSub = () => settingsSub.classList.toggle('open');
     const openDrawer = () => { sidebar.classList.add('open'); drawerBackdrop.classList.add('show'); };
     const closeDrawer = () => { sidebar.classList.remove('open'); drawerBackdrop.classList.remove('show'); };
     const navTo = (v) => { closeDrawer(); showView(v); };
-    const openPinLock = () => { pinEntryInput.value = ''; pinLockOverlay.classList.add('show'); };
-    const hideAuthModal = () => { const el = document.getElementById('krAuthModal'); if (el) el.classList.remove('show'); };
+    const openPinLock = () => { if (!requireCloudAuth()) return; pinEntryInput.value = ''; pinLockOverlay.classList.add('show'); };
     const openAuthModalTab = (mode = 'login') => {
       window.switchAuthTab?.(mode);
       const el = document.getElementById('krAuthModal');
       if (el) el.classList.add('show');
     };
-    const exitStaffSession = () => {
-      if (window.krCloud?.signOut) window.krCloud.signOut();
+    const exitStaffSession = async () => {
+      if (window.krCloud?.signOut) await window.krCloud.signOut();
+      orders = [];
       const el = document.getElementById('connStatus');
-      if (el) { el.textContent = 'Yerel mod'; el.className = 'status-pill'; }
+      if (el) { el.textContent = 'Oturum kapalı'; el.className = 'status-pill err'; }
       openAuthModalTab('login');
     };
 
@@ -827,6 +820,7 @@
     }
 
     function showView(viewId) {
+      if (!requireCloudAuth()) return;
       openRowMenuIdx = null;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       if (viewId === 'cashier-tables' || viewId === 'waiter-tables') {
@@ -861,11 +855,11 @@
 
     async function initSupabase(save) {
       if (save) {
-        localStorage.setItem('sb_url_' + TENANT, sbUrl.value.trim().replace(/\/+$/, ''));
-        localStorage.setItem('sb_key_' + TENANT, sbKey.value.trim());
+        localStorage.setItem('caferasyon_sb_url_' + TENANT, sbUrl.value.trim().replace(/\/+$/, ''));
+        localStorage.setItem('caferasyon_sb_key_' + TENANT, sbKey.value.trim());
       }
-      sbUrl.value = (localStorage.getItem('sb_url_' + TENANT) || DEFAULT_SB_URL).trim();
-      sbKey.value = (localStorage.getItem('sb_key_' + TENANT) || DEFAULT_SB_KEY).trim();
+      sbUrl.value = (localStorage.getItem('caferasyon_sb_url_' + TENANT) || DEFAULT_SB_URL).trim();
+      sbKey.value = (localStorage.getItem('caferasyon_sb_key_' + TENANT) || DEFAULT_SB_KEY).trim();
       if (window.krCloud?.loadBootstrap) {
         const fresh = await window.krCloud.loadBootstrap();
         window.krCloud.bootstrap = fresh;
@@ -956,7 +950,7 @@
       recalcOrder(o);
     }
 
-    function openMoveModal() { moveModeActive = true; moveStep = 'source'; moveSourceTable = ''; moveTargetTable = ''; renderMoveBar(); }
+    function openMoveModal() { if (!requireCloudAuth()) return; moveModeActive = true; moveStep = 'source'; moveSourceTable = ''; moveTargetTable = ''; renderMoveBar(); }
     function cancelMoveMode() { moveModeActive = false; moveSourceTable = ''; moveTargetTable = ''; renderMoveBar(); }
     function renderMoveBar() {
       const bar = document.getElementById('moveBar'); if (!bar) return;
@@ -967,6 +961,7 @@
       document.getElementById('moveSubmitBtn').disabled = !(moveSourceTable && moveTargetTable && moveSourceTable !== moveTargetTable);
     }
     function onTableCardClick(tableName) {
+      if (!requireCloudAuth()) return;
       if (moveModeActive) {
         if (!moveSourceTable || moveStep === 'source') {
           if (!getOpenOrder(tableName)) { alert('Taşınacak açık adisyonu olan bir masa seçin.'); return; }
@@ -978,6 +973,7 @@
       selectedTableName = tableName; padBuffer = ''; showView(tableMode === 'waiter' ? 'waiter' : 'cashier');
     }
     async function executeMoveMode() {
+      if (!requireCloudAuth()) return;
       if (!moveSourceTable || !moveTargetTable || moveSourceTable === moveTargetTable) return;
       const srcOrder = getOpenOrder(moveSourceTable); if (!srcOrder) return;
       const dstOrder = getOpenOrder(moveTargetTable);
@@ -990,7 +986,7 @@
       } else {
         srcOrder.location_label = moveTargetTable;
       }
-      saveJson('vb_orders', orders);
+      await window.krCloud?.syncMoveOrder?.(srcOrder, dstOrder, moveTargetTable);
       selectedTableName = moveTargetTable;
       cancelMoveMode(); renderTables();
     }
@@ -1015,9 +1011,9 @@
 
     function toggleRowMenu(e, idx) { e.stopPropagation(); openRowMenuIdx = openRowMenuIdx === idx ? null : idx; renderCashier(); }
     document.addEventListener('click', () => { if (openRowMenuIdx !== null) { openRowMenuIdx = null; renderCashier(); } });
-    async function incItemQty(idx) { const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it || it.is_cancelled) return; it.qty = Number(it.qty||1)+1; recalcOrder(o); saveJson('vb_orders',orders); openRowMenuIdx=null; renderCashier(); }
-    async function compItem(idx) { const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it || it.is_cancelled) return; it.is_comp = !it.is_comp; recalcOrder(o); saveJson('vb_orders',orders); openRowMenuIdx=null; renderCashier(); }
-    async function cancelItem(idx) { const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it) return; it.is_cancelled = true; it.is_comp = false; recalcOrder(o); saveJson('vb_orders',orders); openRowMenuIdx=null; renderCashier(); }
+    async function incItemQty(idx) { if (!requireCloudAuth()) return; const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it || it.is_cancelled) return; it.qty = Number(it.qty||1)+1; recalcOrder(o); await window.krCloud?.syncOrder?.(o); openRowMenuIdx=null; renderCashier(); }
+    async function compItem(idx) { if (!requireCloudAuth()) return; const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it || it.is_cancelled) return; it.is_comp = !it.is_comp; recalcOrder(o); await window.krCloud?.syncOrder?.(o); openRowMenuIdx=null; renderCashier(); }
+    async function cancelItem(idx) { if (!requireCloudAuth()) return; const o = getOpenOrder(selectedTableName); const it = o?.order_items?.[idx]; if (!it) return; it.is_cancelled = true; it.is_comp = false; recalcOrder(o); await window.krCloud?.syncOrder?.(o); openRowMenuIdx=null; renderCashier(); }
 
     function renderCashier() {
       const o = getOpenOrder(selectedTableName);
@@ -1066,13 +1062,15 @@
     }
 
     async function addItemToLocation(locationName, name, price) {
+      if (!requireCloudAuth()) return;
       let o = getOpenOrder(locationName);
       if (!o) {
         o = { id: 'loc-' + Date.now(), location_label: locationName, status: 'bekliyor', is_paid: false, paid_amount: 0, manual_paid_amount: 0, db_paid_amount: 0, db_total_amount: 0, created_at: new Date().toISOString(), order_items: [], paid_items: [], total_amount: 0 };
         orders.unshift(o);
       }
       o.order_items.push({ id: 'it-' + Date.now(), product_name: name, qty: 1, unit_price: price });
-      recalcOrder(o); saveJson('vb_orders', orders);
+      recalcOrder(o);
+      await window.krCloud?.createOrAppendOrderItem?.(o, { product_name: name, qty: 1, unit_price: price });
     }
 
     function renderWaiter() {
@@ -1105,19 +1103,18 @@
       const nextQty = Number(o.order_items[idx].qty || 1) + delta;
       if (nextQty <= 0) o.order_items.splice(idx, 1);
       else o.order_items[idx].qty = nextQty;
-      recalcOrder(o); saveJson('vb_orders', orders); renderQuickOrder();
+      recalcOrder(o); renderQuickOrder();
     }
     function setQuickDiscount(val) { quickDiscount = Math.max(0, round2(Number(val) || 0)); renderQuickOrder(); }
     async function payQuickOrder(method) {
+      if (!requireCloudAuth()) return;
       const o = getOpenOrder(QUICK_LOCATION); if (!o) return;
       recalcOrder(o);
       const net = Math.max(0, round2(Number(o.total_amount || 0) - quickDiscount));
       if (net <= 0 && !(o.order_items || []).length) return;
       o.payment_method = method; o.manual_paid_amount = net; o.paid_amount = net; o.is_paid = true; o.status = 'odendi';
-      quickDiscount = 0; saveJson('vb_orders', orders);
-      if (window.krCloud?.enqueueOrRun && !String(o.id).startsWith('loc-')) {
-        await window.krCloud.enqueueOrRun({ type: 'record_payment', orderId: o.id, method, amount: net });
-      }
+      quickDiscount = 0;
+      await window.krCloud?.recordPayment?.(o.id, method, net);
       showView('cashier-tables');
     }
     function renderQuickOrder() {
@@ -1153,10 +1150,10 @@
       padBuffer = rem > 0 ? String(Math.round(rem)) : '';
       renderCashier();
     }
-    function resetDiscount() { orderDiscounts[selectedTableName] = 0; saveJson('vb_discounts', orderDiscounts); renderCashier(); }
+    function resetDiscount() { orderDiscounts[selectedTableName] = 0; renderCashier(); }
 
     async function payOrder(method) {
-      if (isPaying) return;
+      if (!requireCloudAuth() || isPaying) return;
       const o = getOpenOrder(selectedTableName);
       if (!o) return;
       isPaying = true;
@@ -1196,15 +1193,13 @@
         }
 
         padBuffer = '';
-        saveJson('vb_orders', orders);
-        if (window.krCloud?.enqueueOrRun && !String(o.id).startsWith('loc-')) {
-          await window.krCloud.enqueueOrRun({ type: 'record_payment', orderId: o.id, method, amount: amt });
-        }
+        await window.krCloud?.recordPayment?.(o.id, method, amt);
         renderCashier(); renderWaiter(); renderTables();
       } finally { isPaying = false; }
     }
 
     async function closeOrderWithoutPay() {
+      if (!requireCloudAuth()) return;
       const o = getOpenOrder(selectedTableName);
       if (o) {
         recalcOrder(o);
@@ -1218,24 +1213,23 @@
           o.is_paid = false;
           if (o.status === 'kapatildi') o.status = 'acik';
         }
+        await window.krCloud?.syncOrder?.(o);
       }
       padBuffer = '';
       bulkSelectedMap[String(selectedTableName || '')] = {};
-      saveJson('vb_orders', orders);
       showView('cashier-tables');
     }
 
-    function openNoteModal() { noteInput.value = orderNotes[selectedTableName] || ''; noteModal.classList.add('show'); }
-    function saveNote() { orderNotes[selectedTableName] = noteInput.value; saveJson('vb_notes', orderNotes); noteModal.classList.remove('show'); }
+    function openNoteModal() { if (!requireCloudAuth()) return; noteInput.value = orderNotes[selectedTableName] || ''; noteModal.classList.add('show'); }
+    function saveNote() { orderNotes[selectedTableName] = noteInput.value; noteModal.classList.remove('show'); }
     function getOrderCode(order, index) { return 'A' + (20 + index); }
-    function toggleOrdersSound() { ordersSoundEnabled = !ordersSoundEnabled; saveJson('vb_orders_sound', ordersSoundEnabled); ordersSoundBtn.classList.toggle('muted', !ordersSoundEnabled); ordersSoundBtn.textContent = ordersSoundEnabled ? '🔊' : '🔇'; }
+    function toggleOrdersSound() { ordersSoundEnabled = !ordersSoundEnabled; ordersSoundBtn.classList.toggle('muted', !ordersSoundEnabled); ordersSoundBtn.textContent = ordersSoundEnabled ? '🔊' : '🔇'; }
     function openOrdersSettings() { ordersFilterReady = !ordersFilterReady; renderOrders(); }
     async function markOrderReady(orderId) {
+      if (!requireCloudAuth()) return;
       const o = orders.find(x => String(x.id) === String(orderId)); if (!o) return;
-      o.status = 'hazir'; saveJson('vb_orders', orders); renderOrders();
-      if (window.krCloud?.enqueueOrRun && !String(orderId).startsWith('loc-')) {
-        await window.krCloud.enqueueOrRun({ type: 'mark_order_ready', orderId });
-      }
+      o.status = 'hazir'; renderOrders();
+      await window.krCloud?.markOrderReady?.(orderId);
     }
     function renderOrders() {
       const list = orders.filter(o => !o.is_paid && o.status !== 'kapatildi' && (ordersFilterReady ? true : o.status !== 'hazir'));
@@ -1255,53 +1249,62 @@
     }
     function exportCsv() {
       const rows = [['Masa','Yöntem','Tutar'], ...orders.filter(o=>o.is_paid).map(o=>[o.location_label,o.payment_method||'',o.paid_amount || o.total_amount])];
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'})); a.download='venus-rapor.csv'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'})); a.download='caferasyon-rapor.csv'; a.click();
     }
     function closeDayPrompt() { exportCsv(); alert('Gün sonu raporu CSV olarak indirildi.'); }
 
-    function addAccount() { const name = accName.value.trim(), amt = Number(accAmount.value||0); if (!name) return; accounts.push({name,balance:amt}); saveJson('vb_accounts',accounts); accName.value=''; accAmount.value=''; renderAccounts(); }
-    function collectAccount(idx) { const acc = accounts[idx]; if (!acc) return; const val = Number(prompt(`${acc.name} tahsilat tutarı (TL):`,String(acc.balance||0))||0); if (val<=0) return; acc.balance = Math.max(0,Number(acc.balance||0)-val); saveJson('vb_accounts',accounts); renderAccounts(); }
+    async function addAccount() {
+      if (!requireCloudAuth()) return;
+      const name = accName.value.trim(), amt = Number(accAmount.value||0); if (!name) return;
+      await window.krCloud?.createAccount?.(name, amt);
+      accName.value=''; accAmount.value='';
+    }
+    function collectAccount(idx) {
+      if (!requireCloudAuth()) return;
+      const acc = accounts[idx]; if (!acc) return;
+      const val = Number(prompt(`${acc.name} tahsilat tutarı (TL):`,String(acc.balance||0))||0); if (val<=0) return;
+      acc.balance = Math.max(0,Number(acc.balance||0)-val); renderAccounts();
+    }
     function renderAccounts() { accountsWrap.innerHTML = `<table class="data-table"><thead><tr><th>Cari Hesap</th><th>Bakiye</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>${accounts.map((a,i)=>`<tr><td>${a.name}</td><td>${fmt(a.balance)}</td><td><span class="status-tag ${Number(a.balance)>0?'open':'paid'}">${Number(a.balance)>0?'Açık':'Kapalı'}</span></td><td><button class="btn success" onclick="collectAccount(${i})">Tahsilat Al</button></td></tr>`).join('')}</tbody></table>`; }
-    function addStaffPrompt() { const name = prompt('Personel adı:'), pin = prompt('PIN:'); if (name && pin) { staffList.push({name,pin,role:'Garson',active:true}); saveJson('vb_staff',staffList); renderStaff(); } }
+    function addStaffPrompt() { if (!requireCloudAuth()) return; const name = prompt('Personel adı:'), pin = prompt('PIN:'); if (name && pin) { staffList.push({name,pin,role:'Garson',active:true}); renderStaff(); } }
     async function createStaffAccountFromUI() {
+      if (!requireCloudAuth()) return;
       const fullName = staffAuthName.value.trim();
       const email = staffAuthEmail.value.trim();
       const password = staffAuthPass.value;
       const role = staffAuthRole.value;
       const msg = document.getElementById('staffAuthMsg');
       if (!fullName || !email || password.length < 6) { msg.textContent = 'Ad soyad, geçerli e-posta ve en az 6 karakter şifre girin.'; return; }
-      if (!window.createStaffAuthUser) { msg.textContent = 'Bulut istemcisi henüz hazır değil.'; return; }
-      msg.textContent = 'Kullanıcı oluşturuluyor...';
+      msg.textContent = 'Bulutta kullanıcı oluşturuluyor...';
       try {
         await window.createStaffAuthUser({ fullName, email, password, role });
         staffList.push({ name: fullName, email, pin: '----', role, active: true });
-        saveJson('vb_staff', staffList);
         staffAuthName.value = ''; staffAuthEmail.value = ''; staffAuthPass.value = '';
-        msg.textContent = `${email} (${role}) için kullanıcı oluşturuldu.`;
+        msg.textContent = `${email} (${role}) için Caferasyon bulut kullanıcısı oluşturuldu.`;
         renderStaff();
       } catch (err) { msg.textContent = 'Hata: ' + (err?.message || err); }
     }
-    function renderStaff() { staffWrap.innerHTML = `<table class="data-table"><thead><tr><th>Adı</th><th>E-posta / PIN</th><th>Rol</th><th>Aktif</th></tr></thead><tbody>${staffList.map((s,i)=>`<tr><td>${s.name}</td><td>${s.email ? s.email : (showPins?s.pin:'****')}</td><td>${s.role||'Garson'}</td><td><label class="switch"><input type="checkbox" ${s.active?'checked':''} onchange="staffList[${i}].active=this.checked;saveJson('vb_staff',staffList);"/><span class="slider"></span></label></td></tr>`).join('')}</tbody></table>`; }
-    function renderDevices() { devicesWrap.innerHTML = devices.map((d,i)=>`<div class="ticket-row"><span>${d.platform} <small>(${d.id})</small></span><label class="switch"><input type="checkbox" ${d.allowed?'checked':''} onchange="devices[${i}].allowed=this.checked;saveJson('vb_devices',devices);"/><span class="slider"></span></label></div>`).join(''); }
+    function renderStaff() { staffWrap.innerHTML = `<table class="data-table"><thead><tr><th>Adı</th><th>E-posta / PIN</th><th>Rol</th><th>Aktif</th></tr></thead><tbody>${staffList.map((s,i)=>`<tr><td>${s.name}</td><td>${s.email ? s.email : (showPins?s.pin:'****')}</td><td>${s.role||'Garson'}</td><td><label class="switch"><input type="checkbox" ${s.active?'checked':''} onchange="staffList[${i}].active=this.checked;"/><span class="slider"></span></label></td></tr>`).join('')}</tbody></table>`; }
+    function renderDevices() { devicesWrap.innerHTML = devices.map((d,i)=>`<div class="ticket-row"><span>${d.platform} <small>(${d.id})</small></span><label class="switch"><input type="checkbox" ${d.allowed?'checked':''} onchange="devices[${i}].allowed=this.checked;"/><span class="slider"></span></label></div>`).join(''); }
 
     function setZoneTableCount(zone, nextCount) {
+      if (!requireCloudAuth()) return;
       const cfg = ZONE_PREFIXES.find(z => z.zone === zone); if (!cfg) return;
       const count = Math.max(0, Math.min(100, Number(nextCount) || 0));
       const others = venueTables.filter(t => t.zone !== zone);
       const rebuilt = Array.from({ length: count }, (_, i) => ({ name: `${cfg.prefix}${cfg.startAt + i}`, zone }));
       venueTables = [...others, ...rebuilt];
-      saveJson('vb_tables', venueTables);
       if (!venueTables.some(t => t.name === selectedTableName) && venueTables.length) selectedTableName = venueTables[0].name;
       renderTablesMgr(); renderZones(); renderTables();
     }
-    function resetTablesMgr() { venueTables = DEFAULT_TABLES.map(t => ({ ...t })); saveJson('vb_tables', venueTables); renderTablesMgr(); renderZones(); renderTables(); }
+    function resetTablesMgr() { if (!requireCloudAuth()) return; venueTables = DEFAULT_TABLES.map(t => ({ ...t })); renderTablesMgr(); renderZones(); renderTables(); }
     function renderTablesMgr() {
       mgrTablesWrap.innerHTML = ZONE_PREFIXES.map(cfg => {
         const currentCount = venueTables.filter(t => t.zone === cfg.zone).length;
         return `<div class="ticket-row"><div><strong>${cfg.zone}</strong><div style="font-size:12.5px;color:#6c757d;">Örnek: ${cfg.prefix}${cfg.startAt}</div></div><div class="form-row"><button class="btn" onclick="setZoneTableCount('${cfg.zone}', ${currentCount - 1})">−</button><input type="number" min="0" max="100" value="${currentCount}" style="width:72px;padding:6px 8px;text-align:center;border:1px solid var(--border);border-radius:2px;" onchange="setZoneTableCount('${cfg.zone}', this.value)" /><button class="btn" onclick="setZoneTableCount('${cfg.zone}', ${currentCount + 1})">+</button></div></div>`;
       }).join('');
     }
-    function forceLoadVenusMenu() { menuData = JSON.parse(JSON.stringify(VENUS_MENU)); activeCatId = quickActiveCatId = menuData[0].id; saveJson('vb_menu', menuData); renderMenuMgr(); alert('Venüs Bowling menüsü yüklendi.'); }
+    function forceLoadVenusMenu() { if (!requireCloudAuth()) return; menuData = JSON.parse(JSON.stringify(VENUS_MENU)); activeCatId = quickActiveCatId = menuData[0].id; renderMenuMgr(); alert('Venüs Bowling menüsü yüklendi.'); }
     function renderMenuMgr() { mgrMenuWrap.innerHTML = menuData.map(c=>`<div class="card" style="margin-bottom:8px;"><div>${c.name}</div><div style="font-size:13px;color:#4b5563;margin-top:4px;">${c.items.map(i=>`${i.name} (${fmt(i.price)})`).join(' • ')}</div></div>`).join(''); }
 
     window.applyCloudBootstrap = function(bootstrap) {
@@ -1344,7 +1347,7 @@
           };
         });
       }
-      if (Array.isArray(bootstrap.accounts) && bootstrap.accounts.length) {
+      if (Array.isArray(bootstrap.accounts)) {
         accounts = bootstrap.accounts.map(a => ({ name: a.name, balance: Number(a.balance || 0) }));
       }
       renderZones(); renderTables(); renderCashier(); renderWaiter(); renderQuickOrder(); renderOrders(); renderDay(); renderReports(); renderAccounts();
@@ -1359,15 +1362,13 @@
 
     const SUPABASE_URL = "https://velpbddkpllwdspsxavp.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_-48agtbODYJjNWEy9uxgXQ_MvmNAvYS";
-    const QUEUE_KEY = "kr_offline_queue_v1";
-    const AUTH_WAIT_MS = 2000;
 
     Object.keys(localStorage)
-      .filter((k) => k.startsWith("sb_url_") || k.startsWith("sb_key_"))
+      .filter((k) => k.startsWith("sb_url_") || k.startsWith("sb_key_") || k.startsWith("vb_") || k === "kr_offline_queue_v1")
       .forEach((k) => localStorage.removeItem(k));
 
     const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, storageKey: "venus-bowling-auth" },
+      auth: { persistSession: true, autoRefreshToken: true, storageKey: "caferasyon-venus-auth" },
     });
 
     let channel = null;
@@ -1377,7 +1378,7 @@
       const el = document.getElementById("connStatus");
       if (el) {
         el.textContent = text;
-        el.className = "status-pill" + (text === "Canlı" ? " ok" : text === "Çevrimdışı kuyruk" ? " err" : "");
+        el.className = "status-pill" + (text === "Canlı" ? " ok" : text === "Oturum kapalı" || text === "Bağlantı hatası" ? " err" : "");
       }
     };
     const toggleAuthModal = (show) => {
@@ -1387,7 +1388,7 @@
 
     window.toggleStaffLoginMode = (isStaff) => {
       const lbl = document.getElementById("activeStaffLabel");
-      if (lbl) lbl.textContent = isStaff ? "Personel Girişi" : "KolayRestoran v1.6.35";
+      if (lbl) lbl.textContent = isStaff ? "Caferasyon Personel" : "Caferasyon Bulut";
     };
 
     window.switchAuthTab = (mode) => {
@@ -1400,7 +1401,7 @@
       document.getElementById("krRightTitle").textContent = isSignup ? "Zaten hesabınız var mı?" : "Hesabınız yok mu?";
       document.getElementById("krRightDesc").textContent = isSignup
         ? "Mevcut yönetici veya personel e-postanla giriş yap."
-        : "Uygulama sahibi olarak hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.";
+        : "Caferasyon bulut hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.";
       document.getElementById("krRightBtn").textContent = isSignup ? "Girişe dön" : "Hesabımı oluştur";
       const errEl = document.getElementById("krAuthError");
       errEl.textContent = "";
@@ -1416,13 +1417,8 @@
         return;
       }
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
-      if (error) {
-        errEl.className = "auth-msg";
-        errEl.textContent = error.message;
-      } else {
-        errEl.className = "auth-msg ok";
-        errEl.textContent = "Şifre sıfırlama bağlantısı e-postana gönderildi.";
-      }
+      errEl.className = error ? "auth-msg" : "auth-msg ok";
+      errEl.textContent = error ? error.message : "Şifre sıfırlama bağlantısı e-postana gönderildi.";
     };
 
     window.createStaffAuthUser = async ({ fullName, email, password, role = "garson" }) => {
@@ -1432,7 +1428,7 @@
       const { data, error } = await tempClient.auth.signUp({
         email,
         password,
-        options: { data: { full_name: fullName, role, tenant: "venus-bowling" } },
+        options: { data: { full_name: fullName, role, tenant: "venus-bowling", app: "caferasyon" } },
       });
       if (error) throw error;
       if (data.user) {
@@ -1442,42 +1438,6 @@
       }
       return data.user;
     };
-
-    const readQueue = () => { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); } catch { return []; } };
-    const writeQueue = (q) => localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
-
-    async function runOp(op) {
-      if (op.type === "mark_order_ready") {
-        const { error } = await sb.from("orders").update({ status: "hazir" }).eq("id", op.orderId);
-        if (error) throw error;
-      } else if (op.type === "record_payment") {
-        const { data, error } = await sb.rpc("record_order_payment", { p_order_id: op.orderId, p_method: op.method, p_amount: op.amount });
-        if (error) throw error;
-        return data;
-      }
-    }
-
-    async function flushQueue() {
-      const queue = readQueue();
-      if (!queue.length || !navigator.onLine) return;
-      const remaining = [];
-      for (const op of queue) { try { await runOp(op); } catch { remaining.push(op); } }
-      writeQueue(remaining);
-      if (!remaining.length) setStatus("Canlı");
-    }
-
-    async function enqueueOrRun(op) {
-      if (!window.krCloud?.user || !navigator.onLine) {
-        const q = readQueue(); q.push({ id: crypto.randomUUID(), ...op, created_at: Date.now() });
-        writeQueue(q); setStatus(window.krCloud?.user ? "Çevrimdışı kuyruk" : "Yerel mod");
-        return { queued: true };
-      }
-      try { const data = await runOp(op); return { queued: false, data }; }
-      catch {
-        const q = readQueue(); q.push({ id: crypto.randomUUID(), ...op, created_at: Date.now() });
-        writeQueue(q); setStatus("Çevrimdışı kuyruk"); return { queued: true };
-      }
-    }
 
     async function loadBootstrap() {
       const [tablesRes, catsRes, itemsRes, ordersRes, accountsRes] = await Promise.all([
@@ -1499,26 +1459,70 @@
 
     async function subscribeRealtime() {
       if (channel) await sb.removeChannel(channel);
-      channel = sb.channel("kitchen-cashier-live")
+      channel = sb.channel("caferasyon-live")
         .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => window.dispatchEvent(new Event("kr:orders-changed")))
         .on("postgres_changes", { event: "*", schema: "public", table: "order_items" }, () => window.dispatchEvent(new Event("kr:orders-changed")))
         .on("postgres_changes", { event: "*", schema: "public", table: "payments" }, () => window.dispatchEvent(new Event("kr:orders-changed")))
         .subscribe((status) => {
-          if (status === "SUBSCRIBED") { setStatus("Canlı"); flushQueue(); }
-          else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") { setStatus("Çevrimdışı kuyruk"); }
+          if (status === "SUBSCRIBED") setStatus("Canlı");
+          else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") setStatus("Bağlantı hatası");
         });
     }
 
     async function boot(user) {
       toggleAuthModal(false);
+      setStatus("Bağlanıyor...");
       await subscribeRealtime();
-      await flushQueue();
       const bootstrap = await loadBootstrap().catch(() => null);
       window.krCloud = {
-        sb, user, bootstrap, enqueueOrRun, flushQueue, loadBootstrap,
-        signOut: async () => { await sb.auth.signOut(); window.krCloud.user = null; setStatus("Yerel mod"); },
+        sb,
+        user,
+        bootstrap,
+        loadBootstrap,
+        signOut: async () => { await sb.auth.signOut(); window.krCloud = null; setStatus("Oturum kapalı"); },
+        markOrderReady: async (orderId) => {
+          const { error } = await sb.from("orders").update({ status: "hazir" }).eq("id", orderId);
+          if (error) throw error;
+        },
+        recordPayment: async (orderId, method, amount) => {
+          const { data, error } = await sb.rpc("record_order_payment", { p_order_id: orderId, p_method: method, p_amount: amount });
+          if (error) throw error;
+          const fresh = await loadBootstrap().catch(() => null);
+          if (fresh) window.applyCloudBootstrap?.(fresh);
+          return data;
+        },
+        syncOrder: async (order) => {
+          const { error } = await sb.from("orders").update({ status: order.status, total_amount: order.total_amount, paid_amount: order.paid_amount }).eq("id", order.id);
+          if (error) throw error;
+        },
+        syncMoveOrder: async (srcOrder, dstOrder, targetName) => {
+          const targetTable = window.krCloud?.bootstrap?.tables?.find(t => t.name === targetName);
+          if (targetTable) {
+            await sb.from("orders").update({ table_id: targetTable.id }).eq("id", srcOrder.id);
+          }
+          if (dstOrder) {
+            await sb.from("orders").update({ status: "kapatildi" }).eq("id", srcOrder.id);
+          }
+        },
+        createOrAppendOrderItem: async (order, item) => {
+          const table = window.krCloud?.bootstrap?.tables?.find(t => t.name === order.location_label);
+          let orderId = order.id;
+          if (String(orderId).startsWith("loc-") && table) {
+            const { data, error } = await sb.from("orders").insert({ table_id: table.id, status: "bekliyor", total_amount: order.total_amount, paid_amount: 0 }).select().single();
+            if (!error && data) { order.id = data.id; orderId = data.id; }
+          }
+          if (!String(orderId).startsWith("loc-")) {
+            await sb.from("order_items").insert({ order_id: orderId, item_name: item.product_name, quantity: item.qty, unit_price: item.unit_price });
+          }
+        },
+        createAccount: async (name, balance) => {
+          await sb.from("accounts").insert({ name, balance });
+          const fresh = await loadBootstrap().catch(() => null);
+          if (fresh) window.applyCloudBootstrap?.(fresh);
+        },
       };
       if (bootstrap) window.applyCloudBootstrap?.(bootstrap);
+      setStatus("Canlı");
     }
 
     document.getElementById("krAuthForm")?.addEventListener("submit", async (e) => {
@@ -1535,7 +1539,7 @@
         const { data, error } = await sb.auth.signUp({
           email,
           password,
-          options: { data: { full_name: fullName, role: "owner", tenant: "venus-bowling", venue: venueName } },
+          options: { data: { full_name: fullName, role: "owner", tenant: "venus-bowling", venue: venueName, app: "caferasyon" } },
         });
         if (error) { errEl.textContent = error.message; return; }
         if (data.session?.user) {
@@ -1545,7 +1549,7 @@
           await boot(data.session.user);
         } else {
           errEl.className = "auth-msg ok";
-          errEl.textContent = "Sahip hesabı oluşturuldu. E-posta onayını tamamlayıp giriş yap.";
+          errEl.textContent = "Caferasyon sahip hesabı oluşturuldu. E-posta onayını tamamlayıp giriş yap.";
         }
         return;
       }
@@ -1555,7 +1559,6 @@
       await boot(data.user);
     });
 
-    window.addEventListener("online", flushQueue);
     window.addEventListener("kr:orders-changed", async () => {
       if (!window.krCloud?.user) return;
       const fresh = await loadBootstrap().catch(() => null);
@@ -1564,26 +1567,17 @@
       window.applyCloudBootstrap?.(fresh);
     });
 
-    const sessionTimer = setTimeout(() => {
-      if (!window.krCloud?.user) {
-        setStatus("Yerel mod");
-        openAuthModalTab("login");
-      }
-    }, AUTH_WAIT_MS);
-
     try {
       const { data: sessionData } = await sb.auth.getSession();
-      clearTimeout(sessionTimer);
       if (sessionData?.session?.user) {
         await boot(sessionData.session.user);
       } else {
-        setStatus("Yerel mod");
-        openAuthModalTab("login");
+        setStatus("Oturum kapalı");
+        toggleAuthModal(true);
       }
     } catch {
-      clearTimeout(sessionTimer);
-      setStatus("Yerel mod");
-      openAuthModalTab("login");
+      setStatus("Bağlantı hatası");
+      toggleAuthModal(true);
     }
   </script>
 </body>
