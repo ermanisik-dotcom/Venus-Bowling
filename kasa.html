@@ -36,7 +36,6 @@
     html, body { height: 100%; background: var(--bg); color: var(--text); font-weight: 400; }
     body { display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Üst Global Bar */
     .global-topbar {
       height: 40px;
       background: var(--topbar);
@@ -60,7 +59,6 @@
 
     .app-shell { flex: 1; display: flex; min-height: 0; overflow: hidden; position: relative; }
 
-    /* Sol Menü */
     .sidebar {
       width: 224px;
       background: var(--sidebar);
@@ -92,7 +90,6 @@
     .drawer-backdrop { display: none; position: fixed; inset: 40px 0 0 0; background: rgba(15,23,42,0.32); z-index: 80; }
     .drawer-backdrop.show { display: block; }
 
-    /* Sağ Ana Alan */
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); }
     .config-bar { background: #f3f4f6; border-bottom: 1px solid var(--border); padding: 7px 14px; display: none; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
     .config-bar.show { display: flex; }
@@ -108,7 +105,6 @@
     .btn.success { background: var(--list-btn); border-color: var(--list-btn); color: #fff; }
     .btn.danger { background: var(--close-btn); border-color: var(--close-btn); color: #fff; }
 
-    /* Masa Taşıma Barı */
     .move-bar { display: none; flex-direction: column; gap: 8px; padding: 10px 14px; background: #d8dce0; border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .move-bar.active { display: flex; }
     .move-bar-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
@@ -121,7 +117,6 @@
     .move-submit-btn { background: #149ec9; border: 0; color: #ffffff; padding: 9px 20px; border-radius: 2px; font-size: 14px; font-weight: 500; cursor: pointer; }
     .move-submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Masalar */
     .tables-topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-shrink: 0; }
     .page-h1 { font-size: 32px; font-weight: 400; color: #22282d; line-height: 1.15; }
     .page-sub { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
@@ -142,7 +137,6 @@
     .table-card.open .table-name, .table-card.waiting .table-name { color: #ffffff; font-weight: 500; }
     .table-sub { font-size: 13px; font-weight: 500; margin-top: 6px; font-variant-numeric: tabular-nums; }
 
-    /* Kasa / Adisyon Birleşik Ekran */
     .pos-workspace { display: grid; grid-template-columns: 1.04fr 1fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
     .ticket-col { display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
     .ticket-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
@@ -196,7 +190,6 @@
     .pad-pay:hover { background: var(--pay-btn-hover); }
     .pad-close { background: var(--close-btn); border: 0; border-radius: 2px; color: #fff; font-size: 18px; cursor: pointer; grid-column: 4; grid-row: span 2; }
 
-    /* Garson & Hızlı Sipariş 3 Sütunlu Menü */
     .waiter-workspace { display: grid; grid-template-columns: minmax(320px, 0.92fr) minmax(220px, 0.56fr) minmax(280px, 0.88fr); gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
     .waiter-ticket-col { display: flex; flex-direction: column; min-height: 0; }
     .waiter-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
@@ -209,7 +202,6 @@
     .waiter-cat-btn.active { background: var(--cat-active); color: #fff; }
     .waiter-prod-btn span:last-child { font-variant-numeric: tabular-nums; }
 
-    /* Hızlı Sipariş Kart Tasarımı */
     .quick-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .quick-new-bar { padding: 6px 10px; font-size: 11px; font-weight: 600; color: #4b5563; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid #e5e7eb; background: #f9fafb; }
     .quick-item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #ffc107; color: #1f2937; border-bottom: 1px solid #f0b400; font-size: 15px; }
@@ -226,7 +218,6 @@
     .quick-pay-btn.other { background: #96aab2; color: #1f2937; }
     .quick-pay-btn strong { font-size: 15px; font-weight: 500; }
 
-    /* Siparişler Kartları */
     .orders-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #d5d9de; flex-shrink: 0; }
     .orders-title { font-size: 32px; color: #22282d; line-height: 1.15; }
     .orders-actions { display: flex; align-items: center; gap: 8px; }
@@ -241,7 +232,6 @@
     .order-items-list { display: flex; flex-direction: column; gap: 6px; min-height: 54px; font-size: 15px; color: #2b333a; }
     .order-ready-btn { width: 84px; height: 38px; border: 0; border-radius: 2px; background: var(--print-btn); color: #22282d; font-size: 14px; cursor: pointer; }
 
-    /* Gün, Raporlar & Cari */
     .day-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .day-kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 2px; padding: 14px 16px; }
     .day-kpi-label { font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -262,6 +252,91 @@
     .modal-backdrop, .lock-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.48); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.show, .lock-overlay.show { display: flex; }
     .modal, .lock-card { background: #fff; border-radius: 3px; width: 100%; max-width: 420px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* İki Sütunlu Giriş / Hesap Oluşturma Ekranı */
+    .auth-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #9cc474;
+    }
+    .auth-shell.show { display: flex; }
+    .auth-wrap { width: 100%; max-width: 680px; position: relative; }
+    .auth-close-btn {
+      position: absolute;
+      top: -36px;
+      right: 0;
+      background: rgba(17, 24, 39, 0.25);
+      color: #fff;
+      border: 0;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .auth-brand { text-align: center; margin-bottom: 18px; color: #ffffff; }
+    .auth-brand-mark { display: inline-flex; align-items: center; gap: 10px; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+    .auth-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.26);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .auth-left { background: #f3f4f5; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .auth-left h2 { font-size: 28px; font-weight: 400; color: #1f2937; margin-bottom: 2px; }
+    .auth-toggle-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #374151; margin-bottom: 4px; }
+    .auth-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      border-radius: 2px;
+      font-size: 14.5px;
+      color: #1f2937;
+    }
+    .auth-submit {
+      width: 96px;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 2px;
+      background: #ea8623;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .auth-footer-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .auth-link { background: transparent; border: 0; color: #2b8fa8; font-size: 13.5px; cursor: pointer; text-decoration: underline; }
+    .auth-right {
+      background: #1ea4c8;
+      color: #ffffff;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+    .auth-right h3 { font-size: 22px; font-weight: 500; }
+    .auth-right p { font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.94); }
+    .auth-signup-btn {
+      background: #147fa0;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 2px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .auth-msg { font-size: 12.5px; min-height: 18px; color: #b91c1c; }
+    .auth-msg.ok { color: #0f766e; }
 
     @media (max-width: 1180px) {
       .tables-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 108px; }
@@ -285,6 +360,7 @@
       .table-card { height: 102px; }
       .waiter-workspace { grid-template-columns: 1fr; }
       .orders-grid { grid-template-columns: 1fr; }
+      .auth-card { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -342,7 +418,6 @@
     </aside>
 
     <main class="main">
-      <!-- Masalar -->
       <section id="view-tables" class="view active">
         <div class="tables-topbar">
           <div>
@@ -375,7 +450,6 @@
         <div id="tablesGrid" class="tables-grid"></div>
       </section>
 
-      <!-- Kasa Adisyon -->
       <section id="view-cashier" class="view">
         <div class="pos-workspace">
           <div class="ticket-col">
@@ -441,7 +515,6 @@
         </div>
       </section>
 
-      <!-- Garson -->
       <section id="view-waiter" class="view">
         <div class="waiter-workspace">
           <div class="waiter-ticket-col">
@@ -462,7 +535,6 @@
         </div>
       </section>
 
-      <!-- Hızlı Sipariş -->
       <section id="view-quick" class="view">
         <div class="waiter-workspace">
           <div class="waiter-ticket-col">
@@ -480,7 +552,6 @@
         </div>
       </section>
 
-      <!-- Siparişler -->
       <section id="view-orders" class="view">
         <div class="orders-topbar">
           <div class="orders-title">Siparişler</div>
@@ -492,7 +563,6 @@
         <div id="ordersWrap" class="orders-grid"></div>
       </section>
 
-      <!-- Gün -->
       <section id="view-day" class="view">
         <div class="section-toolbar">
           <div class="page-h1">Gün</div>
@@ -504,7 +574,6 @@
         <div id="dayWrap"></div>
       </section>
 
-      <!-- Raporlar -->
       <section id="view-reports" class="view">
         <div class="section-toolbar">
           <div class="page-h1">Raporlar</div>
@@ -521,7 +590,6 @@
         <div class="card" style="padding:0;"><div id="reportsWrap"></div></div>
       </section>
 
-      <!-- Cari Hesaplar -->
       <section id="view-accounts" class="view">
         <div class="section-toolbar">
           <div class="page-h1">Cari hesaplar</div>
@@ -534,7 +602,6 @@
         <div class="card" style="padding:0;"><div id="accountsWrap"></div></div>
       </section>
 
-      <!-- Personel -->
       <section id="view-staff" class="view">
         <div class="section-toolbar">
           <div class="page-h1">Personel</div>
@@ -563,7 +630,6 @@
 
       <section id="view-devices" class="view"><div class="page-h1">Cihazlar</div><div id="devicesWrap" class="card" style="padding:0;"></div></section>
 
-      <!-- Ayarlar -> Masalar -->
       <section id="view-tables-mgr" class="view">
         <div class="section-toolbar">
           <div class="page-h1">Masalar</div>
@@ -608,35 +674,48 @@
     </div>
   </div>
 
-  <!-- Giriş / İlk Kullanıcı Kayıt Modalı -->
-  <div id="krAuthModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.65);align-items:center;justify-content:center;padding:16px;">
-    <div style="width:100%;max-width:400px;background:#ffffff;border-radius:12px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
-        <div style="display:flex;gap:8px;flex:1;">
-          <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" style="flex:1;padding:9px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">Giriş Yap</button>
-          <button type="button" id="tabSignupBtn" onclick="switchAuthTab('signup')" style="flex:1;padding:9px;border:0;border-radius:8px;background:#e4e7eb;color:#1f2933;font-weight:600;cursor:pointer;">Yeni Kullanıcı Aç</button>
-        </div>
-        <button type="button" onclick="hideAuthModal()" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:#52606d;padding:0 4px;">✕</button>
+  <!-- İki Sütunlu Giriş / Sahip Hesabı Oluşturma Ekranı -->
+  <div id="krAuthModal" class="auth-shell">
+    <div class="auth-wrap">
+      <button type="button" class="auth-close-btn" onclick="hideAuthModal()">Yerel modda devam et ✕</button>
+      <div class="auth-brand">
+        <div class="auth-brand-mark"><span>🥣</span><span>KolayRestoran</span></div>
       </div>
 
-      <form id="krAuthForm">
-        <h2 id="krAuthTitle" style="margin:0 0 6px;font-size:20px;color:#1f2933;">Venüs Bowling Girişi</h2>
-        <p id="krAuthDesc" style="margin:0 0 16px;font-size:13px;color:#52606d;">Kasa veya personel hesabınızla oturum açın.</p>
+      <div class="auth-card">
+        <form id="krAuthForm" class="auth-left">
+          <h2 id="krAuthTitle">Giriş</h2>
 
-        <div id="krSignupExtra" style="display:none;">
-          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334e68;">Ad Soyad</label>
-          <input id="krAuthName" type="text" placeholder="Örn: Ahmet Yılmaz" style="width:100%;padding:10px 12px;border:1px solid #cbd2d9;border-radius:8px;margin-bottom:12px;" />
+          <div class="auth-toggle-row">
+            <label class="switch">
+              <input id="staffLoginSwitch" type="checkbox" onchange="toggleStaffLoginMode(this.checked)" />
+              <span class="slider"></span>
+            </label>
+            <span>Personel girişi</span>
+          </div>
+
+          <div id="krSignupExtra" style="display:none;flex-direction:column;gap:8px;">
+            <input id="krAuthName" class="auth-input" type="text" placeholder="İşletme / Sahip Ad Soyad" />
+            <input id="krAuthVenue" class="auth-input" type="text" placeholder="İşletme Adı (örn: Venüs Bowling)" value="Venüs Bowling" />
+          </div>
+
+          <input id="krAuthEmail" class="auth-input" type="email" required autocomplete="email" placeholder="E-posta" />
+          <input id="krAuthPassword" class="auth-input" type="password" required minlength="6" autocomplete="current-password" placeholder="Şifre" />
+
+          <div id="krAuthError" class="auth-msg"></div>
+
+          <div class="auth-footer-row">
+            <button id="krAuthSubmitBtn" type="submit" class="auth-submit">Giriş</button>
+            <button type="button" class="auth-link" onclick="sendPasswordReset()">Şifremi unuttum</button>
+          </div>
+        </form>
+
+        <div class="auth-right">
+          <h3 id="krRightTitle">Hesabınız yok mu?</h3>
+          <p id="krRightDesc">Uygulama sahibi olarak hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.</p>
+          <button id="krRightBtn" type="button" class="auth-signup-btn" onclick="switchAuthTab('signup')">Hesabımı oluştur</button>
         </div>
-
-        <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334e68;">E-posta</label>
-        <input id="krAuthEmail" type="email" required autocomplete="email" style="width:100%;padding:10px 12px;border:1px solid #cbd2d9;border-radius:8px;margin-bottom:12px;" />
-
-        <label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#334e68;">Şifre</label>
-        <input id="krAuthPassword" type="password" required minlength="6" autocomplete="current-password" style="width:100%;padding:10px 12px;border:1px solid #cbd2d9;border-radius:8px;margin-bottom:14px;" />
-
-        <div id="krAuthError" style="color:#c81e1e;font-size:12px;min-height:18px;margin-bottom:10px;"></div>
-        <button id="krAuthSubmitBtn" type="submit" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">Giriş Yap</button>
-      </form>
+      </div>
     </div>
   </div>
 
@@ -713,16 +792,17 @@
     const closeDrawer = () => { sidebar.classList.remove('open'); drawerBackdrop.classList.remove('show'); };
     const navTo = (v) => { closeDrawer(); showView(v); };
     const openPinLock = () => { pinEntryInput.value = ''; pinLockOverlay.classList.add('show'); };
-    const hideAuthModal = () => { const el = document.getElementById('krAuthModal'); if (el) el.style.display = 'none'; };
+    const hideAuthModal = () => { const el = document.getElementById('krAuthModal'); if (el) el.classList.remove('show'); };
     const openAuthModalTab = (mode = 'login') => {
       window.switchAuthTab?.(mode);
       const el = document.getElementById('krAuthModal');
-      if (el) el.style.display = 'flex';
+      if (el) el.classList.add('show');
     };
     const exitStaffSession = () => {
       if (window.krCloud?.signOut) window.krCloud.signOut();
       const el = document.getElementById('connStatus');
       if (el) { el.textContent = 'Yerel mod'; el.className = 'status-pill'; }
+      openAuthModalTab('login');
     };
 
     function loginWithPin() {
@@ -1135,7 +1215,6 @@
           o.is_paid = true;
           o.status = 'odendi';
         } else {
-          // Yarım kalan hesapta adisyonu kapatma; masa açık kalsın
           o.is_paid = false;
           if (o.status === 'kapatildi') o.status = 'acik';
         }
@@ -1303,23 +1382,47 @@
     };
     const toggleAuthModal = (show) => {
       const el = document.getElementById("krAuthModal");
-      if (el) el.style.display = show ? "flex" : "none";
+      if (el) el.classList.toggle("show", !!show);
+    };
+
+    window.toggleStaffLoginMode = (isStaff) => {
+      const lbl = document.getElementById("activeStaffLabel");
+      if (lbl) lbl.textContent = isStaff ? "Personel Girişi" : "KolayRestoran v1.6.35";
     };
 
     window.switchAuthTab = (mode) => {
       authMode = mode;
       const isSignup = mode === "signup";
-      document.getElementById("tabLoginBtn").style.background = isSignup ? "#e4e7eb" : "#0f766e";
-      document.getElementById("tabLoginBtn").style.color = isSignup ? "#1f2933" : "#fff";
-      document.getElementById("tabSignupBtn").style.background = isSignup ? "#0f766e" : "#e4e7eb";
-      document.getElementById("tabSignupBtn").style.color = isSignup ? "#fff" : "#1f2933";
-      document.getElementById("krSignupExtra").style.display = isSignup ? "block" : "none";
-      document.getElementById("krAuthTitle").textContent = isSignup ? "İlk Kullanıcıyı Oluştur" : "Venüs Bowling Girişi";
-      document.getElementById("krAuthDesc").textContent = isSignup
-        ? "Yönetici/kasa hesabı açın. E-posta onayı açıksa gelen kutusunu kontrol edin."
-        : "Kasa veya personel hesabınızla oturum açın.";
-      document.getElementById("krAuthSubmitBtn").textContent = isSignup ? "Hesap Oluştur" : "Giriş Yap";
-      document.getElementById("krAuthError").textContent = "";
+      const extra = document.getElementById("krSignupExtra");
+      extra.style.display = isSignup ? "flex" : "none";
+      document.getElementById("krAuthTitle").textContent = isSignup ? "Sahip Hesabı Oluştur" : "Giriş";
+      document.getElementById("krAuthSubmitBtn").textContent = isSignup ? "Oluştur" : "Giriş";
+      document.getElementById("krRightTitle").textContent = isSignup ? "Zaten hesabınız var mı?" : "Hesabınız yok mu?";
+      document.getElementById("krRightDesc").textContent = isSignup
+        ? "Mevcut yönetici veya personel e-postanla giriş yap."
+        : "Uygulama sahibi olarak hesabını oluştur ve kasayı kur; sonra personele ayrı kullanıcı aç.";
+      document.getElementById("krRightBtn").textContent = isSignup ? "Girişe dön" : "Hesabımı oluştur";
+      const errEl = document.getElementById("krAuthError");
+      errEl.textContent = "";
+      errEl.className = "auth-msg";
+    };
+
+    window.sendPasswordReset = async () => {
+      const email = document.getElementById("krAuthEmail")?.value?.trim();
+      const errEl = document.getElementById("krAuthError");
+      if (!email) {
+        errEl.className = "auth-msg";
+        errEl.textContent = "Şifre sıfırlama için önce e-posta adresini yaz.";
+        return;
+      }
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
+      if (error) {
+        errEl.className = "auth-msg";
+        errEl.textContent = error.message;
+      } else {
+        errEl.className = "auth-msg ok";
+        errEl.textContent = "Şifre sıfırlama bağlantısı e-postana gönderildi.";
+      }
     };
 
     window.createStaffAuthUser = async ({ fullName, email, password, role = "garson" }) => {
@@ -1422,28 +1525,33 @@
       e.preventDefault();
       const email = document.getElementById("krAuthEmail")?.value?.trim();
       const password = document.getElementById("krAuthPassword")?.value || "";
-      const fullName = document.getElementById("krAuthName")?.value?.trim() || "Kasa Yöneticisi";
+      const fullName = document.getElementById("krAuthName")?.value?.trim() || "İşletme Sahibi";
+      const venueName = document.getElementById("krAuthVenue")?.value?.trim() || "Venüs Bowling";
       const errEl = document.getElementById("krAuthError");
-      if (errEl) errEl.textContent = "";
+      errEl.textContent = "";
+      errEl.className = "auth-msg";
 
       if (authMode === "signup") {
         const { data, error } = await sb.auth.signUp({
           email,
           password,
-          options: { data: { full_name: fullName, role: "yonetici", tenant: "venus-bowling" } },
+          options: { data: { full_name: fullName, role: "owner", tenant: "venus-bowling", venue: venueName } },
         });
-        if (error) { errEl.style.color = "#c81e1e"; errEl.textContent = error.message; return; }
+        if (error) { errEl.textContent = error.message; return; }
         if (data.session?.user) {
+          await sb.from("staff_profiles").upsert({
+            user_id: data.session.user.id, email, full_name: fullName, role: "owner", is_active: true,
+          }, { onConflict: "user_id" }).catch(() => {});
           await boot(data.session.user);
         } else {
-          errEl.style.color = "#0f766e";
-          errEl.textContent = "Kullanıcı oluşturuldu. E-posta onayını kapat veya onaylayıp giriş yap.";
+          errEl.className = "auth-msg ok";
+          errEl.textContent = "Sahip hesabı oluşturuldu. E-posta onayını tamamlayıp giriş yap.";
         }
         return;
       }
 
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) { errEl.style.color = "#c81e1e"; errEl.textContent = error.message || "Giriş başarısız"; return; }
+      if (error) { errEl.textContent = error.message || "Giriş başarısız"; return; }
       await boot(data.user);
     });
 
@@ -1457,7 +1565,10 @@
     });
 
     const sessionTimer = setTimeout(() => {
-      if (!window.krCloud?.user) setStatus("Yerel mod");
+      if (!window.krCloud?.user) {
+        setStatus("Yerel mod");
+        openAuthModalTab("login");
+      }
     }, AUTH_WAIT_MS);
 
     try {
@@ -1467,10 +1578,12 @@
         await boot(sessionData.session.user);
       } else {
         setStatus("Yerel mod");
+        openAuthModalTab("login");
       }
     } catch {
       clearTimeout(sessionTimer);
       setStatus("Yerel mod");
+      openAuthModalTab("login");
     }
   </script>
 </body>
