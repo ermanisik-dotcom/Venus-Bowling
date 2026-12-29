@@ -1174,7 +1174,10 @@
     async function runOp(op) {
       const tenantId = op.tenantId || window.krCloud?.tenantId || await resolveTenantId(window.krCloud?.user);
       if (op.type === "mark_order_ready") { const { error } = await sb.from("orders").update({ status: "hazir" }).eq("id", op.orderId); if (error) throw error; }
-      else if (op.type === "close_order") { const { error } = await sb.from("orders").update({ status: "odendi" }).eq("id", op.orderId); if (error) throw error; }
+      else if (op.type === "close_order") {
+  const { error } = await sb.from("orders").update({ status: "odendi" }).eq("id", op.orderId);
+  if (error) throw error;
+}
       else if (op.type === "add_item") {
         let orderId = op.orderId;
         if (!orderId) {
