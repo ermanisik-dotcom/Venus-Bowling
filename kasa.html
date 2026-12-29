@@ -330,7 +330,7 @@
               <button class="pad-pay" onclick="payOrder('Diğer')">Diğer</button>
               <button class="pad-key" onclick="padPress('0')">0</button>
               <button class="pad-key span-2" onclick="padClear()">C</button>
-              <button class="pad-close" onclick="closeOrderWithoutPay()">Adisyonu<br/>Kapat</button>
+              <button class="pad-close" onclick="">Adisyonu<br/>Kapat</button>
               <button class="pad-key span-2" onclick="selectAllRemaining()">Tümü</button>
               <button class="pad-key span-2" onclick="resetDiscount()">İndirimi Sıfırla</button>
             </div>
@@ -1006,20 +1006,31 @@
       } finally { isPaying = false; }
     }
     async function closeOrderWithoutPay() {
-      const o = getOpenOrder(selectedTableName);
-      if (o) {
-        recalcOrder(o);
-        const disc = round2(orderDiscounts[selectedTableName] || 0);
-        const rem = Math.max(0, round2(Number(o.total_amount || 0) - Number(o.paid_amount || 0) - disc));
-        const activeItems = (o.order_items || []).filter(it => !it.is_cancelled);
-        if (rem <= 0 && activeItems.length === 0) {
-          o.is_paid = true; o.status = 'odendi'; o.order_items = []; o.paid_items = []; o.manual_paid_amount = 0; o.paid_amount = 0; o.total_amount = 0;
-          if (window.krCloud?.enqueueOrRun && !String(o.id).startsWith('loc-')) await window.krCloud.enqueueOrRun({ type: 'close_order', orderId: o.id });
-        }
+  const o = getOpenOrder(selectedTableName);
+  if (o) {
+    recalcOrder(o);
+    const disc = round2(orderDiscounts[selectedTableName] || 0);
+    const rem = Math.max(0, round2(Number(o.total_amount || 0) - Number(o.paid_amount || 0) - disc));
+    if (rem <= 0) {
+      const orderId = o.id;
+      o.is_paid = true;
+      o.status = 'odendi';
+      o.order_items = [];
+      o.paid_items = [];
+      o.manual_paid_amount = 0;
+      o.paid_amount = 0;
+      o.total_amount = 0;
+      delete orderDiscounts[selectedTableName];
+      if (window.krCloud?.enqueueOrRun && !String(orderId).startsWith('loc-')) {
+        await window.krCloud.enqueueOrRun({ type: 'close_order', orderId });
+        await refreshFromCloud();
       }
-      padBuffer = ''; bulkSelectedMap[String(selectedTableName || '')] = {}; showView('cashier-tables');
     }
-
+  }
+  padBuffer = '';
+  bulkSelectedMap[String(selectedTableName || '')] = {};
+  showView('cashier-tables');
+}
     function openNoteModal() { noteInput.value = orderNotes[selectedTableName] || ''; noteModal.classList.add('show'); }
     function saveNote() { orderNotes[selectedTableName] = noteInput.value; noteModal.classList.remove('show'); }
     function getOrderCode(order, index) { return 'A' + (20 + index); }
