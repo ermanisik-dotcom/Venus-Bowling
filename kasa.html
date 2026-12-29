@@ -1169,7 +1169,9 @@
         el.className = "status-pill" + (text === "Canlı" ? " ok" : text === "Çevrimdışı kuyruk" ? " err" : "");
       }
     };
-    const toggleAuthModal = (show) => {
+    const exitStaffSession = () => {
+  if (window.krCloud?.signOut) window.krCloud.signOut();
+};
       const el = document.getElementById("krAuthModal");
       if (el) el.style.display = show ? "flex" : "none";
     };
