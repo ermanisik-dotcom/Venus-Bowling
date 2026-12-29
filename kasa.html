@@ -140,7 +140,6 @@
     .waiter-confirm-btn { border: 0; border-radius: 2px; background: #43a867; color: #fff; padding: 9px 14px; font-size: 14px; font-weight: 500; cursor: pointer; }
     .waiter-summary-footer { background: #fff; border: 1px solid #c9cfd4; border-top: 0; padding: 10px 14px; }
     .waiter-cats-col, .waiter-prods-col { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 4px; }
-    .waiter-prods-col.hidden { display: none; }
     .waiter-cat-btn, .waiter-prod-btn { width: 100%; border: 0; border-radius: 1px; background: var(--cat-bg); color: #1f2937; padding: 17px 16px; font-size: 14.5px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
     .waiter-cat-btn:hover, .waiter-prod-btn:hover { background: #869ca5; }
     .waiter-cat-btn.active { background: var(--cat-active); color: #fff; }
@@ -359,7 +358,7 @@
             </div>
           </div>
           <div id="waiterCatsCol" class="waiter-cats-col"></div>
-          <div id="waiterProdsCol" class="waiter-prods-col hidden"></div>
+          <div id="waiterProdsCol" class="waiter-prods-col" style="display:none;"></div>
         </div>
       </section>
 
@@ -560,7 +559,7 @@
     let menuData = JSON.parse(JSON.stringify(VENUS_MENU));
     let orders = [];
     let selectedTableName = 'İç Masa 5', tableMode = 'cashier', activeZone = 'Tümü';
-    let activeCatId = menuData[0].id, quickActiveCatId = menuData[0].id, padBuffer = '', isPaying = false;
+    let activeCatId = String(menuData[0].id), quickActiveCatId = String(menuData[0].id), padBuffer = '', isPaying = false;
     let bulkModeEnabled = false, bulkSelectedMap = {};
     let pendingWaiterItems = {}, waiterPickingOpen = false;
     let moveModeActive = false, moveStep = 'source', moveSourceTable = '', moveTargetTable = '';
@@ -838,7 +837,7 @@
       }
       renderWaiter(); renderTables();
     }
-    function selectWaiterCategory(catId) { activeCatId = catId; waiterPickingOpen = true; renderWaiter(); }
+    function selectWaiterCategory(catId) { activeCatId = String(catId); waiterPickingOpen = true; renderWaiter(); }
 
     function renderWaiter() {
       waiterTitle.textContent = selectedTableName || 'İç Masa 1';
@@ -850,7 +849,7 @@
       const ws = document.getElementById('waiterWorkspace');
       const prodsCol = document.getElementById('waiterProdsCol');
       if (ws) ws.classList.toggle('picking', waiterPickingOpen);
-      if (prodsCol) prodsCol.classList.toggle('hidden', !waiterPickingOpen);
+      if (prodsCol) prodsCol.style.display = waiterPickingOpen ? 'flex' : 'none';
 
       if (!items.length && !draft.length) {
         waiterTicketBox.innerHTML = '<div class="waiter-empty">Bu masada adisyon yok</div>';
@@ -871,9 +870,12 @@
       document.getElementById('waiterSumDiscount').textContent = fmt(disc);
       document.getElementById('waiterSumRemaining').textContent = fmt(rem);
 
-      waiterCatsCol.innerHTML = menuData.map(c => `<button class="waiter-cat-btn ${waiterPickingOpen && c.id===activeCatId?'active':''}" onclick="selectWaiterCategory('${c.id}')"><span>${c.name}</span><span>›</span></button>`).join('');
-      const cat = menuData.find(c => c.id === activeCatId) || menuData[0];
-      waiterProdsCol.innerHTML = (cat?.items || []).map(i => `<button class="waiter-prod-btn" onclick="addDraftItem('${String(i.name).replace(/'/g,"\\'")}',${Number(i.price||0)})"><span>${i.name}</span><span>${fmt(i.price)}</span></button>`).join('');
+      waiterCatsCol.innerHTML = menuData.map(c => `<button class="waiter-cat-btn ${waiterPickingOpen && String(c.id)===String(activeCatId)?'active':''}" onclick="selectWaiterCategory('${String(c.id).replace(/'/g,"\\'")}')"><span>${c.name}</span><span>›</span></button>`).join('');
+      const cat = menuData.find(c => String(c.id) === String(activeCatId)) || menuData[0];
+      const catItems = Array.isArray(cat?.items) ? cat.items : [];
+      waiterProdsCol.innerHTML = catItems.length
+        ? catItems.map(i => `<button class="waiter-prod-btn" onclick="addDraftItem('${String(i.name).replace(/'/g,"\\'")}',${Number(i.price||0)})"><span>${i.name}</span><span>${fmt(i.price)}</span></button>`).join('')
+        : '<div class="waiter-empty">Bu kategoride ürün bulunamadı</div>';
     }
 
     function changeQuickItemQty(idx, delta) {
@@ -908,8 +910,8 @@
           <button class="quick-pay-btn card" onclick="payQuickOrder('Kredi Kartı')"><strong>Kart</strong><span>${fmt(netTotal)}</span></button>
           <button class="quick-pay-btn other" onclick="payQuickOrder('Diğer')"><strong>Diğer</strong><span>${fmt(netTotal)}</span></button>
         </div>`;
-      quickCatsCol.innerHTML = menuData.map(c => `<button class="waiter-cat-btn ${c.id===quickActiveCatId?'active':''}" onclick="quickActiveCatId='${c.id}';renderQuickOrder();"><span>${c.name}</span><span>›</span></button>`).join('');
-      const cat = menuData.find(c => c.id === quickActiveCatId) || menuData[0];
+      quickCatsCol.innerHTML = menuData.map(c => `<button class="waiter-cat-btn ${String(c.id)===String(quickActiveCatId)?'active':''}" onclick="quickActiveCatId='${String(c.id).replace(/'/g,"\\'")}';renderQuickOrder();"><span>${c.name}</span><span>›</span></button>`).join('');
+      const cat = menuData.find(c => String(c.id) === String(quickActiveCatId)) || menuData[0];
       quickProdsCol.innerHTML = (cat?.items || []).map(i => `<button class="waiter-prod-btn" onclick="addItemToLocation(QUICK_LOCATION,'${String(i.name).replace(/'/g,"\\'")}',${Number(i.price||0)}).then(renderQuickOrder)"><span>${i.name}</span><span>${fmt(i.price)}</span></button>`).join('');
     }
 
@@ -1005,7 +1007,7 @@
     }
     function resetTablesMgr() { venueTables = DEFAULT_TABLES.map(t => ({ ...t })); renderTablesMgr(); renderZones(); renderTables(); }
     function renderTablesMgr() { mgrTablesWrap.innerHTML = ZONE_PREFIXES.map(cfg => { const c = venueTables.filter(t => t.zone === cfg.zone).length; return `<div class="ticket-row"><div><strong>${cfg.zone}</strong><div style="font-size:12.5px;color:#6c757d;">Örnek: ${cfg.prefix}${cfg.startAt}</div></div><div class="form-row"><button class="btn" onclick="setZoneTableCount('${cfg.zone}', ${c - 1})">−</button><input type="number" min="0" max="100" value="${c}" style="width:72px;padding:6px 8px;text-align:center;border:1px solid var(--border);border-radius:2px;" onchange="setZoneTableCount('${cfg.zone}', this.value)" /><button class="btn" onclick="setZoneTableCount('${cfg.zone}', ${c + 1})">+</button></div></div>`; }).join(''); }
-    function forceLoadVenusMenu() { menuData = JSON.parse(JSON.stringify(VENUS_MENU)); activeCatId = quickActiveCatId = menuData[0].id; renderMenuMgr(); alert('Caferasyon varsayılan menüsü yüklendi.'); }
+    function forceLoadVenusMenu() { menuData = JSON.parse(JSON.stringify(VENUS_MENU)); activeCatId = quickActiveCatId = String(menuData[0].id); renderMenuMgr(); alert('Caferasyon varsayılan menüsü yüklendi.'); }
     function renderMenuMgr() { mgrMenuWrap.innerHTML = menuData.map(c=>`<div class="card" style="margin-bottom:8px;"><div>${c.name}</div><div style="font-size:13px;color:#4b5563;margin-top:4px;">${c.items.map(i=>`${i.name} (${fmt(i.price)})`).join(' • ')}</div></div>`).join(''); }
 
     window.applyCloudBootstrap = function(bootstrap) {
@@ -1016,8 +1018,18 @@
         if (!venueTables.some(t => t.name === selectedTableName)) selectedTableName = venueTables[0].name;
       }
       if (Array.isArray(bootstrap.categories) && bootstrap.categories.length && Array.isArray(bootstrap.items) && bootstrap.items.length) {
-        menuData = bootstrap.categories.map(c => ({ id: c.id, name: c.name, items: bootstrap.items.filter(i => i.category_id === c.id).map(i => ({ id: i.id, name: i.name, price: Number(i.price || 0) })) }));
-        activeCatId = menuData[0]?.id || activeCatId; quickActiveCatId = menuData[0]?.id || quickActiveCatId;
+        const mapped = bootstrap.categories.map(c => ({
+          id: String(c.id),
+          name: c.name,
+          items: bootstrap.items
+            .filter(i => String(i.category_id) === String(c.id))
+            .map(i => ({ id: String(i.id), name: i.name, price: Number(i.price || 0) }))
+        }));
+        if (mapped.some(c => c.items.length > 0)) {
+          menuData = mapped;
+          activeCatId = String(menuData[0]?.id || activeCatId);
+          quickActiveCatId = String(menuData[0]?.id || quickActiveCatId);
+        }
       }
       if (Array.isArray(bootstrap.orders)) {
         const prevById = new Map(orders.map(o => [String(o.id), o]));
