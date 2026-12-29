@@ -1178,9 +1178,13 @@
 
     async function runOp(op) {
       if (op.type === "mark_order_ready") {
-        const { error } = await sb.from("orders").update({ status: "hazir" }).eq("id", op.orderId);
-        if (error) throw error;
-      } else if (op.type === "record_payment") {
+        const { data: sessionData } = await sb.auth.getSession();
+if (sessionData?.session?.user) {
+  await boot(sessionData.session.user);
+} else {
+  toggleAuthModal(false);
+  setStatus("Yerel mod");
+}
         const { data, error } = await sb.rpc("record_order_payment", { p_order_id: op.orderId, p_method: op.method, p_amount: op.amount });
         if (error) throw error;
         return data;
