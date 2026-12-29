@@ -521,7 +521,100 @@
         <div class="card" style="padding:0;"><div id="staffWrap"></div></div>
       </section>
       <section id="view-devices" class="view"><div class="page-h1">Cihazlar</div><div id="devicesWrap" class="card" style="padding:0;"></div></section>
-      <section id="view-tables-mgr" class="view"><div class="section-toolbar"><div class="page-h1">Masalar</div><button class="btn warn" onclick="resetTablesMgr()">Varsayılan Masaları Yükle</button></div><div id="mgrTablesWrap" class="card" style="padding:0;"></div></section>
+      <!-- 1) Ayarlar -> Masalar bölümünü (#view-tables-mgr) bununla değiştir -->
+<section id="view-tables-mgr" class="view">
+  <div class="section-toolbar">
+    <div class="page-h1">Masalar</div>
+    <div class="form-row">
+      <button class="btn warn" onclick="resetTablesMgr()">Varsayılan Masaları Yükle</button>
+    </div>
+  </div>
+  <div id="mgrTablesWrap" class="card" style="padding:0;"></div>
+</section>
+
+<script>
+  // 2) Bölge bazlı masa sayısı ayarı
+  const ZONE_PREFIXES = [
+    { zone: 'İç masa', prefix: 'İç Masa ', defaultCount: 9 },
+    { zone: 'Balkon', prefix: 'Balkon ', defaultCount: 15, startAt: 10 },
+    { zone: 'Bowling', prefix: 'Bowling ', defaultCount: 6 },
+    { zone: 'Bilardo', prefix: 'Bilardo ', defaultCount: 4 },
+    { zone: 'Playstation', prefix: 'PS ', defaultCount: 4 },
+    { zone: 'Yemeksepeti', prefix: 'Yemeksepeti ', defaultCount: 1 }
+  ];
+
+  function setZoneTableCount(zone, nextCount) {
+    const cfg = ZONE_PREFIXES.find(z => z.zone === zone);
+    if (!cfg) return;
+    const count = Math.max(0, Math.min(100, Number(nextCount) || 0));
+    const startAt = cfg.startAt || 1;
+    const others = venueTables.filter(t => t.zone !== zone);
+    const rebuilt = Array.from({ length: count }, (_, i) => ({
+      name: `${cfg.prefix}${startAt + i}`,
+      zone
+    }));
+    venueTables = [...others, ...rebuilt];
+    saveJson('vb_tables', venueTables);
+    if (!venueTables.some(t => t.name === selectedTableName) && venueTables.length) {
+      selectedTableName = venueTables[0].name;
+    }
+    renderTablesMgr();
+    renderZones();
+    renderTables();
+  }
+
+  function renderTablesMgr() {
+    mgrTablesWrap.innerHTML = ZONE_PREFIXES.map(cfg => {
+      const currentCount = venueTables.filter(t => t.zone === cfg.zone).length;
+      return `
+        <div class="ticket-row">
+          <div>
+            <strong>${cfg.zone}</strong>
+            <div style="font-size:12.5px;color:#6c757d;">Örnek: ${cfg.prefix}${cfg.startAt || 1}</div>
+          </div>
+          <div class="form-row">
+            <button class="btn" onclick="setZoneTableCount('${cfg.zone}', ${currentCount - 1})">−</button>
+            <input type="number" min="0" max="100" value="${currentCount}"
+              style="width:72px;padding:6px 8px;text-align:center;border:1px solid var(--border);border-radius:2px;"
+              onchange="setZoneTableCount('${cfg.zone}', this.value)" />
+            <button class="btn" onclick="setZoneTableCount('${cfg.zone}', ${currentCount + 1})">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 3) Adisyonu Kapat: tam ödendiyse masayı kapat, yarım kaldıysa açık bırakıp Masalar'a dön
+  async function closeOrderWithoutPay() {
+    const o = getOpenOrder(selectedTableName);
+    if (o) {
+      recalcOrder(o);
+      const disc = round2(orderDiscounts[selectedTableName] || 0);
+      const rem = Math.max(0, round2(Number(o.total_amount || 0) - Number(o.paid_amount || 0) - disc));
+      const openItems = (o.order_items || []).filter(it => !it.is_cancelled);
+
+      if (rem <= 0 || openItems.length === 0) {
+        o.is_paid = true;
+        o.status = 'odendi';
+        if (window.krCloud?.enqueueOrRun && !String(o.id).startsWith('loc-')) {
+          await window.krCloud.enqueueOrRun({
+            type: 'record_payment',
+            orderId: o.id,
+            method: o.payment_method || 'Nakit',
+            amount: 0
+          });
+        }
+      } else {
+        // Hesap yarım kaldı: masa açık kalır, sadece ekrandan çıkılır
+        o.status = o.status === 'kapatildi' ? 'acik' : o.status;
+      }
+    }
+    padBuffer = '';
+    bulkSelectedMap[String(selectedTableName || '')] = {};
+    saveJson('vb_orders', orders);
+    showView('cashier-tables');
+  }
+</script>
       <section id="view-menu" class="view"><div class="section-toolbar"><div class="page-h1">Menü</div><div class="form-row"><button class="btn warn" onclick="forceLoadVenusMenu()">Venüs Menüsünü Yükle</button></div></div><div id="mgrMenuWrap"></div></section>
       <section id="view-digital-menu" class="view"><div class="page-h1">Dijital Menü</div><div class="card">QR/Dijital menü görünürlüğü <code>menu_items</code> kayıtlarıyla senkronlanır.</div></section>
       <section id="view-venue-info" class="view"><div class="page-h1">Restoran bilgileri</div><div class="card">İşletme: Venüs bowling • Tenant: <code>venus-bowling</code></div></section>
