@@ -138,6 +138,53 @@
     .waiter-cat-btn:hover, .waiter-prod-btn:hover { background: #869ca5; }
     .waiter-cat-btn.active { background: var(--cat-active); color: #fff; }
     .waiter-prod-btn span:last-child { font-variant-numeric: tabular-nums; }
+    .waiter-workspace.picking {
+  grid-template-columns: minmax(340px, 1.05fr) minmax(240px, 0.65fr) minmax(300px, 1fr);
+}
+.waiter-draft-bar {
+  padding: 7px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4b5563;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #f3f4f6;
+  border-bottom: 1px solid #d5d9de;
+}
+.waiter-draft-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 14px;
+  background: #ffc107;
+  color: #1f2937;
+  border-bottom: 1px solid #eab308;
+  font-size: 15px;
+}
+.waiter-draft-actions {
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+}
+.waiter-confirm-btn {
+  border: 0;
+  border-radius: 2px;
+  background: #43a867;
+  color: #fff;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.waiter-summary-footer {
+  background: #fff;
+  border: 1px solid #c9cfd4;
+  border-top: 0;
+  padding: 10px 14px;
+}
+.waiter-prods-col.hidden {
+  display: none;
+}
     .quick-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .quick-new-bar { padding: 6px 10px; font-size: 11px; font-weight: 600; color: #4b5563; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 1px solid #e5e7eb; background: #f9fafb; }
     .quick-item-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #ffc107; color: #1f2937; border-bottom: 1px solid #f0b400; font-size: 15px; }
@@ -328,25 +375,33 @@
         </div>
       </section>
 
-      <section id="view-waiter" class="view">
-        <div class="waiter-workspace">
-          <div class="waiter-ticket-col">
-            <div class="waiter-head">
-              <div id="waiterTitle" class="waiter-title">İç Masa 1</div>
-              <div class="form-row">
-                <button class="btn" onclick="showView('waiter-tables')">Masalar</button>
-                <div class="bulk-wrap" style="padding-top:0;">
-                  <span>Toplu</span>
-                  <label class="switch"><input id="waiterBulkSwitch" type="checkbox" onchange="setBulkMode(this.checked)" /><span class="slider"></span></label>
-                </div>
-              </div>
-            </div>
-            <div id="waiterTicketBox" class="waiter-ticket-box"><div class="waiter-empty">Bu masada adisyon yok</div></div>
+     <section id="view-waiter" class="view">
+  <div id="waiterWorkspace" class="waiter-workspace">
+    <div class="waiter-ticket-col">
+      <div class="waiter-head">
+        <div id="waiterTitle" class="waiter-title">İç Masa 1</div>
+        <div class="form-row">
+          <button class="btn" onclick="showView('waiter-tables')">Masalar</button>
+          <div class="bulk-wrap" style="padding-top:0;">
+            <span>Toplu</span>
+            <label class="switch"><input id="waiterBulkSwitch" type="checkbox" onchange="setBulkMode(this.checked)" /><span class="slider"></span></label>
           </div>
-          <div id="waiterCatsCol" class="waiter-cats-col"></div>
-          <div id="waiterProdsCol" class="waiter-prods-col"></div>
         </div>
-      </section>
+      </div>
+      <div id="waiterTicketBox" class="waiter-ticket-box">
+        <div class="waiter-empty">Bu masada adisyon yok</div>
+      </div>
+      <div class="waiter-summary-footer">
+        <div class="sum-line"><span>Toplam</span><span id="waiterSumTotal">0.00 TL</span></div>
+        <div class="sum-line"><span>Ödeme</span><span id="waiterSumPaid">0.00 TL</span></div>
+        <div class="sum-line"><span>İndirim</span><span id="waiterSumDiscount">0.00 TL</span></div>
+        <div class="sum-line remain"><span>Kalan</span><span id="waiterSumRemaining">0.00 TL</span></div>
+      </div>
+    </div>
+    <div id="waiterCatsCol" class="waiter-cats-col"></div>
+    <div id="waiterProdsCol" class="waiter-prods-col hidden"></div>
+  </div>
+</section>
 
       <section id="view-quick" class="view">
         <div class="waiter-workspace">
