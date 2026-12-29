@@ -883,6 +883,79 @@
 </div>
 
 <script type="module">
+  <script type="module">
+  function renderVenusBootstrap(bootstrap) {
+    if (!bootstrap) return;
+
+    // 1. Sayfada hazır bir render fonksiyonu varsa onu tetikle
+    const hookNames = ["renderAll", "renderTables", "renderMenu", "renderOrders", "refreshUI"];
+    let hooked = false;
+    for (const fnName of hookNames) {
+      if (typeof window[fnName] === "function") {
+        window[fnName](bootstrap);
+        hooked = true;
+      }
+    }
+
+    // 2. Bağlı değilse boş ekranı dolduran yedek görünüm oluştur
+    let panel = document.getElementById("vbLiveBridgePanel");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "vbLiveBridgePanel";
+      panel.style.cssText = "margin:16px;padding:16px;border:1px solid #cbd2d9;border-radius:12px;background:#fff;color:#1f2933;font-family:system-ui,sans-serif;";
+      document.body.prepend(panel);
+    }
+
+    const tablesHtml = (bootstrap.tables || [])
+      .map((t) => `<span style="display:inline-block;padding:6px 10px;margin:0 6px 6px 0;border-radius:8px;background:#f0f4f8;font-size:13px;">${t.name} (${t.zone})</span>`)
+      .join("");
+
+    const catsHtml = (bootstrap.categories || [])
+      .map((c) => {
+        const count = (bootstrap.items || []).filter((i) => i.category_id === c.id).length;
+        return `<li style="margin-bottom:4px;"><strong>${c.name}</strong>: ${count} ürün</li>`;
+      })
+      .join("");
+
+    panel.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h3 style="margin:0;">Venüs Bowling — Canlı Veri</h3>
+          <small style="color:#52606d;">Masa: ${(bootstrap.tables || []).length} · Kategori: ${(bootstrap.categories || []).length} · Ürün: ${(bootstrap.items || []).length} · Adisyon: ${(bootstrap.orders || []).length}</small>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="vbReloadBtn" type="button" style="padding:8px 12px;border:0;border-radius:8px;background:#0f766e;color:#fff;cursor:pointer;">Yenile</button>
+          <button id="vbSignOutBtn" type="button" style="padding:8px 12px;border:1px solid #cbd2d9;border-radius:8px;background:#fff;color:#1f2933;cursor:pointer;">Çıkış</button>
+        </div>
+      </div>
+      <div style="margin-top:12px;">${tablesHtml || "Masa bulunamadı."}</div>
+      <ul style="margin:12px 0 0;padding-left:18px;columns:2;max-width:680px;font-size:13px;">${catsHtml}</ul>
+      ${hooked ? "" : `<p style="margin:12px 0 0;font-size:12px;color:#52606d;">Not: Sayfanın kendi masa/menü fonksiyonu bulunamadı; veriler <code>window.krCloud.bootstrap</code> içinde hazır.</p>`}
+    `;
+
+    document.getElementById("vbReloadBtn")?.addEventListener("click", async () => {
+      const fresh = await window.krCloud.loadBootstrap();
+      window.krCloud.bootstrap = fresh;
+      renderVenusBootstrap(fresh);
+    });
+
+    document.getElementById("vbSignOutBtn")?.addEventListener("click", () => {
+      window.krCloud?.signOut?.();
+    });
+  }
+
+  window.addEventListener("kr:ready", (e) => renderVenusBootstrap(e.detail.bootstrap));
+  window.addEventListener("kr:orders-changed", async () => {
+    if (!window.krCloud) return;
+    const fresh = await window.krCloud.loadBootstrap();
+    window.krCloud.bootstrap = fresh;
+    renderVenusBootstrap(fresh);
+  });
+
+  if (window.krCloud?.bootstrap) {
+    renderVenusBootstrap(window.krCloud.bootstrap);
+  }
+</script>
   import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
   const SUPABASE_URL = "https://velpbddkpliwdspcxavp.supabase.co";
