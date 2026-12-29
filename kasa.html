@@ -136,8 +136,12 @@
     .waiter-empty { margin: auto; padding: 24px; font-size: 15px; color: #6b7280; text-align: center; }
     .waiter-draft-bar { padding: 7px 12px; font-size: 11.5px; font-weight: 600; color: #4b5563; letter-spacing: 0.04em; text-transform: uppercase; background: #f3f4f6; border-bottom: 1px solid #d5d9de; }
     .waiter-draft-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 14px; background: #ffc107; color: #1f2937; border-bottom: 1px solid #eab308; font-size: 15px; }
-    .waiter-draft-actions { padding: 12px; display: flex; gap: 8px; }
-    .waiter-confirm-btn { border: 0; border-radius: 2px; background: #43a867; color: #fff; padding: 9px 14px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .waiter-draft-actions { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .waiter-confirm-btn { border: 0; border-radius: 2px; background: #43a867; color: #fff; padding: 10px 14px; font-size: 14px; font-weight: 500; cursor: pointer; width: fit-content; }
+    .waiter-confirm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .waiter-feedback { font-size: 13px; padding: 8px 12px; border-radius: 2px; }
+    .waiter-feedback.err { background: #fad7d5; color: #9b1c1c; }
+    .waiter-feedback.ok { background: #d4f1e0; color: #1b6e3f; }
     .waiter-summary-footer { background: #fff; border: 1px solid #c9cfd4; border-top: 0; padding: 10px 14px; }
     .waiter-cats-col, .waiter-prods-col { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 4px; }
     .waiter-cat-btn, .waiter-prod-btn { width: 100%; border: 0; border-radius: 1px; background: var(--cat-bg); color: #1f2937; padding: 17px 16px; font-size: 14.5px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
@@ -561,7 +565,7 @@
     let selectedTableName = 'İç Masa 5', tableMode = 'cashier', activeZone = 'Tümü';
     let activeCatId = String(menuData[0].id), quickActiveCatId = String(menuData[0].id), padBuffer = '', isPaying = false;
     let bulkModeEnabled = false, bulkSelectedMap = {};
-    let pendingWaiterItems = {}, waiterPickingOpen = false;
+    let pendingWaiterItems = {}, waiterPickingOpen = false, isConfirmingDraft = false, waiterFeedback = null;
     let moveModeActive = false, moveStep = 'source', moveSourceTable = '', moveTargetTable = '';
     let openRowMenuIdx = null, ordersSoundEnabled = true, ordersFilterReady = false;
     let orderNotes = {}, orderDiscounts = {}, quickDiscount = 0;
@@ -711,7 +715,7 @@
         if (tableName === moveSourceTable) { moveSourceTable = ''; moveStep = 'source'; renderMoveBar(); return; }
         moveTargetTable = tableName; renderMoveBar(); return;
       }
-      selectedTableName = tableName; padBuffer = ''; waiterPickingOpen = false;
+      selectedTableName = tableName; padBuffer = ''; waiterPickingOpen = false; waiterFeedback = null;
       showView(tableMode === 'waiter' ? 'waiter' : 'cashier');
     }
     async function executeMoveMode() {
@@ -799,23 +803,44 @@
       numpadDisplay.textContent = padBuffer ? fmt(Number(padBuffer)) : fmt(bulkModeEnabled ? bulkSelectedAmt : 0);
     }
 
-    async function addItemToLocation(locationName, name, price) {
+    async function addItemToLocation(locationName, name, price, qty = 1) {
+      const safeQty = Math.max(1, Number(qty || 1));
       let o = getOpenOrder(locationName);
       const tableId = cloudTableMap.get(locationName) || null;
       if (!o) {
         o = { id: 'loc-' + Date.now(), table_id: tableId, location_label: locationName, status: 'bekliyor', is_paid: false, paid_amount: 0, manual_paid_amount: 0, db_paid_amount: 0, db_total_amount: 0, created_at: new Date().toISOString(), order_items: [], paid_items: [], total_amount: 0 };
         orders.unshift(o);
       }
-      const localItem = { id: 'it-' + Date.now(), product_name: name, qty: 1, unit_price: price };
-      o.order_items.push(localItem); recalcOrder(o);
+      const existing = o.order_items.find(it => !it.is_cancelled && !it.is_comp && it.product_name === name && Number(it.unit_price) === Number(price));
+      const localItem = existing || { id: 'it-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), product_name: name, qty: 0, unit_price: price };
+      if (!existing) o.order_items.push(localItem);
+      localItem.qty = Number(localItem.qty || 0) + safeQty;
+      recalcOrder(o);
+
       if (window.krCloud?.enqueueOrRun) {
-        const res = await window.krCloud.enqueueOrRun({ type: 'add_item', orderId: String(o.id).startsWith('loc-') ? null : o.id, tableId, locationLabel: locationName, itemName: name, qty: 1, unitPrice: price, totalAmount: o.total_amount });
-        if (res?.data?.orderId) { o.id = res.data.orderId; if (res.data.itemId) localItem.id = res.data.itemId; }
+        if (!window.krCloud.user) {
+          throw new Error('Bulut oturumu açık değil; giriş yaptıktan sonra tekrar deneyin.');
+        }
+        const res = await window.krCloud.enqueueOrRun({
+          type: 'add_item',
+          orderId: String(o.id).startsWith('loc-') ? null : o.id,
+          tableId,
+          locationLabel: locationName,
+          itemName: name,
+          qty: safeQty,
+          unitPrice: price,
+          totalAmount: o.total_amount
+        });
+        if (res?.data?.orderId) {
+          o.id = res.data.orderId;
+          if (res.data.itemId) localItem.id = res.data.itemId;
+        }
       }
     }
 
     function getWaiterDraft(tableName = selectedTableName) { const k = String(tableName || ''); if (!pendingWaiterItems[k]) pendingWaiterItems[k] = []; return pendingWaiterItems[k]; }
     function addDraftItem(name, price) {
+      waiterFeedback = null;
       const draft = getWaiterDraft(selectedTableName);
       const existing = draft.find(x => x.product_name === name && Number(x.unit_price) === Number(price));
       if (existing) existing.qty = Number(existing.qty || 1) + 1;
@@ -829,13 +854,40 @@
       renderWaiter();
     }
     async function confirmWaiterDraft() {
-      const draft = getWaiterDraft(selectedTableName); if (!draft.length) return;
+      if (isConfirmingDraft) return;
+      const key = String(selectedTableName || '');
+      const draft = getWaiterDraft(key);
+      if (!draft.length) return;
+      isConfirmingDraft = true;
+      waiterFeedback = null;
+      renderWaiter();
+
       const snapshot = draft.map(x => ({ ...x }));
-      pendingWaiterItems[String(selectedTableName || '')] = [];
+      const failed = [];
+      let anySaved = false;
+
       for (const item of snapshot) {
-        for (let i = 0; i < Number(item.qty || 1); i++) await addItemToLocation(selectedTableName, item.product_name, item.unit_price);
+        const qty = Math.max(1, Number(item.qty || 1));
+        try {
+          await addItemToLocation(selectedTableName, item.product_name, item.unit_price, qty);
+          anySaved = true;
+        } catch (err) {
+          failed.push({ ...item, error: err?.message || 'Kayıt hatası' });
+        }
       }
-      renderWaiter(); renderTables();
+
+      pendingWaiterItems[key] = failed;
+      isConfirmingDraft = false;
+
+      if (!failed.length) {
+        waiterFeedback = { type: 'ok', text: 'Sipariş masaya işlendi.' };
+        if (window.krCloud?.user) await refreshFromCloud();
+      } else {
+        waiterFeedback = { type: 'err', text: `Bazı ürünler işlenemedi: ${failed[0].error}` };
+      }
+      renderWaiter();
+      renderTables();
+      renderOrders();
     }
     function selectWaiterCategory(catId) { activeCatId = String(catId); waiterPickingOpen = true; renderWaiter(); }
 
@@ -851,16 +903,23 @@
       if (ws) ws.classList.toggle('picking', waiterPickingOpen);
       if (prodsCol) prodsCol.style.display = waiterPickingOpen ? 'flex' : 'none';
 
+      const feedbackHtml = waiterFeedback
+        ? `<div class="waiter-feedback ${waiterFeedback.type}">${waiterFeedback.text}</div>`
+        : '';
+
       if (!items.length && !draft.length) {
-        waiterTicketBox.innerHTML = '<div class="waiter-empty">Bu masada adisyon yok</div>';
+        waiterTicketBox.innerHTML = `${feedbackHtml}<div class="waiter-empty">Bu masada adisyon yok</div>`;
       } else {
         const draftHtml = draft.length ? `
           <div class="waiter-draft-bar">YENİ SİPARİŞLER</div>
           ${draft.map((it, idx) => `<div class="waiter-draft-row"><span>${it.product_name} <strong>x${Number(it.qty || 1)}</strong></span><span class="quick-item-actions"><button class="quick-qty-btn plus" onclick="changeDraftQty(${idx}, 1)">+</button><button class="quick-qty-btn minus" onclick="changeDraftQty(${idx}, -1)">−</button></span></div>`).join('')}
-          <div class="waiter-draft-actions"><button class="waiter-confirm-btn" onclick="confirmWaiterDraft()">✓ Onayla ${fmt(draftSum)}</button></div>
+          <div class="waiter-draft-actions">
+            <button type="button" class="waiter-confirm-btn" ${isConfirmingDraft ? 'disabled' : ''} onclick="confirmWaiterDraft()">${isConfirmingDraft ? 'Kaydediliyor...' : `✓ Onayla ${fmt(draftSum)}`}</button>
+          </div>
         ` : '';
+        const confirmedTitle = items.length ? '<div class="waiter-draft-bar">MASADAKİ ADİSYON</div>' : '';
         const confirmedHtml = items.map(it => `<div class="ticket-row"><span>${Number(it.qty||1)>1?`${it.qty}x `:''}${it.product_name}</span><span>${fmt(calcItemLineTotal(it))}</span></div>`).join('');
-        waiterTicketBox.innerHTML = draftHtml + confirmedHtml;
+        waiterTicketBox.innerHTML = feedbackHtml + draftHtml + confirmedTitle + confirmedHtml;
       }
 
       const total = round2(o?.total_amount || 0); const paid = round2(o?.paid_amount || 0); const disc = round2(orderDiscounts[selectedTableName] || 0);
@@ -1132,7 +1191,7 @@
       }
     }
     async function enqueueOrRun(op) {
-      if (!window.krCloud?.user) { setStatus("Bulut girişi gerekli"); toggleAuthModal(true); return { queued: false }; }
+      if (!window.krCloud?.user) { setStatus("Bulut girişi gerekli"); toggleAuthModal(true); throw new Error("Bulut girişi gerekli"); }
       try { const data = await runOp(op); return { queued: false, data }; } catch (err) { setStatus("Bulut hatası"); throw err; }
     }
     async function loadBootstrap() {
