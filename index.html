@@ -379,10 +379,10 @@
         <select id="admin-cat-select"></select>
         <input type="text" id="admin-p-name" placeholder="Ürün Adı">
         <div style="display:flex; gap:6px;">
-            <input type="text" inputmode="decimal" id="admin-p-price" placeholder="Fiyat (TL - Örn: 320 veya 150,50)" style="margin:6px 0;">
+            <input type="text" inputmode="decimal" id="admin-p-price" placeholder="Fiyat (TL - Örn: 430 veya 185,50)" style="margin:6px 0;">
             <input type="text" inputmode="decimal" id="admin-p-old-price" placeholder="Eski Fiyat (Opsiyonel)" style="margin:6px 0;">
         </div>
-        <input type="text" id="admin-p-badge" placeholder="Etiket (Opsiyonel - Örn: Çok Satan, Yeni)">
+        <input type="text" id="admin-p-badge" placeholder="Etiket (Opsiyonel - Örn: Popüler, Yeni)">
         <input type="text" id="admin-p-desc" placeholder="Açıklama / İçerik">
         <input type="text" id="admin-p-img" placeholder="Görsel Linki veya Dosya Adı">
         <div style="display:flex; gap:6px;">
@@ -404,15 +404,45 @@
 </div>
 
 <script>
+(function () {
+    const LOCAL_SRC = 'images.js';
+    const RAW_FALLBACK = 'https://raw.githubusercontent.com/ermanisik-dotcom/venus-bowling/main/images.js';
+
+    function loadScript(src, onFail) {
+        const s = document.createElement('script');
+        s.src = src + (src.includes('?') ? '&' : '?') + 'v=' + Date.now();
+        s.async = false;
+        s.onload = function () {
+            if (typeof applyExternalImages === 'function' && typeof initUI === 'function') {
+                applyExternalImages();
+                initUI();
+            }
+        };
+        s.onerror = function () {
+            if (typeof onFail === 'function') onFail();
+        };
+        document.head.appendChild(s);
+    }
+
+    window.MENU_IMAGES = window.MENU_IMAGES || {};
+    loadScript(LOCAL_SRC, function () {
+        loadScript(RAW_FALLBACK, function () {
+            window.MENU_IMAGES = window.MENU_IMAGES || {};
+        });
+    });
+})();
+</script>
+
+<script>
     const TENANT_CONFIG = {
         slug: 'venus-bowling',
         brandName: 'VENÜS BOWLING',
         subtitle: 'Bowling · PlayStation · Bilardo · Cafe',
-        whatsappPhone: '905000000000', // Kendi WhatsApp numaranızı yazın
+        whatsappPhone: '+905079819220',
         plan: 'pro-annual'
     };
 
-    const STORAGE_KEY = `menu_v1_${TENANT_CONFIG.slug}`;
+    const STORAGE_KEY = `menu_v2_${TENANT_CONFIG.slug}`;
     const META_KEY = `menu_meta_v1_${TENANT_CONFIG.slug}`;
     const PROFILE_KEY = `profile_v1_${TENANT_CONFIG.slug}`;
     const LOGO_STORAGE_KEY = `logo_v1_${TENANT_CONFIG.slug}`;
@@ -422,14 +452,13 @@
     const DEFAULT_LOGO_URL = 'logo.png';
     const HARDCODED_PIN_HASH = '';
 
-    // Bulut senkronizasyonu için kendi JSONBin bilgilerinizi girebilirsiniz
     const JSONBIN_ID = '';
     const JSONBIN_API_KEY = '';
 
     const PAYMENT_METHODS = ['Kredi Kartı', 'Nakit', 'Sodexo', 'Ticket', 'Setcard'];
 
     const ADDON_KEYS = [
-        'vb_aperatif:Cips (300 gr)',
+        'vb_aperatif:Patates Kızartması (300 gr.)',
         'vb_aperatif:Sigara Böreği (8 adet)',
         'vb_sicak:Bardak Çay',
         'vb_soguk:Pınar Su'
@@ -546,20 +575,45 @@
 
     const DEFAULT_MENU = {
         categories: [
+            { id: "vb_menuler", name: "Menüler" },
+            { id: "vb_burger", name: "Burgerler" },
+            { id: "vb_makarna", name: "Makarnalar & Mantılar" },
             { id: "vb_penne", name: "Penneler" },
             { id: "vb_tavuk", name: "Tavuk Menü" },
             { id: "vb_aperatif", name: "Aperatifler" },
             { id: "vb_izgara", name: "Izgaralar" },
             { id: "vb_salata", name: "Salatalar" },
+            { id: "vb_tatli", name: "Tatlılar & Waffle" },
             { id: "vb_soguk", name: "Soğuk İçecekler" },
             { id: "vb_bubble", name: "Bubble Tea" },
             { id: "vb_frozen", name: "Frozen" },
             { id: "vb_frappe", name: "Frappe" },
             { id: "vb_milkshake", name: "Milkshake" },
-            { id: "vb_sicak", name: "Sıcak İçecekler" },
-            { id: "vb_tatli", name: "Waffle - Fondü" }
+            { id: "vb_sicak", name: "Sıcak İçecekler" }
         ],
         products: {
+            vb_menuler: [
+                {n: "Hamburger Menü", p: 430, oldP: 0, badge: "Popüler", d: "Hamburger (Ev yapımı köfte) + Patates Kızartması + Kutu İçecek", i: "", available: true},
+                {n: "Tire Tost Menü", p: 320, oldP: 0, badge: "", d: "Meşhur Tire Tostu (Tüm tost çeşitlerimizde Ege sucukları kullanılmaktadır)", i: "", available: true},
+                {n: "Barbekü Soslu Tavuk Menü", p: 430, oldP: 0, badge: "", d: "Barbekü Soslu Tavuk + Mevsim Salata + Makarna + Kutu İçecek", i: "", available: true},
+                {n: "Tavuk Sote Menü", p: 430, oldP: 0, badge: "", d: "Tavuk Sote + Makarna + Mevsim Salata + Kutu İçecek", i: "", available: true},
+                {n: "Köri Soslu Tavuk Menü", p: 430, oldP: 0, badge: "Popüler", d: "Köri Soslu Tavuk + Mevsim Salata + Makarna + Kutu İçecek", i: "", available: true},
+                {n: "Çıtır Tavuk Menü", p: 430, oldP: 0, badge: "", d: "Çıtır Tavuk + Makarna + Mevsim Salata + Kutu İçecek", i: "", available: true},
+                {n: "Kekik Soslu Tavuk Menü", p: 430, oldP: 0, badge: "", d: "Kekik Soslu Tavuk + Makarna + Mevsim Salata + Kutu İçecek", i: "", available: true},
+                {n: "2'li Chicken Burger Menü", p: 700, oldP: 0, badge: "", d: "2 Adet Chicken Burger + 2'li Patates Kızartması + 2 Adet Kutu İçecek", i: "", available: true},
+                {n: "Chicken Burger Menü", p: 370, oldP: 0, badge: "Popüler", d: "Çıtır Tavuk Burger + Patates Kızartması + Kutu İçecek", i: "", available: true},
+                {n: "2'li Burger Menü", p: 820, oldP: 0, badge: "", d: "2 Adet Burger + 2 Adet Patates Kızartması + 2 Adet Kutu İçecek", i: "", available: true}
+            ],
+            vb_burger: [
+                {n: "Hamburger", p: 250, oldP: 0, badge: "", d: "Ev yapımı burger köftesi, közlenmiş domates, közlenmiş soğan, marul", i: "", available: true},
+                {n: "Chicken Burger", p: 240, oldP: 0, badge: "Popüler", d: "Çıtır tavuk, közlenmiş domates, közlenmiş soğan, marul", i: "", available: true}
+            ],
+            vb_makarna: [
+                {n: "Mantı", p: 320, oldP: 0, badge: "", d: "Süzme yoğurt, sos ile", i: "", available: true},
+                {n: "Köri Soslu Penne", p: 290, oldP: 0, badge: "", d: "Barilla penne, köri, kaşar, venüs özel sos ve krema", i: "", available: true},
+                {n: "Sebzeli Penne", p: 325, oldP: 0, badge: "", d: "Yeşil biber, kırmızıbiber, mantar, Venüs özel sos, krema", i: "", available: true},
+                {n: "Tavuklu Penne", p: 360, oldP: 0, badge: "Popüler", d: "Tavuk fleto, mantar, yeşil biber, kapya biber, kaşar, venüs özel sosu, krema", i: "", available: true}
+            ],
             vb_penne: [
                 {n: "Tavuklu Penne", p: 290, oldP: 0, badge: "", d: "175 gr Tavuk + 200 gr Makarna", i: "", available: true},
                 {n: "Tavuklu Sebzeli", p: 320, oldP: 0, badge: "", d: "175 gr Tavuk + 200 gr Makarna + Bardak Kola", i: "", available: true},
@@ -575,30 +629,41 @@
                 {n: "Tavuk Sote", p: 320, oldP: 0, badge: "", d: "225 gr Tavuk + 150 gr Makarna + Salata", i: "", available: true}
             ],
             vb_aperatif: [
+                {n: "Çıtır Tavuk", p: 340, oldP: 0, badge: "", d: "Patates kızartması ile", i: "", available: true},
+                {n: "Patates Kızartması (300 gr.)", p: 185, oldP: 0, badge: "", d: "Parmak dilim", i: "", available: true},
                 {n: "Hamburger Menü", p: 400, oldP: 0, badge: "Menü", d: "100 gr ev yapımı köfte + 200 gr patates cips + bardak kola", i: "", available: true},
                 {n: "Cheeseburger Menü", p: 410, oldP: 0, badge: "Menü", d: "100 gr ev yapımı köfte + 200 gr patates cips + bardak kola + kaşar peyniri", i: "", available: true},
                 {n: "Acılı Venüs Burger", p: 430, oldP: 0, badge: "Özel", d: "100 gr ev yapımı köfte + 200 gr patates cips + bardak kola + acılı venüs sos", i: "", available: true},
-                {n: "Tire Tost Menü", p: 300, oldP: 0, badge: "", d: "Tost + patates cips + ayran", i: "", available: true},
-                {n: "Karışık Tost Menü", p: 330, oldP: 0, badge: "", d: "Kaşarlı sucuklu tost + patates cips + ayran", i: "", available: true},
-                {n: "Çıtır Tavuk", p: 320, oldP: 0, badge: "", d: "200 gr çıtır tavuk + 200 gr patates cips + bardak kola", i: "", available: true},
-                {n: "Tire Tostu", p: 180, oldP: 0, badge: "", d: "", i: "", available: true},
-                {n: "Kaşarlı Sucuklu Tire Tostu", p: 220, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Tire Tostu", p: 180, oldP: 0, badge: "", d: "Ege sucukları ile hazırlanır", i: "", available: true},
+                {n: "Kaşarlı Sucuklu Tire Tostu", p: 220, oldP: 0, badge: "", d: "Ege sucukları ile hazırlanır", i: "", available: true},
                 {n: "Menemen", p: 200, oldP: 0, badge: "", d: "", i: "", available: true},
                 {n: "Sucuklu Yumurta", p: 190, oldP: 0, badge: "", d: "", i: "", available: true},
-                {n: "Cips (300 gr)", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
-                {n: "Mantı", p: 300, oldP: 0, badge: "", d: "250 gr mantı + 150 gr kese yoğurdu", i: "", available: true},
                 {n: "Sigara Böreği (8 adet)", p: 150, oldP: 0, badge: "", d: "", i: "", available: true}
             ],
             vb_izgara: [
+                {n: "Izgara Köfte", p: 450, oldP: 0, badge: "", d: "Patates kızartması, salata ile", i: "", available: true},
                 {n: "Sac Kavurma", p: 500, oldP: 0, badge: "", d: "200 gr kuzu et + 200 gr patates cips + sebze", i: "", available: true},
-                {n: "Izgara Köfte", p: 480, oldP: 0, badge: "", d: "200 gr ev yapımı köfte + 200 gr patates cips + közlenmiş biber + domates + salata", i: "", available: true},
                 {n: "Tire Şiş Köfte", p: 450, oldP: 0, badge: "Yöresel", d: "", i: "", available: true}
             ],
             vb_salata: [
-                {n: "Akdeniz Salata", p: 240, oldP: 0, badge: "", d: "", i: "", available: true},
-                {n: "Ton Balıklı Salata", p: 300, oldP: 0, badge: "", d: "", i: "", available: true},
-                {n: "Tavuklu Salata", p: 300, oldP: 0, badge: "", d: "", i: "", available: true},
-                {n: "Kızarmış Hellim Peynirli Salata", p: 280, oldP: 0, badge: "", d: "", i: "", available: true}
+                {n: "Akdeniz Salata", p: 220, oldP: 0, badge: "", d: "Marul, maydanoz, roka, domates, salatalık, havuç, karalahana, limon", i: "", available: true},
+                {n: "Tavuklu Salata", p: 290, oldP: 0, badge: "", d: "Çıtır tavuk fileto, marul, maydanoz, roka, domates, salatalık, havuç, karalahana", i: "", available: true},
+                {n: "Kızarmış Hellim Peynirli Salata", p: 300, oldP: 0, badge: "", d: "Hellim peynir, marul, maydanoz, roka, domates, salatalık, havuç, karalahana", i: "", available: true},
+                {n: "Ton Balıklı Salata", p: 300, oldP: 0, badge: "", d: "Ton balığı, marul, maydanoz, roka, domates, salatalık, havuç, karalahana", i: "", available: true}
+            ],
+            vb_tatli: [
+                {n: "Devil's Food Cake", p: 200, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Latte Mono Pasta", p: 200, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Limonlu Cheesecake", p: 200, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Karaorman Pasta", p: 200, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Çikolatalı Profiterollü Pasta", p: 200, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Mozaik Pasta", p: 180, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Tiramisu", p: 180, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Kırmızı Pasta", p: 200, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Frambuazlı Cheesecake", p: 200, oldP: 0, badge: "", d: "Dilim", i: "", available: true},
+                {n: "Fıstık Rüyası", p: 210, oldP: 0, badge: "", d: "Dilim olarak servis edilir.", i: "", available: true},
+                {n: "Venüs Waffle", p: 280, oldP: 0, badge: "Özel", d: "Çilek + Muz + Kivi", i: "", available: true},
+                {n: "Venüs Fondü", p: 280, oldP: 0, badge: "", d: "Çilek + Muz", i: "", available: true}
             ],
             vb_soguk: [
                 {n: "Pınar Su", p: 25, oldP: 0, badge: "", d: "", i: "", available: true},
@@ -678,10 +743,6 @@
                 {n: "Mocha", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
                 {n: "Ice Mocha", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
                 {n: "Karamel Mocha", p: 130, oldP: 0, badge: "", d: "", i: "", available: true}
-            ],
-            vb_tatli: [
-                {n: "Venüs Waffle", p: 280, oldP: 0, badge: "Özel", d: "Çilek + Muz + Kivi (Fiyatı yönetici panelinden doğrulayabilirsiniz)", i: "", available: true},
-                {n: "Venüs Fondü", p: 280, oldP: 0, badge: "", d: "Çilek + Muz", i: "", available: true}
             ]
         }
     };
@@ -696,6 +757,30 @@
             if (!Array.isArray(parsed.categories) || !parsed.products) return cloneDefault();
             return parsed;
         } catch { return cloneDefault(); }
+    }
+
+    function applyExternalImages() {
+        const map = window.MENU_IMAGES || {};
+        const normalizedMap = {};
+        Object.keys(map).forEach(k => {
+            const val = map[k];
+            if (typeof val === 'string' && val.trim() !== '') {
+                normalizedMap[normalizeTR(k)] = val.trim();
+            }
+        });
+        Object.keys(menuData.products || {}).forEach(catId => {
+            (menuData.products[catId] || []).forEach(item => {
+                if (!item) return;
+                if (item.iManual === true && typeof item.i === 'string' && item.i.trim() !== '') return;
+                const exactKey = `${catId}:${item.n}`;
+                const rawVal = map[exactKey] || map[item.n];
+                const matched =
+                    (typeof rawVal === 'string' && rawVal.trim() !== '' ? rawVal.trim() : '') ||
+                    normalizedMap[normalizeTR(exactKey)] ||
+                    normalizedMap[normalizeTR(item.n)];
+                if (matched) item.i = matched;
+            });
+        });
     }
 
     function isCloudConfigured() {
@@ -743,6 +828,7 @@
             const data = await res.json();
             if (data && data.record && typeof data.record === 'object') {
                 const applied = applyCloudRecord(data.record);
+                applyExternalImages();
                 initUI();
                 if (ind) ind.textContent = applied ? 'Bulut: Güncel' : 'Bulut: Yerel Yeni';
             }
@@ -781,6 +867,7 @@
     }
 
     let menuData = loadMenu();
+    applyExternalImages();
     let cart = [], tempItem = null, searchQuery = '', orderMode = 'masa', paymentMethod = 'Kredi Kartı', qrLockedLocation = '', gpsLink = '', logoClickCount = 0, logoClickTimer = null;
 
     function escapeHtml(str = '') { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -916,6 +1003,7 @@
     }
 
     function initUI() {
+        applyExternalImages();
         const nav = document.getElementById('main-nav'), container = document.getElementById('main-container');
         const adminSelect = document.getElementById('admin-cat-select'), filterSelect = document.getElementById('admin-filter-cat');
         const prevFilter = filterSelect?.value || 'all';
@@ -1189,7 +1277,7 @@
 
         const isEditing = Boolean(editCat && editIdxRaw !== '' && Number.isInteger(Number(editIdxRaw)) && Number(editIdxRaw) >= 0);
         const prevItem = isEditing ? menuData.products[editCat]?.[Number(editIdxRaw)] : null;
-        const obj = { n, p, oldP, badge, d, i, available: prevItem ? prevItem.available !== false : true };
+        const obj = { n, p, oldP, badge, d, i, iManual: Boolean(i), available: prevItem ? prevItem.available !== false : true };
 
         if (isEditing && prevItem) {
             const oldArr = menuData.products[editCat] || [];
@@ -1272,6 +1360,7 @@
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(META_KEY);
         menuData = cloneDefault();
+        applyExternalImages();
         saveMenuToStorage(false);
         renderAdminCatList();
         renderAdminProductList();
