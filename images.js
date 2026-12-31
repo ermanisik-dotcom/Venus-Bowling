@@ -1,26 +1,25 @@
 window.MENU_IMAGES = {
-    "vb_burger:Hamburger": "img/hamburger.jpg",
-    "vb_burger:Chicken Burger": "img/chicken-burger.jpg",
-    "vb_menuler:Hamburger Menü": "img/hamburger-menu.jpg",
-    "vb_menuler:Tire Tost Menü": "img/tire-tost-menu.jpg",
-    "vb_menuler:Çıtır Tavuk Menü": "img/citir-tavuk-menu.jpg",
-    "vb_makarna:Mantı": "img/manti.jpg",
-    "vb_makarna:Köri Soslu Penne": "img/kori-penne.jpg",
-    "vb_makarna:Sebzeli Penne": "img/sebzeli-penne.jpg",
-    "vb_makarna:Tavuklu Penne": "img/tavuklu-penne.jpg",
-    "vb_izgara:Izgara Köfte": "img/izgara-kofte.jpg",
-    "vb_salata:Akdeniz Salata": "img/akdeniz-salata.jpg",
-    "vb_salata:Tavuklu Salata": "img/tavuklu-salata.jpg",
-    "vb_salata:Kızarmış Hellim Peynirli Salata": "img/hellim-salata.jpg",
-    "vb_salata:Ton Balıklı Salata": "img/ton-balikli-salata.jpg",
-    "vb_tatli:Devil's Food Cake": "img/devils-food-cake.jpg",
-    "vb_tatli:Latte Mono Pasta": "img/latte-mono-pasta.jpg",
-    "vb_tatli:Limonlu Cheesecake": "img/limonlu-cheesecake.jpg",
-    "vb_tatli:Karaorman Pasta": "img/karaorman-pasta.jpg",
-    "vb_tatli:Çikolatalı Profiterollü Pasta": "img/profiterollu-pasta.jpg",
-    "vb_tatli:Mozaik Pasta": "img/mozaik-pasta.jpg",
-    "vb_tatli:Tiramisu": "img/tiramisu.jpg",
-    "vb_tatli:Kırmızı Pasta": "img/kirmizi-pasta.jpg",
-    "vb_tatli:Frambuazlı Cheesecake": "img/frambuazli-cheesecake.jpg",
-    "vb_tatli:Fıstık Rüyası": "img/fistik-ruyasi.jpg"
+    // Menüler
+    "vb_menuler:2'li Chicken Burger Menü": "2 li chicken burger menü.JPG", //[span_1](start_span)[span_1](end_span)
+    "vb_menuler:Çıtır Tavuk Menü": "Çıtır tavuklu menü.JPG", //[span_2](start_span)[span_2](end_span)
+    "vb_menuler:Hamburger Menü": "Hamburger menü.JPG", //[span_3](start_span)[span_3](end_span)
+    "vb_menuler:Köri Soslu Tavuk Menü": "Köri soslu tavuk menü.JPG", //[span_4](start_span)[span_4](end_span)
+    "vb_menuler:Tire Tost Menü": "Tost menü .PNG", //[span_5](start_span)[span_5](end_span)
+
+    // Makarnalar & Mantılar
+    "vb_makarna:Mantı": "Mantı.PNG", //[span_6](start_span)[span_6](end_span)
+    "vb_makarna:Tavuklu Penne": "Tavuklu Penne.JPG", //[span_7](start_span)[span_7](end_span)
+
+    // Aperatifler
+    "vb_aperatif:Çıtır Tavuk": "Çıtır tavuk.PNG", //[span_8](start_span)[span_8](end_span)
+    "vb_aperatif:Cips (300 gr)": "Cips.jpg", //[span_9](start_span)[span_9](end_span)
+    "vb_aperatif:Patates Kızartması (300 gr.)": "Cips.jpg", //[span_10](start_span)[span_10](end_span)
+    "vb_aperatif:Tire Tostu": "Tire Tostu.PNG", //[span_11](start_span)[span_11](end_span)
+
+    // Izgaralar
+    "vb_izgara:Izgara Köfte": "Izgara köfte .PNG", //[span_12](start_span)[span_12](end_span)
+
+    // Salatalar
+    "vb_salata:Tavuklu Salata": "Çıtır tavuklu salata .PNG", //[span_13](start_span)[span_13](end_span)
+    "vb_salata:Ton Balıklı Salata": "Ton balıklı salata.PNG" //[span_14](start_span)[span_14](end_span)
 };
