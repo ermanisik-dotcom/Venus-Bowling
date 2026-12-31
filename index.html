@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Özsüt - QR Menü</title>
+    <title>Venüs Bowling - QR Menü</title>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #6d2c5a; --accent: #c81e53; --bg: #f8f9fa; --text: #1a1a1a; --gray: #707070; }
+        :root { --primary: #4a235a; --accent: #c81e53; --bg: #f8f9fa; --text: #1a1a1a; --gray: #707070; }
         * { box-sizing: border-box; font-family: 'Open Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 120px; }
 
@@ -16,31 +16,31 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
         .hero-cover {
-            width: 100%; height: 170px; background-color: #d8d8d8;
+            width: 100%; height: 170px; background-color: #2c1e3b;
             background-image: url('Cover.PNG'); background-size: cover; background-position: center;
         }
         .hero-logo-card {
-    width: 112px; height: 112px; margin: -56px auto 10px;
-    background: #ffffff; border-radius: 22px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); border: 1px solid #f2f2f2;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 2px; cursor: pointer; user-select: none; position: relative; z-index: 2;
-    overflow: hidden;
-}
-.hero-logo-card img {
-    width: 100%; height: 100%; object-fit: cover; display: none;
-    transform: scale(1.18);
-    background: #ffffff;
-}
+            width: 112px; height: 112px; margin: -56px auto 10px;
+            background: #ffffff; border-radius: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); border: 1px solid #f2f2f2;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 4px; cursor: pointer; user-select: none; position: relative; z-index: 2;
+            overflow: hidden;
+        }
+        .hero-logo-card img {
+            width: 100%; height: 100%; object-fit: cover; display: none;
+            transform: scale(1.12);
+            background: #ffffff;
+        }
         .hero-logo-card img.visible { display: block; }
-        .hero-logo-fallback { font-family: Georgia, serif; color: #111; line-height: 1; text-align: center; }
-        .hero-logo-fallback .logo-main { font-size: 19px; font-weight: 700; letter-spacing: 0.5px; display: block; }
+        .hero-logo-fallback { font-family: 'Open Sans', sans-serif; color: var(--primary); line-height: 1.1; text-align: center; }
+        .hero-logo-fallback .logo-main { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; display: block; }
         .hero-logo-fallback .logo-year {
-            font-size: 10px; color: #555; margin-top: 5px;
+            font-size: 10px; color: var(--accent); margin-top: 4px; font-weight: 700;
             display: flex; align-items: center; justify-content: center; gap: 4px;
         }
         .hero-logo-fallback .logo-year::before, .hero-logo-fallback .logo-year::after {
-            content: ""; width: 14px; height: 1px; background: #999;
+            content: ""; width: 10px; height: 1px; background: #ccc;
         }
         .header-sub { font-size: 12px; color: var(--gray); margin-top: 4px; font-weight: 600; }
         .status-badge {
@@ -84,8 +84,8 @@
         .p-old-price { font-size: 12px; color: #999; text-decoration: line-through; }
         .p-discount-tag { font-size: 11px; color: var(--accent); font-weight: 800; }
 
-        .p-img-box { position: relative; width: 100px; height: 100px; flex-shrink: 0; }
-        .p-img { width: 100px; height: 100px; border-radius: 12px; object-fit: cover; background: #eee; }
+        .p-img-box { position: relative; width: 92px; height: 92px; flex-shrink: 0; }
+        .p-img { width: 92px; height: 92px; border-radius: 12px; object-fit: cover; background: #eee; }
         .add-btn { position: absolute; bottom: -5px; right: -5px; background: white; color: var(--accent); border: 1px solid #ddd; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
         .cart-bar { position: fixed; bottom: 20px; left: 15px; right: 15px; background: var(--accent); color: white; padding: 16px 20px; border-radius: 15px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px rgba(200,30,83,0.3); z-index: 1500; cursor: pointer; }
@@ -105,23 +105,13 @@
         #modal-cart .modal-box.dragging {
             transition: none;
         }
-        .detail-handle,
-        .sheet-handle {
-            touch-action: none;
-            cursor: grab;
-        }
-        .sheet-handle {
-            width: 44px;
-            height: 5px;
-            border-radius: 99px;
-            background: #d8d8de;
-            margin: 0 auto 12px;
-        }
+        .detail-handle, .sheet-handle { touch-action: none; cursor: grab; }
+        .sheet-handle { width: 44px; height: 5px; border-radius: 99px; background: #d8d8de; margin: 0 auto 12px; }
 
         .detail-hero-wrap { position: relative; background: #f4f1f4; }
         .detail-handle { width: 44px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.85); position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 2; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
         .detail-close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: #222; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.16); }
-        .detail-hero-img { width: 100%; height: 250px; object-fit: cover; display: block; background: #eee; }
+        .detail-hero-img { width: 100%; height: 240px; object-fit: cover; display: block; background: #eee; }
         .detail-body { padding: 16px 18px 0; }
         .detail-title { margin: 0; font-size: 22px; font-weight: 800; color: #111; }
         .detail-price-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
@@ -203,30 +193,28 @@
 <div class="hero-header">
     <div class="hero-cover" id="hero-cover"></div>
     <div class="hero-logo-card" onclick="handleLogoClick()" title="Yönetici paneli için 5 kez dokunun">
-        <img id="brand-logo-img" src="logo.png" alt="Özsüt Logo" onload="onBrandLogoLoad()" onerror="onBrandLogoError()">
+        <img id="brand-logo-img" src="logo.png" alt="Venüs Bowling Logo" onload="onBrandLogoLoad()" onerror="onBrandLogoError()">
         <div id="brand-logo-text" class="hero-logo-fallback">
-            <span class="logo-main">ÖZSÜT</span>
-            <span class="logo-year">1938</span>
+            <span class="logo-main">VENÜS</span>
+            <span class="logo-year">BOWLING</span>
         </div>
     </div>
-    <div class="header-sub" id="brand-subtitle">Mutluluk Tadında</div>
+    <div class="header-sub" id="brand-subtitle">Bowling · PlayStation · Bilardo · Cafe</div>
     <div>
         <div class="location-pill" id="header-location-pill">Genel Menü</div>
-    <div>  
-     <div class="status-badge" id="status-badge">Min. Sepet Tutarı 600 tl - 14:00-23:00 </div>   
-        
+        <div class="status-badge" id="status-badge">● Açık</div>
     </div>
 </div>
-<div class="callout" id="callout-text">🍰 Masanızdan tatlı ve pastalarınızı seçin, sepetinizi kontrol edin ve WhatsApp üzerinden gönderin.</div>
+<div class="callout" id="callout-text">🎳 Masanızdan yiyecek ve içeceklerinizi seçin, sepetinizi kontrol edin ve WhatsApp üzerinden gönderin.</div>
 <div class="meta-bar">
-    <span id="tenant-meta">Tenant: ozsut-tire · V1 Pro</span>
-    <span id="cloud-sync-indicator">Bulut: Hazır</span>
+    <span id="tenant-meta">Tenant: venus-bowling · V1 Pro</span>
+    <span id="cloud-sync-indicator">Bulut: Yerel</span>
 </div>
 
 <div class="cat-nav" id="main-nav"></div>
 <div class="search-wrap">
     <div class="search-box">
-        <input type="search" id="menu-search" class="search-input" placeholder="Tatlı, pasta veya cheesecake ara... (Örn: Kazandibi)" oninput="onSearchInput()">
+        <input type="search" id="menu-search" class="search-input" placeholder="Menüde ara... (Örn: Hamburger, Waffle, Bubble Tea)" oninput="onSearchInput()">
         <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" aria-label="Aramayı temizle">✕</button>
     </div>
 </div>
@@ -261,7 +249,7 @@
 
         <div style="padding:0 18px 10px;">
             <div class="section-label">Sipariş Notu (Opsiyonel)</div>
-            <textarea id="m-note" placeholder="Örn: Çatal/kaşık eklensin..."></textarea>
+            <textarea id="m-note" placeholder="Örn: Acısız olsun, buzlu olsun..."></textarea>
         </div>
 
         <div class="detail-footer">
@@ -288,7 +276,7 @@
 
         <div id="order-masa-fields">
             <div class="qr-locked-banner" id="qr-locked-banner" style="display:none;">
-                <span id="qr-locked-label">📍 İç Masa 1</span>
+                <span id="qr-locked-label">📍 Masa 1</span>
                 <span style="font-size:11px; opacity:0.8;">QR Otomatik</span>
             </div>
             <div id="manual-masa-wrap">
@@ -340,7 +328,7 @@
 <div class="modal" id="modal-admin" onclick="if(event.target===this) closeModal('modal-admin')">
     <div class="modal-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <h3 style="margin:0; color:var(--primary);">⚙️ Özsüt Yönetici Paneli</h3>
+            <h3 style="margin:0; color:var(--primary);">⚙️ Venüs Bowling Yönetici Paneli</h3>
             <div style="display:flex; align-items:center; gap:6px;">
                 <button class="admin-btn-sm btn-edit" onclick="changeAdminPin()">PIN Değiştir</button>
                 <button class="btn-lock" onclick="lockAdminPanel()">Kilitle</button>
@@ -359,15 +347,15 @@
 
         <h4>🖼️ Üst Logo Görseli (Opsiyonel)</h4>
         <div style="display:flex; gap:6px; margin-bottom:12px;">
-            <input type="text" id="admin-logo-url" placeholder="Logo görsel linki (boş bırakılırsa logo.png / 1938 kartı görünür)" style="margin:0;">
+            <input type="text" id="admin-logo-url" placeholder="Logo görsel linki (boş bırakılırsa logo.png görünür)" style="margin:0;">
             <button type="button" class="admin-btn-sm btn-copy" style="white-space:nowrap; padding:0 12px;" onclick="saveLogoUrl()">Kaydet</button>
         </div>
 
         <h4>🔗 Masa / Paket QR Link Üretici</h4>
         <div style="display:flex; gap:8px;">
             <select id="qr-group-select" onchange="renderQrList()" style="margin:0;">
-                <option value="ic">İç Masa (1 - 10)</option>
-                <option value="balkon">Balkon (11 - 24)</option>
+                <option value="ic">Salon / Masa (1 - 15)</option>
+                <option value="hat">Bowling / Oyun (1 - 10)</option>
                 <option value="paket">Ev / Paket QR</option>
             </select>
         </div>
@@ -391,12 +379,12 @@
         <select id="admin-cat-select"></select>
         <input type="text" id="admin-p-name" placeholder="Ürün Adı">
         <div style="display:flex; gap:6px;">
-            <input type="text" inputmode="decimal" id="admin-p-price" placeholder="Fiyat (TL - Örn: 1350 veya 280,50)" style="margin:6px 0;">
+            <input type="text" inputmode="decimal" id="admin-p-price" placeholder="Fiyat (TL - Örn: 320 veya 150,50)" style="margin:6px 0;">
             <input type="text" inputmode="decimal" id="admin-p-old-price" placeholder="Eski Fiyat (Opsiyonel)" style="margin:6px 0;">
         </div>
         <input type="text" id="admin-p-badge" placeholder="Etiket (Opsiyonel - Örn: Çok Satan, Yeni)">
         <input type="text" id="admin-p-desc" placeholder="Açıklama / İçerik">
-        <input type="text" id="admin-p-img" placeholder="Görsel Linki veya Dosya Adı (Örn: Dubai Twist.png)">
+        <input type="text" id="admin-p-img" placeholder="Görsel Linki veya Dosya Adı">
         <div style="display:flex; gap:6px;">
             <button class="btn-admin" onclick="saveProduct()">Ürünü Kaydet</button>
             <button type="button" class="btn-lock" style="margin-top:10px; padding:10px 14px;" onclick="clearProductForm()">Temizle</button>
@@ -406,14 +394,7 @@
         <select id="admin-filter-cat" onchange="renderAdminProductList()" style="margin-bottom:8px;"></select>
         <div id="admin-product-list" style="max-height: 240px; overflow-y: auto;"></div>
 
-        <h4 style="margin-top:20px;">🍦 Dondurma Çeşitleri (Ekle / Sil / Var-Yok)</h4>
-        <div style="display:flex; gap:6px; margin-bottom:8px;">
-            <input type="text" id="admin-new-flavor-name" placeholder="Yeni dondurma çeşidi... (Örn: Kavunlu, Bitter)" style="margin:0;">
-            <button type="button" class="admin-btn-sm btn-copy" style="white-space:nowrap; padding:0 12px;" onclick="addIceCreamFlavor()">+ Ekle</button>
-        </div>
-        <div id="admin-icecream-list" style="max-height: 200px; overflow-y: auto; background:#fdfdfd; border:1px solid #eee; padding:6px 8px; border-radius:8px;"></div>
-
-        <button onclick="resetMenuToDefault()" style="background:#e74c3c; color:white; border:none; padding:8px; border-radius:8px; width:100%; margin-top:15px; font-size:12px; cursor:pointer;">Varsayılan Özsüt Menüsüne Sıfırla (Yerel)</button>
+        <button onclick="resetMenuToDefault()" style="background:#e74c3c; color:white; border:none; padding:8px; border-radius:8px; width:100%; margin-top:15px; font-size:12px; cursor:pointer;">Varsayılan Venüs Bowling Menüsüne Sıfırla (Yerel)</button>
     </div>
 </div>
 
@@ -423,78 +404,39 @@
 </div>
 
 <script>
-(function () {
-    const LOCAL_SRC = 'images.js';
-    const RAW_FALLBACK = 'https://raw.githubusercontent.com/ermanisik-dotcom/ozsuttire/main/images.js';
-
-    function loadScript(src, onFail) {
-        const s = document.createElement('script');
-        s.src = src + (src.includes('?') ? '&' : '?') + 'v=' + Date.now();
-        s.async = false;
-        s.onload = function () {
-            if (typeof applyExternalImages === 'function' && typeof initUI === 'function') {
-                applyExternalImages();
-                initUI();
-            }
-        };
-        s.onerror = function () {
-            if (typeof onFail === 'function') onFail();
-        };
-        document.head.appendChild(s);
-    }
-
-    window.MENU_IMAGES = window.MENU_IMAGES || {};
-    loadScript(LOCAL_SRC, function () {
-        loadScript(RAW_FALLBACK, function () {
-            window.MENU_IMAGES = window.MENU_IMAGES || {};
-        });
-    });
-})();
-</script>
-
-<script>
     const TENANT_CONFIG = {
-        slug: 'ozsut-tire',
-        brandName: 'ÖZSÜT',
-        subtitle: "Mutluluk Tadında",
-        whatsappPhone: '+905079819220',
+        slug: 'venus-bowling',
+        brandName: 'VENÜS BOWLING',
+        subtitle: 'Bowling · PlayStation · Bilardo · Cafe',
+        whatsappPhone: '905000000000', // Kendi WhatsApp numaranızı yazın
         plan: 'pro-annual'
     };
 
-    const STORAGE_KEY = `menu_v6_${TENANT_CONFIG.slug}`;
+    const STORAGE_KEY = `menu_v1_${TENANT_CONFIG.slug}`;
     const META_KEY = `menu_meta_v1_${TENANT_CONFIG.slug}`;
     const PROFILE_KEY = `profile_v1_${TENANT_CONFIG.slug}`;
     const LOGO_STORAGE_KEY = `logo_v1_${TENANT_CONFIG.slug}`;
     const ADMIN_PIN_HASH_KEY = `pin_hash_v1_${TENANT_CONFIG.slug}`;
-    const ADMIN_PIN_RESET_KEY = `pin_reset_tag_v1_${TENANT_CONFIG.slug}`;
     const ADMIN_SESSION_KEY = `admin_unlocked_v1_${TENANT_CONFIG.slug}`;
-    const ICE_CREAM_STOCK_KEY = `icecream_stock_v1_${TENANT_CONFIG.slug}`;
-    const ICE_CREAM_FLAVORS_KEY = `icecream_flavors_v1_${TENANT_CONFIG.slug}`;
 
-    const PIN_RESET_TAG = 'reset-2026-12-25';
     const DEFAULT_LOGO_URL = 'logo.png';
     const HARDCODED_PIN_HASH = '';
 
-    const JSONBIN_ID = '6b2aad7820bef432c73f7b29';
-    const JSONBIN_API_KEY = '$2a$10$JtYi9rAiksYZcx6gaym2eeSae2VkPJ12bqqa.jgajAcEYa8wXa1Ki';
+    // Bulut senkronizasyonu için kendi JSONBin bilgilerinizi girebilirsiniz
+    const JSONBIN_ID = '';
+    const JSONBIN_API_KEY = '';
 
     const PAYMENT_METHODS = ['Kredi Kartı', 'Nakit', 'Sodexo', 'Ticket', 'Setcard'];
 
     const ADDON_KEYS = [
-        'ozsut_sutlu:Kaymak',
-        'ozsut_dondurma:Dondurma (Top)',
-        'ozsut_sutlu:Supangle',
-        'ozsut_sutlu:Kazandibi',
-        'ozsut_sutlu:Fırın Sütlaç'
-    ];
-
-    const DEFAULT_ICE_CREAM_FLAVORS = [
-        'Kaymaklı', 'Çikolatalı', 'Çilekli', 'Frambuazlı',
-        'Antep Fıstıklı', 'Limonlu', 'Karadutlu', 'Karamelli'
+        'vb_aperatif:Cips (300 gr)',
+        'vb_aperatif:Sigara Böreği (8 adet)',
+        'vb_sicak:Bardak Çay',
+        'vb_soguk:Pınar Su'
     ];
 
     const FALLBACK_IMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#f0eef2"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#6d2c5a" font-size="11" font-family="sans-serif">Ozsut</text></svg>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="92" height="92"><rect width="92" height="92" fill="#f0eef2"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#4a235a" font-size="11" font-weight="bold" font-family="sans-serif">VENÜS</text></svg>'
     );
 
     function handleImgError(img) {
@@ -523,121 +465,6 @@
         return Number.isFinite(num) ? num : NaN;
     }
 
-    function normalizeIceCreamFlavors(raw) {
-        const list = Array.isArray(raw) && raw.length > 0 ? raw : DEFAULT_ICE_CREAM_FLAVORS;
-        const seen = new Set();
-        const out = [];
-        list.forEach(item => {
-            const name = String(item || '').trim();
-            if (!name) return;
-            const key = normalizeTR(name);
-            if (!seen.has(key)) { seen.add(key); out.push(name); }
-        });
-        return out.length > 0 ? out : [...DEFAULT_ICE_CREAM_FLAVORS];
-    }
-
-    function loadIceCreamFlavors() {
-        try {
-            const saved = JSON.parse(localStorage.getItem(ICE_CREAM_FLAVORS_KEY) || 'null');
-            return normalizeIceCreamFlavors(saved);
-        } catch {
-            return [...DEFAULT_ICE_CREAM_FLAVORS];
-        }
-    }
-
-    function saveIceCreamFlavors(syncCloud = true) {
-        iceCreamFlavors = normalizeIceCreamFlavors(iceCreamFlavors);
-        try {
-            localStorage.setItem(ICE_CREAM_FLAVORS_KEY, JSON.stringify(iceCreamFlavors));
-            if (syncCloud) setLocalUpdatedAt(new Date().toISOString());
-        } catch (err) {
-            alert('Dondurma çeşitleri kaydedilemedi: ' + (err?.message || 'Depolama hatası'));
-            return;
-        }
-        if (syncCloud) scheduleCloudSave();
-    }
-
-    function normalizeIceCreamStock(raw) {
-        const out = {};
-        iceCreamFlavors.forEach(flavor => {
-            out[flavor] = raw && typeof raw[flavor] === 'boolean' ? raw[flavor] : true;
-        });
-        return out;
-    }
-
-    function loadIceCreamStock() {
-        try {
-            return normalizeIceCreamStock(JSON.parse(localStorage.getItem(ICE_CREAM_STOCK_KEY) || '{}'));
-        } catch {
-            return normalizeIceCreamStock({});
-        }
-    }
-
-    function saveIceCreamStock(syncCloud = true) {
-        iceCreamStock = normalizeIceCreamStock(iceCreamStock);
-        try {
-            localStorage.setItem(ICE_CREAM_STOCK_KEY, JSON.stringify(iceCreamStock));
-            if (syncCloud) setLocalUpdatedAt(new Date().toISOString());
-        } catch (err) {
-            alert('Dondurma stok ayarı kaydedilemedi: ' + (err?.message || 'Depolama hatası'));
-            return;
-        }
-        if (syncCloud) scheduleCloudSave();
-    }
-
-    function addIceCreamFlavor() {
-        const inp = document.getElementById('admin-new-flavor-name');
-        const name = (inp?.value || '').trim();
-        if (!name) return;
-        if (iceCreamFlavors.some(f => normalizeTR(f) === normalizeTR(name))) {
-            alert('Bu dondurma çeşidi zaten listede var.');
-            return;
-        }
-        iceCreamFlavors.push(name);
-        iceCreamStock[name] = true;
-        inp.value = '';
-        saveIceCreamFlavors(false);
-        saveIceCreamStock(true);
-        renderAdminIceCreamList();
-    }
-
-    function deleteIceCreamFlavor(flavor) {
-        if (!confirm(`"${flavor}" çeşidini silmek istiyor musunuz?`)) return;
-        iceCreamFlavors = iceCreamFlavors.filter(f => f !== flavor);
-        delete iceCreamStock[flavor];
-        saveIceCreamFlavors(false);
-        saveIceCreamStock(true);
-        renderAdminIceCreamList();
-    }
-
-    function toggleIceCreamFlavorStock(flavor, checked) {
-        iceCreamStock[flavor] = !!checked;
-        saveIceCreamStock(true);
-        renderAdminIceCreamList();
-    }
-
-    function renderAdminIceCreamList() {
-        const wrap = document.getElementById('admin-icecream-list');
-        if (!wrap) return;
-        wrap.innerHTML = '';
-        iceCreamFlavors.forEach(flavor => {
-            const isAvailable = iceCreamStock[flavor] !== false;
-            const row = document.createElement('div');
-            row.className = 'admin-item-row';
-            row.innerHTML = `
-                <div><b>${escapeHtml(flavor)}</b> <small style="color:${isAvailable ? '#2e7d32' : '#c81e53'}">${isAvailable ? 'Var' : 'Yok'}</small></div>
-                <div class="admin-actions">
-                    <label class="stock-toggle">
-                        <input type="checkbox" ${isAvailable ? 'checked' : ''} onchange="toggleIceCreamFlavorStock('${escapeHtml(flavor)}', this.checked)">
-                        Var
-                    </label>
-                    <button class="admin-btn-sm btn-del" onclick="deleteIceCreamFlavor('${escapeHtml(flavor)}')">Sil</button>
-                </div>
-            `;
-            wrap.appendChild(row);
-        });
-    }
-
     function getLocalUpdatedAt() {
         try {
             const raw = localStorage.getItem(META_KEY);
@@ -648,9 +475,7 @@
     }
 
     function setLocalUpdatedAt(iso) {
-        try {
-            localStorage.setItem(META_KEY, JSON.stringify({ updatedAt: iso || new Date().toISOString() }));
-        } catch {}
+        try { localStorage.setItem(META_KEY, JSON.stringify({ updatedAt: iso || new Date().toISOString() })); } catch {}
     }
 
     function getLogoUrl() { return (localStorage.getItem(LOGO_STORAGE_KEY) || DEFAULT_LOGO_URL || '').trim(); }
@@ -682,18 +507,8 @@
             applyBrandLogo();
             alert(val ? 'Üst logo görseli güncellendi.' : 'Varsayılan logo kartına dönüldü.');
         } catch (err) {
-            alert('Logo kaydedilemedi (depolama hatası): ' + err.message);
+            alert('Logo kaydedilemedi: ' + err.message);
         }
-    }
-
-    function applyPinResetTagOnce() {
-        try {
-            if (localStorage.getItem(ADMIN_PIN_RESET_KEY) !== PIN_RESET_TAG) {
-                localStorage.removeItem(ADMIN_PIN_HASH_KEY);
-                sessionStorage.removeItem(ADMIN_SESSION_KEY);
-                localStorage.setItem(ADMIN_PIN_RESET_KEY, PIN_RESET_TAG);
-            }
-        } catch {}
     }
 
     async function sha256Hex(text) {
@@ -731,148 +546,147 @@
 
     const DEFAULT_MENU = {
         categories: [
-            { id: "ozsut_butun", name: "Bütün Pastalar" },
-            { id: "ozsut_sutlu", name: "Sütlü & Şerbetli Tatlılar" },
-            { id: "ozsut_kutu", name: "Kutu Pastalar" },
-            { id: "ozsut_mini", name: "Mini Miss Tin" },
-            { id: "ozsut_dilim", name: "Dilim Pastalar" },
-            { id: "ozsut_adet", name: "Adet Pastalar" },
-            { id: "ozsut_cheesecake", name: "Cheesecakeler" },
-            { id: "ozsut_unlu", name: "Unlu Mamuller" },
-            { id: "ozsut_dondurma", name: "Dondurmalar" }
+            { id: "vb_penne", name: "Penneler" },
+            { id: "vb_tavuk", name: "Tavuk Menü" },
+            { id: "vb_aperatif", name: "Aperatifler" },
+            { id: "vb_izgara", name: "Izgaralar" },
+            { id: "vb_salata", name: "Salatalar" },
+            { id: "vb_soguk", name: "Soğuk İçecekler" },
+            { id: "vb_bubble", name: "Bubble Tea" },
+            { id: "vb_frozen", name: "Frozen" },
+            { id: "vb_frappe", name: "Frappe" },
+            { id: "vb_milkshake", name: "Milkshake" },
+            { id: "vb_sicak", name: "Sıcak İçecekler" },
+            { id: "vb_tatli", name: "Waffle - Fondü" }
         ],
         products: {
-            ozsut_butun: [
-                {n: "Karaorman Frambuaz (6'lık)", p: 1750, oldP: 0, badge: "", d: "Yaprak beyaz çikolata ile süslenmiş, sade genoise kek katları arasında frambuaz ve krema (6-8 Kişilik)", i: "", iManual: false, available: true},
-                {n: "Karaorman Krokan (6'lık)", p: 1750, oldP: 0, badge: "", d: "Fındıklı çikolata ile kaplı, kakaolu genoise kek katları arasında çikolatalı mus (6-8 Kişilik)", i: "", iManual: false, available: true},
-                {n: "Karaorman Krokan (4 Kişilik)", p: 1280, oldP: 0, badge: "", d: "Fındıklı çikolata ile kaplı, kakaolu genoise kek katları arasında çikolatalı mus", i: "", iManual: false, available: true},
-                {n: "Karaorman Fıstık (6'lık)", p: 1750, oldP: 0, badge: "", d: "Bitter çikolata ve Antep fıstığı ile süslenmiş kakaolu genoise kek katları arasında krema", i: "", iManual: false, available: true},
-                {n: "Karaorman Fıstık (4 Kişilik)", p: 1360, oldP: 0, badge: "", d: "Bitter çikolata ve Antep fıstığı ile süslenmiş kakaolu genoise kek katları arasında krema", i: "", iManual: false, available: true},
-                {n: "Çikolata Trio (6-8 Kişilik)", p: 1360, oldP: 0, badge: "", d: "Kakaolu kek katları arasında bitter, sütlü ve fildişi çikolatalı 3 kat krema", i: "", iManual: false, available: true},
-                {n: "Özsüt'ün Aynası (4'lük)", p: 1350, oldP: 0, badge: "", d: "Kakaolu kek katları arasında yaban mersini ile hazırlanmış özel mus, meyve katmanları (4 Kişilik)", i: "", iManual: false, available: true},
-                {n: "Dubai Twist (6-8 Kişilik)", p: 1350, oldP: 0, badge: "", d: "Kakaolu kek katmanları arasında çikolatalı krema ve Antep fıstıklı çıtır kadayıf; üzerinde bitter ganaj, kek kırıntısı, Antep fıstıklı ganaj ve Antep fıstığı parçaları", i: "", iManual: false, available: true},
-                {n: "Tropik Twist (6-8 Kişilik)", p: 1350, oldP: 0, badge: "", d: "Hindistan cevizli kek katmanları arasında bademli hindistan cevizi kreması ve ananas sosu; üzerinde beyaz çikolatalı crumble, şanti ve hindistan cevizi", i: "", iManual: false, available: true},
-                {n: "Karaorman Muz (6-8 Kişilik)", p: 1750, oldP: 0, badge: "", d: "Muzlu şurupla ıslatılmış kakaolu kek katları, çikolatalı mus, parça çikolata ve özel krema ile", i: "", iManual: false, available: true}
+            vb_penne: [
+                {n: "Tavuklu Penne", p: 290, oldP: 0, badge: "", d: "175 gr Tavuk + 200 gr Makarna", i: "", available: true},
+                {n: "Tavuklu Sebzeli", p: 320, oldP: 0, badge: "", d: "175 gr Tavuk + 200 gr Makarna + Bardak Kola", i: "", available: true},
+                {n: "Sebzeli", p: 260, oldP: 0, badge: "", d: "300 gr Makarna + Sebze", i: "", available: true},
+                {n: "Kremalı", p: 230, oldP: 0, badge: "", d: "300 gr Makarna + Krema", i: "", available: true},
+                {n: "Köri Soslu", p: 230, oldP: 0, badge: "", d: "300 gr Makarna + Köri Sosu", i: "", available: true}
             ],
-            ozsut_sutlu: [
-                {n: "Kazandibi", p: 280, oldP: 0, badge: "Klasik", d: "Süt, şeker, sübye, süt kreması", i: "", iManual: false, available: true},
-                {n: "Fıstıklı Kazandibi", p: 315, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "Tavukgöğsü", p: 290, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "Tavukgöğsü Kazandibi", p: 290, oldP: 0, badge: "", d: "Tavukgöğsünün dibinin özel ocaklarda karamelize edilmesiyle hazırlanmaktadır", i: "", iManual: false, available: true},
-                {n: "Profiterol", p: 305, oldP: 0, badge: "", d: "Özel çikolata sosu, şu hamuru, süt kreması, süt", i: "", iManual: false, available: true},
-                {n: "Supangle", p: 305, oldP: 0, badge: "", d: "Kakaolu kek, damla çikolata, özel çikolatalı supangle kreması", i: "", iManual: false, available: true},
-                {n: "Fırın Sütlaç", p: 290, oldP: 0, badge: "", d: "Süt, şeker, sübye, yumurta, pirinç", i: "", iManual: false, available: true},
-                {n: "Aşure", p: 280, oldP: 0, badge: "", d: "Buğday, fasulye, nohut, şeker, incir, kuş üzümü, susam, ceviz, pirinç unu", i: "", iManual: false, available: true},
-                {n: "Keşkül", p: 280, oldP: 0, badge: "", d: "Süt, şeker, sübye, badem, vanilya, yumurta", i: "", iManual: false, available: true},
-                {n: "Sakızlı Muhallebi", p: 280, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "Antep Fıstıklı Muhallebi", p: 475, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "Vişneli Muhallebi", p: 335, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "İncirli Muhallebi", p: 335, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "Çilekli Çikolatalı Muhallebi", p: 335, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "Karamelli Trileçe", p: 280, oldP: 0, badge: "", d: "Krema ve süt karışımı ile ıslatılmış, fındıklı özel kek, karamel sos ile", i: "", iManual: false, available: true},
-                {n: "Zerdeli Sütlaç", p: 335, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "Ekmek Kadayıfı", p: 280, oldP: 0, badge: "", d: "En kaliteli malzemelerle ve geleneksel yöntemlerle hazırlanan Osmanlı saray tatlısı (Kaymaklı Opsiyonu: 425 ₺)", i: "", iManual: false, available: true},
-                {n: "Peynir Tatlısı", p: 280, oldP: 0, badge: "", d: "Kaymaklı Opsiyonu: 425 ₺", i: "", iManual: false, available: true},
-                {n: "Asansör", p: 525, oldP: 0, badge: "", d: "Ekmek kadayıfı üzerine yarım porsiyon kazandibi, 2 top kaymaklı dondurma", i: "", iManual: false, available: true},
-                {n: "Nostalji", p: 525, oldP: 0, badge: "", d: "Özsüt Tatlı Menüsü", i: "", iManual: false, available: true},
-                {n: "Kaymak", p: 145, oldP: 0, badge: "", d: "Günlük çiftlik sütünden (40 gr.)", i: "", iManual: false, available: true}
+            vb_tavuk: [
+                {n: "Barbekü Soslu", p: 320, oldP: 0, badge: "", d: "225 gr Tavuk + 150 gr Makarna + Salata", i: "", available: true},
+                {n: "Köri Soslu", p: 320, oldP: 0, badge: "", d: "225 gr Tavuk + 150 gr Makarna + Salata", i: "", available: true},
+                {n: "Çıtır Tavuklu", p: 320, oldP: 0, badge: "", d: "200 gr Çıtır Tavuk + 150 gr Makarna + Salata", i: "", available: true},
+                {n: "Kekik Soslu", p: 320, oldP: 0, badge: "", d: "225 gr Tavuk + 150 gr Makarna + Salata", i: "", available: true},
+                {n: "Tavuk Sote", p: 320, oldP: 0, badge: "", d: "225 gr Tavuk + 150 gr Makarna + Salata", i: "", available: true}
             ],
-            ozsut_kutu: [
-                {n: "Frambuazlı", p: 375, oldP: 0, badge: "", d: "Frambuazlı şurup ile ıslatılmış kakaolu genoise kek, çikolatalı pastacı kreması", i: "", iManual: false, available: true},
-                {n: "Krokanlı", p: 340, oldP: 0, badge: "", d: "Porsiyon Kutu Pasta", i: "", iManual: false, available: true},
-                {n: "Çikolatalı", p: 340, oldP: 0, badge: "", d: "Porsiyon Kutu Pasta", i: "", iManual: false, available: true},
-                {n: "Özsüt Muzlu Mag", p: 375, oldP: 0, badge: "", d: "Vanilyalı özel mag kreması, bisküvi parçaları, taze muz dilimleri", i: "", iManual: false, available: true},
-                {n: "Özsüt Çilekli Mag", p: 375, oldP: 0, badge: "", d: "Porsiyon Kutu Pasta", i: "", iManual: false, available: true},
-                {n: "Yer Fıstıklı & Çikolatalı", p: 340, oldP: 0, badge: "", d: "Porsiyon Kutu Pasta", i: "", iManual: false, available: true}
+            vb_aperatif: [
+                {n: "Hamburger Menü", p: 400, oldP: 0, badge: "Menü", d: "100 gr ev yapımı köfte + 200 gr patates cips + bardak kola", i: "", available: true},
+                {n: "Cheeseburger Menü", p: 410, oldP: 0, badge: "Menü", d: "100 gr ev yapımı köfte + 200 gr patates cips + bardak kola + kaşar peyniri", i: "", available: true},
+                {n: "Acılı Venüs Burger", p: 430, oldP: 0, badge: "Özel", d: "100 gr ev yapımı köfte + 200 gr patates cips + bardak kola + acılı venüs sos", i: "", available: true},
+                {n: "Tire Tost Menü", p: 300, oldP: 0, badge: "", d: "Tost + patates cips + ayran", i: "", available: true},
+                {n: "Karışık Tost Menü", p: 330, oldP: 0, badge: "", d: "Kaşarlı sucuklu tost + patates cips + ayran", i: "", available: true},
+                {n: "Çıtır Tavuk", p: 320, oldP: 0, badge: "", d: "200 gr çıtır tavuk + 200 gr patates cips + bardak kola", i: "", available: true},
+                {n: "Tire Tostu", p: 180, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Kaşarlı Sucuklu Tire Tostu", p: 220, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Menemen", p: 200, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Sucuklu Yumurta", p: 190, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Cips (300 gr)", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Mantı", p: 300, oldP: 0, badge: "", d: "250 gr mantı + 150 gr kese yoğurdu", i: "", available: true},
+                {n: "Sigara Böreği (8 adet)", p: 150, oldP: 0, badge: "", d: "", i: "", available: true}
             ],
-            ozsut_mini: [
-                {n: "Mini Miss Tin Tiramisu", p: 750, oldP: 0, badge: "", d: "Porsiyon Özel Sunum", i: "", iManual: false, available: true},
-                {n: "Mini Miss Tin Ananas & Badem", p: 750, oldP: 0, badge: "", d: "Porsiyon Özel Sunum", i: "", iManual: false, available: true}
+            vb_izgara: [
+                {n: "Sac Kavurma", p: 500, oldP: 0, badge: "", d: "200 gr kuzu et + 200 gr patates cips + sebze", i: "", available: true},
+                {n: "Izgara Köfte", p: 480, oldP: 0, badge: "", d: "200 gr ev yapımı köfte + 200 gr patates cips + közlenmiş biber + domates + salata", i: "", available: true},
+                {n: "Tire Şiş Köfte", p: 450, oldP: 0, badge: "Yöresel", d: "", i: "", available: true}
             ],
-            ozsut_dilim: [
-                {n: "Karaorman Frambuaz", p: 345, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Karaorman Krokan", p: 345, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Karaorman Fıstık", p: 395, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Karaorman Muz", p: 345, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Karaorman Vişne", p: 345, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Kanaş", p: 350, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Meyve Bahçesi", p: 350, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Tiramisu", p: 345, oldP: 0, badge: "", d: "Kahveli şurup ile ıslatılmış sade tiramisu keki, orijinal mascarpone peyniri ile", i: "", iManual: false, available: true},
-                {n: "Özsüt'ün Aynası", p: 345, oldP: 0, badge: "", d: "Kakaolu kek katları arasında yaban mersini ile hazırlanmış özel mus, meyve katmanları", i: "", iManual: false, available: true},
-                {n: "Çikolata Trio", p: 345, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Çilek & Badem", p: 345, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true},
-                {n: "Yaban Mersini & Limon", p: 345, oldP: 0, badge: "", d: "Porsiyon Dilim Pasta", i: "", iManual: false, available: true}
+            vb_salata: [
+                {n: "Akdeniz Salata", p: 240, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Ton Balıklı Salata", p: 300, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Tavuklu Salata", p: 300, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Kızarmış Hellim Peynirli Salata", p: 280, oldP: 0, badge: "", d: "", i: "", available: true}
             ],
-            ozsut_adet: [
-                {n: "Mozaik Pasta", p: 310, oldP: 0, badge: "", d: "Çifte kavrulmuş bisküvi, bitter çikolatalı özel sos, portakal parçaları", i: "", iManual: false, available: true},
-                {n: "Frambuaz Küpü", p: 375, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Meyve Küpü", p: 375, oldP: 0, badge: "", d: "Sade kek katları arasında özel Özsüt kreması, şeftali, ananas, armut parçaları", i: "", iManual: false, available: true},
-                {n: "Özsüt'ün Aynası", p: 375, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Gülücük", p: 375, oldP: 0, badge: "", d: "Çocuklar için; alt kısmında kakaolu kek, üzerine muzlu mus, üst kısımda özel süsleme", i: "", iManual: false, available: true},
-                {n: "Balım", p: 500, oldP: 0, badge: "", d: "Sade kek katları arasında karamel sos, karamel çikolatalı mus, bal ile karamelize sunum", i: "", iManual: false, available: true},
-                {n: "Sufle", p: 500, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Rituelle", p: 460, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Limmu", p: 375, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Tiramisu", p: 375, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Vanilyalı Cheesecake", p: 375, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Mini Ahtapot", p: 635, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Bay Kurbağa", p: 635, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Bayan Kuzu", p: 635, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true},
-                {n: "Miss Unicorn", p: 635, oldP: 0, badge: "", d: "Porsiyon Adet Pasta", i: "", iManual: false, available: true}
+            vb_soguk: [
+                {n: "Pınar Su", p: 25, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Soda", p: 50, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Meyveli Soda", p: 60, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "İtalyan Soda", p: 60, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Cola-Fanta-Sprite (Kutu)", p: 90, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Cola-Fanta-Sprite (Bardak)", p: 90, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Churchill", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Fuse Tea", p: 90, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Smoothie", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Cappy Meyve Suyu", p: 90, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Ev Yapımı Limonata", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Portakal Suyu", p: 120, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Muzlu Süt", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Burn Enerji", p: 90, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Monster Enerji", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Collime", p: 120, oldP: 0, badge: "", d: "", i: "", available: true}
             ],
-            ozsut_cheesecake: [
-                {n: "Frambuazlı Cheesecake", p: 345, oldP: 0, badge: "", d: "Bademli kıtır sable üstüne özel krema, frambuaz sosu", i: "", iManual: false, available: true},
-                {n: "Vişneli Cheesecake", p: 345, oldP: 0, badge: "", d: "Bademli kıtır sable üstüne özel krema, vişne sosu", i: "", iManual: false, available: true},
-                {n: "Limonlu Cheesecake", p: 345, oldP: 0, badge: "", d: "Bademli kıtır sable üstüne özel krema, limon sosu", i: "", iManual: false, available: true},
-                {n: "Çikolatalı Cheesecake", p: 345, oldP: 0, badge: "", d: "Porsiyon Cheesecake", i: "", iManual: false, available: true},
-                {n: "Çilekli Cheesecake", p: 345, oldP: 0, badge: "", d: "Porsiyon Cheesecake", i: "", iManual: false, available: true},
-                {n: "Özsüt San Sebastian Cheesecake", p: 395, oldP: 0, badge: "Popüler", d: "Tek kişilik", i: "", iManual: false, available: true}
+            vb_bubble: [
+                {n: "Bubble Tea Mango", p: 150, oldP: 0, badge: "", d: "Bobaco", i: "", available: true},
+                {n: "Bubble Tea Çilek", p: 150, oldP: 0, badge: "", d: "Bobaco", i: "", available: true},
+                {n: "Bubble Tea Karamel Mocha", p: 170, oldP: 0, badge: "", d: "Bobaco", i: "", available: true},
+                {n: "Bubble Tea Çikolata Mocha", p: 170, oldP: 0, badge: "", d: "Bobaco", i: "", available: true},
+                {n: "Bubble Tea Yeşil Elma", p: 150, oldP: 0, badge: "", d: "Bobaco", i: "", available: true},
+                {n: "Bubble Tea Kırmızı Üzüm", p: 150, oldP: 0, badge: "", d: "Bobaco", i: "", available: true},
+                {n: "Bubble Tea Blue Berry (Böğürtlen)", p: 150, oldP: 0, badge: "", d: "Bobaco", i: "", available: true},
+                {n: "Bubble Tea Galaxy", p: 170, oldP: 0, badge: "Popüler", d: "Bobaco", i: "", available: true}
             ],
-            ozsut_unlu: [
-                {n: "Çikolatalı Kruvasan", p: 272, oldP: 0, badge: "", d: "Çikolata", i: "", iManual: false, available: true}
+            vb_frozen: [
+                {n: "Çilek Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Muz Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Kavun Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Nane Limon Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Karpuz Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Şeftali Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Mango Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Çarkıfelek Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Karpuz Çilek Frozen", p: 150, oldP: 0, badge: "", d: "", i: "", available: true}
             ],
-            ozsut_dondurma: [
-                {n: "Dondurma (Top)", p: 92, oldP: 0, badge: "", d: "Seçeceğiniz çeşit ile", i: "", iManual: false, available: true},
-                {n: "Dondurma (1 kg.)", p: 1400, oldP: 0, badge: "", d: "Tek kişilik", i: "", iManual: false, available: true}
+            vb_frappe: [
+                {n: "Çikolata Frappe", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Beyaz Çikolata Frappe", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Karamel Frappe", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Fındık Frappe", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Cookie Frappe", p: 150, oldP: 0, badge: "", d: "", i: "", available: true}
+            ],
+            vb_milkshake: [
+                {n: "Çikolata Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Çilek Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Muz Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Vanilya Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Karamel Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Oreo Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Mango Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Şeftali Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Bisküvili Milkshake", p: 150, oldP: 0, badge: "", d: "", i: "", available: true}
+            ],
+            vb_sicak: [
+                {n: "Bardak Çay", p: 40, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Fincan Çay", p: 60, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Bitki Çayı (French Press İle)", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Türk Kahvesi", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Osmanlı Kahvesi", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Damla Sakızlı Kahve", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Sahlep", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Sıcak Çikolata", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Nescafe", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Sütlü Nescafe", p: 120, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Espresso", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Cafe Latte", p: 120, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Ice Latte", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Americano", p: 100, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Ice Americano", p: 110, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Cappuccino", p: 120, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "W. Cho Mocha", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Mocha", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Ice Mocha", p: 130, oldP: 0, badge: "", d: "", i: "", available: true},
+                {n: "Karamel Mocha", p: 130, oldP: 0, badge: "", d: "", i: "", available: true}
+            ],
+            vb_tatli: [
+                {n: "Venüs Waffle", p: 280, oldP: 0, badge: "Özel", d: "Çilek + Muz + Kivi (Fiyatı yönetici panelinden doğrulayabilirsiniz)", i: "", available: true},
+                {n: "Venüs Fondü", p: 280, oldP: 0, badge: "", d: "Çilek + Muz", i: "", available: true}
             ]
         }
     };
 
     function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_MENU)); }
-
-    function mergeMissingDefaultProducts(targetMenu) {
-        const baseProducts = DEFAULT_MENU.products || {};
-        const baseCategories = DEFAULT_MENU.categories || [];
-        if (!targetMenu || typeof targetMenu !== 'object') return cloneDefault();
-
-        if (!Array.isArray(targetMenu.categories)) targetMenu.categories = [...baseCategories];
-        const existingCatIds = new Set(targetMenu.categories.map(c => c.id));
-        baseCategories.forEach(cat => {
-            if (!existingCatIds.has(cat.id)) targetMenu.categories.push({ ...cat });
-        });
-
-        if (!targetMenu.products || typeof targetMenu.products !== 'object') {
-            targetMenu.products = cloneDefault().products;
-            return targetMenu;
-        }
-
-        Object.keys(baseProducts).forEach(catId => {
-            if (!Array.isArray(targetMenu.products[catId])) {
-                targetMenu.products[catId] = baseProducts[catId].map(item => ({ ...item }));
-                return;
-            }
-            const existingNames = new Set(
-                targetMenu.products[catId].map(item => normalizeTR(item?.n || ''))
-            );
-            baseProducts[catId].forEach(defaultItem => {
-                if (!existingNames.has(normalizeTR(defaultItem.n))) {
-                    targetMenu.products[catId].push({ ...defaultItem });
-                }
-            });
-        });
-
-        return targetMenu;
-    }
 
     function loadMenu() {
         try {
@@ -880,61 +694,14 @@
             if (!raw) return cloneDefault();
             const parsed = JSON.parse(raw);
             if (!Array.isArray(parsed.categories) || !parsed.products) return cloneDefault();
-            return mergeMissingDefaultProducts(parsed);
+            return parsed;
         } catch { return cloneDefault(); }
-    }
-
-    function applyExternalImages() {
-        const map = window.MENU_IMAGES || {};
-        const normalizedMap = {};
-        Object.keys(map).forEach(k => {
-            const val = map[k];
-            if (typeof val === 'string' && val.trim() !== '') {
-                normalizedMap[normalizeTR(k)] = val.trim();
-            }
-        });
-
-        Object.keys(menuData.products || {}).forEach(catId => {
-            (menuData.products[catId] || []).forEach(item => {
-                if (!item) return;
-
-                if (item.iManual === true && typeof item.i === 'string' && item.i.trim() !== '') return;
-                if (typeof item.i === 'string' && item.i.trim() !== '' && item.iManual !== false) return;
-
-                const exactKey = `${catId}:${item.n}`;
-                const rawVal = map[exactKey] || map[item.n];
-                const matched =
-                    (typeof rawVal === 'string' && rawVal.trim() !== '' ? rawVal.trim() : '') ||
-                    normalizedMap[normalizeTR(exactKey)] ||
-                    normalizedMap[normalizeTR(item.n)];
-                if (matched) item.i = matched;
-            });
-        });
     }
 
     function isCloudConfigured() {
         return JSONBIN_ID && !JSONBIN_ID.startsWith('BURAYA_') && JSONBIN_API_KEY && !JSONBIN_API_KEY.startsWith('BURAYA_');
     }
-    function applyStockMap(stockMap) {
-        if (!stockMap || typeof stockMap !== 'object') return;
-        Object.keys(menuData.products || {}).forEach(catId => {
-            (menuData.products[catId] || []).forEach(item => {
-                const key = `${catId}:${item.n}`;
-                if (typeof stockMap[key] === 'boolean') item.available = stockMap[key];
-            });
-        });
-    }
-    function applyCategoryOrder(order) {
-        if (!Array.isArray(order) || order.length === 0) return;
-        const rank = new Map(order.map((id, i) => [id, i]));
-        menuData.categories.sort((a, b) => (rank.has(a.id) ? rank.get(a.id) : Number.MAX_SAFE_INTEGER) - (rank.has(b.id) ? rank.get(b.id) : Number.MAX_SAFE_INTEGER));
-    }
-    function applyCategoryNames(names) {
-        if (!names || typeof names !== 'object') return;
-        menuData.categories.forEach(cat => {
-            if (typeof names[cat.id] === 'string' && names[cat.id].trim()) cat.name = names[cat.id].trim();
-        });
-    }
+
     function buildCloudPayload() {
         const stock = {}, categoryNames = {};
         const updatedAt = getLocalUpdatedAt() || new Date().toISOString();
@@ -948,50 +715,25 @@
             categories: menuData.categories,
             products: menuData.products,
             stock,
-            iceCreamFlavors: normalizeIceCreamFlavors(iceCreamFlavors),
-            iceCreamStock: normalizeIceCreamStock(iceCreamStock),
             categoryOrder: menuData.categories.map(cat => cat.id),
             categoryNames
         };
     }
+
     function applyCloudRecord(record, options = {}) {
         if (!record || typeof record !== 'object') return false;
         const force = !!options.force;
         const cloudTs = parseTimestamp(record.updatedAt);
         const localTs = parseTimestamp(getLocalUpdatedAt());
-
-        if (!force && localTs > 0 && cloudTs > 0 && localTs > cloudTs) {
-            menuData = mergeMissingDefaultProducts(menuData);
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData)); } catch {}
-            return false;
-        }
-
+        if (!force && localTs > 0 && cloudTs > 0 && localTs > cloudTs) return false;
         if (Array.isArray(record.categories) && record.products && typeof record.products === 'object') {
-            menuData = mergeMissingDefaultProducts({
-                categories: record.categories,
-                products: record.products
-            });
-        } else {
-            applyStockMap(record.stock && typeof record.stock === 'object' ? record.stock : record);
-            if (Array.isArray(record.categoryOrder)) applyCategoryOrder(record.categoryOrder);
-            if (record.categoryNames && typeof record.categoryNames === 'object') applyCategoryNames(record.categoryNames);
-            menuData = mergeMissingDefaultProducts(menuData);
+            menuData = { categories: record.categories, products: record.products };
         }
-
-        if (Array.isArray(record.iceCreamFlavors) && record.iceCreamFlavors.length > 0) {
-            iceCreamFlavors = normalizeIceCreamFlavors(record.iceCreamFlavors);
-            try { localStorage.setItem(ICE_CREAM_FLAVORS_KEY, JSON.stringify(iceCreamFlavors)); } catch {}
-        }
-
-        if (record.iceCreamStock && typeof record.iceCreamStock === 'object') {
-            iceCreamStock = normalizeIceCreamStock(record.iceCreamStock);
-            try { localStorage.setItem(ICE_CREAM_STOCK_KEY, JSON.stringify(iceCreamStock)); } catch {}
-        }
-
         if (record.updatedAt) setLocalUpdatedAt(record.updatedAt);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData)); } catch {}
         return true;
     }
+
     async function fetchCloudConfig() {
         const ind = document.getElementById('cloud-sync-indicator');
         if (!isCloudConfigured()) { if (ind) ind.textContent = 'Bulut: Yerel'; return; }
@@ -1001,21 +743,18 @@
             const data = await res.json();
             if (data && data.record && typeof data.record === 'object') {
                 const applied = applyCloudRecord(data.record);
-                applyExternalImages();
                 initUI();
                 if (ind) ind.textContent = applied ? 'Bulut: Güncel' : 'Bulut: Yerel Yeni';
             }
         } catch { if (ind) ind.textContent = 'Bulut: Çevrimdışı'; }
     }
+
     async function syncCloudConfig() {
         const msg = document.getElementById('sync-status-msg');
         const ind = document.getElementById('cloud-sync-indicator');
-        if (!isCloudConfigured()) { if (msg) msg.textContent = 'JSONBin ayarı eksik.'; return; }
-        if (msg) msg.textContent = 'Menü, stok ve kategori sırası buluta kaydediliyor...';
+        if (!isCloudConfigured()) { if (msg) msg.textContent = 'Bulut ayarı (JSONBin) tanımlı değil; değişiklikler bu cihazda kaydedildi.'; return; }
+        if (msg) msg.textContent = 'Buluta kaydediliyor...';
         try {
-            menuData = mergeMissingDefaultProducts(menuData);
-            iceCreamFlavors = normalizeIceCreamFlavors(iceCreamFlavors);
-            iceCreamStock = normalizeIceCreamStock(iceCreamStock);
             const nowIso = new Date().toISOString();
             setLocalUpdatedAt(nowIso);
             const payload = buildCloudPayload();
@@ -1026,12 +765,11 @@
                 body: JSON.stringify(payload)
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            if (msg) msg.textContent = '✓ Menü, stok durumu ve kategori sırası tüm cihazlar için kaydedildi.';
+            if (msg) msg.textContent = '✓ Menü ve stok durumu tüm cihazlar için kaydedildi.';
             if (ind) ind.textContent = 'Bulut: Güncel';
         } catch (err) {
             if (msg) msg.textContent = 'Kayıt hatası: ' + err.message;
             if (ind) ind.textContent = 'Bulut: Hata';
-            alert('Buluta kaydetme hatası: ' + err.message);
         }
     }
 
@@ -1039,17 +777,10 @@
     function scheduleCloudSave() {
         if (!isCloudConfigured()) return;
         clearTimeout(cloudSaveTimer);
-        const ind = document.getElementById('cloud-sync-indicator');
-        if (ind) ind.textContent = 'Bulut: Kaydediliyor...';
         cloudSaveTimer = setTimeout(() => { syncCloudConfig(); }, 1200);
     }
 
-    applyPinResetTagOnce();
-
     let menuData = loadMenu();
-    let iceCreamFlavors = loadIceCreamFlavors();
-    let iceCreamStock = loadIceCreamStock();
-    applyExternalImages();
     let cart = [], tempItem = null, searchQuery = '', orderMode = 'masa', paymentMethod = 'Kredi Kartı', qrLockedLocation = '', gpsLink = '', logoClickCount = 0, logoClickTimer = null;
 
     function escapeHtml(str = '') { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -1058,16 +789,21 @@
     function formatMasaLabel(rawMasa) {
         const cleaned = String(rawMasa || '').trim();
         const num = parseInt(cleaned.replace(/\D/g, ''), 10);
-        if (!isNaN(num)) { if (num >= 1 && num <= 10) return `İç Masa ${num}`; if (num >= 11 && num <= 24) return `Balkon ${num}`; }
+        if (!isNaN(num)) return `Masa ${num}`;
         return cleaned;
     }
+
     function populateTableSelect() {
         const select = document.getElementById('table-select');
         if (!select) return;
-        [...Array.from({ length: 10 }, (_, i) => `İç Masa ${i + 1}`), ...Array.from({ length: 14 }, (_, i) => `Balkon ${i + 11}`)].forEach(label => {
+        [
+            ...Array.from({ length: 15 }, (_, i) => `Masa ${i + 1}`),
+            ...Array.from({ length: 10 }, (_, i) => `Bowling Hat ${i + 1}`)
+        ].forEach(label => {
             const opt = document.createElement('option'); opt.value = label; opt.textContent = label; select.appendChild(opt);
         });
     }
+
     function loadSavedProfile() {
         try {
             const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
@@ -1078,6 +814,7 @@
             if (p.paymentMethod) setPaymentMethod(p.paymentMethod);
         } catch {}
     }
+
     function saveProfile() {
         try {
             localStorage.setItem(PROFILE_KEY, JSON.stringify({
@@ -1089,20 +826,16 @@
             }));
         } catch {}
     }
+
     function setPaymentMethod(method) {
         paymentMethod = PAYMENT_METHODS.includes(method) ? method : 'Kredi Kartı';
-        const map = {
-            'Kredi Kartı': 'pay-kart',
-            'Nakit': 'pay-nakit',
-            'Sodexo': 'pay-sodexo',
-            'Ticket': 'pay-ticket',
-            'Setcard': 'pay-setcard'
-        };
+        const map = { 'Kredi Kartı': 'pay-kart', 'Nakit': 'pay-nakit', 'Sodexo': 'pay-sodexo', 'Ticket': 'pay-ticket', 'Setcard': 'pay-setcard' };
         Object.entries(map).forEach(([label, id]) => {
             const el = document.getElementById(id);
             if (el) el.classList.toggle('active', paymentMethod === label);
         });
     }
+
     function initQrContext() {
         document.getElementById('brand-subtitle').textContent = TENANT_CONFIG.subtitle;
         document.getElementById('tenant-meta').textContent = `Tenant: ${TENANT_CONFIG.slug} · V1 Pro`;
@@ -1126,50 +859,41 @@
                 orderMode = 'masa';
                 qrLockedLocation = label;
                 pill.textContent = label;
-                callout.textContent = `🍰 ${label} aktif — masa numarası girmeye gerek yok.`;
+                callout.textContent = `🎳 ${label} aktif — masa numarası girmeye gerek yok.`;
                 banner.style.display = 'flex';
                 bannerLabel.textContent = `📍 ${label}`;
                 document.getElementById('manual-masa-wrap').style.display = 'none';
-                document.getElementById('order-masa-fields').style.display = 'block';
-                document.getElementById('order-paket-fields').style.display = 'none';
-            } else {
-                document.getElementById('order-masa-fields').style.display = 'block';
-                document.getElementById('order-paket-fields').style.display = 'none';
             }
+            document.getElementById('order-masa-fields').style.display = 'block';
+            document.getElementById('order-paket-fields').style.display = 'none';
         }
         updateSendButtonLabel();
     }
+
     function updateSendButtonLabel() {
         const btn = document.getElementById('btn-final-send');
         btn.textContent = orderMode === 'paket' ? 'Kurye Siparişi Gönder' : (qrLockedLocation ? `${qrLockedLocation} İçin Gönder` : 'Masaya Gönder');
     }
+
     function captureGpsLocation() {
         const status = document.getElementById('gps-status');
         if (!navigator.geolocation) { alert('Bu cihazda konum paylaşımı desteklenmiyor.'); return; }
         status.style.display = 'block'; status.textContent = 'Konum alınıyor...';
         navigator.geolocation.getCurrentPosition(
-            (pos) => { gpsLink = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`; status.textContent = '✓ Konum eklendi (Bina No ve Daire No yeterli)'; },
+            (pos) => { gpsLink = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`; status.textContent = '✓ Konum eklendi'; },
             () => { status.textContent = 'Konum alınamadı; Bina No ve Daire No ile devam edebilirsiniz.'; },
             { enableHighAccuracy: true, timeout: 10000 }
         );
     }
+
     function onManualTableChange() { const val = document.getElementById('table-select').value; if (val) document.getElementById('header-location-pill').textContent = val; }
 
     function saveMenuToStorage(syncCloud = true) {
-        menuData = mergeMissingDefaultProducts(menuData);
-        const serialized = JSON.stringify(menuData);
         try {
-            localStorage.setItem(STORAGE_KEY, serialized);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
             if (syncCloud) setLocalUpdatedAt(new Date().toISOString());
         } catch (err) {
-            const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22);
-            alert(
-                isQuota
-                    ? 'Tarayıcı depolama alanı (localStorage) dolu! Büyük resim/base64 yerine kısa dosya adı veya URL kullanın veya JSON İndir ile yedek alın.'
-                    : 'Menü yerel olarak kaydedilemedi: ' + (err?.message || 'Bilinmeyen hata')
-            );
-            const msg = document.getElementById('sync-status-msg');
-            if (msg) msg.textContent = '⚠ Yerel kayıt başarısız (kota/izin hatası).';
+            alert('Menü kaydedilemedi: ' + (err?.message || 'Depolama hatası'));
             return;
         }
         initUI();
@@ -1179,31 +903,7 @@
     function onSearchInput() { searchQuery = normalizeTR(document.getElementById('menu-search').value); document.getElementById('search-clear').style.display = searchQuery ? 'block' : 'none'; initUI(); }
     function clearSearch() { document.getElementById('menu-search').value = ''; searchQuery = ''; document.getElementById('search-clear').style.display = 'none'; initUI(); }
 
-    function isIceCreamProduct(catId, itemName) {
-        return catId === 'ozsut_dondurma' || normalizeTR(itemName).includes('dondurma');
-    }
-    function isOneKgIceCream(itemName) {
-        const n = normalizeTR(itemName);
-        return n.includes('1 kg') || n.includes('1kg') || n.includes('kg.');
-    }
-
     function getAddonConfig(catId, item) {
-        if (isIceCreamProduct(catId, item.n)) {
-            const heroImg = resolveImgSrc(item.i);
-            const isKg = isOneKgIceCream(item.n);
-            const scoopItem = (menuData.products['ozsut_dondurma'] || []).find(p => normalizeTR(p.n).includes('top'));
-            const scoopPrice = Number(scoopItem?.p) || 92;
-            const availableFlavors = iceCreamFlavors.filter(flavor => iceCreamStock[flavor] !== false);
-
-            return {
-                mode: isKg ? 'flavor_only' : 'flavor_paid',
-                title: 'Dondurma Çeşitleri',
-                subtitle: availableFlavors.length === 0
-                    ? 'Şu an seçilebilir dondurma çeşidi bulunmuyor'
-                    : (isKg ? 'Dilediğiniz çeşitleri seçin' : `Her eklenen çeşit +${formatTL(scoopPrice)} olarak hesaplanır`),
-                items: availableFlavors.map(flavor => ({ name: flavor, price: isKg ? 0 : scoopPrice, hidePrice: isKg, img: heroImg }))
-            };
-        }
         const list = [];
         ADDON_KEYS.forEach(key => {
             const [cId, name] = key.split(':');
@@ -1216,7 +916,6 @@
     }
 
     function initUI() {
-        applyExternalImages();
         const nav = document.getElementById('main-nav'), container = document.getElementById('main-container');
         const adminSelect = document.getElementById('admin-cat-select'), filterSelect = document.getElementById('admin-filter-cat');
         const prevFilter = filterSelect?.value || 'all';
@@ -1298,19 +997,18 @@
         const wrap = document.getElementById('m-addons-list');
         wrap.innerHTML = '';
         if (addonCfg.items.length === 0) {
-            wrap.innerHTML = '<div style="font-size:12px; color:#888; padding:6px 0;">Seçilebilir çeşit bulunmuyor.</div>';
+            wrap.innerHTML = '<div style="font-size:12px; color:#888; padding:6px 0;">Ek ürün bulunmuyor.</div>';
         } else {
             addonCfg.items.forEach((ad, i) => {
                 const row = document.createElement('label');
                 row.className = 'addon-row';
-                const priceText = ad.hidePrice ? '' : `<span class="addon-price">+${formatTL(ad.price)}</span>`;
                 row.innerHTML = `
                     <div class="addon-left">
                         <img class="addon-img" src="${escapeHtml(ad.img)}" alt="${escapeHtml(ad.name)}" onerror="handleImgError(this)">
                         <span class="addon-name">${escapeHtml(ad.name)}</span>
                     </div>
                     <div class="addon-right">
-                        ${priceText}
+                        <span class="addon-price">+${formatTL(ad.price)}</span>
                         <input type="checkbox" class="addon-check" data-addon-idx="${i}" onchange="recalcDetailTotal()">
                     </div>
                 `;
@@ -1339,14 +1037,14 @@
         const selected = [];
         checks.forEach(ch => {
             const ad = tempItem.addons[Number(ch.dataset.addonIdx)];
-            if (ad) selected.push({ name: ad.name, price: ad.hidePrice ? 0 : ad.price, hidePrice: !!ad.hidePrice });
+            if (ad) selected.push({ name: ad.name, price: ad.price });
         });
         return selected;
     }
 
     function recalcDetailTotal() {
         if (!tempItem) return;
-        const addonsSum = getSelectedAddons().reduce((s, a) => s + (a.hidePrice ? 0 : a.price), 0);
+        const addonsSum = getSelectedAddons().reduce((s, a) => s + a.price, 0);
         const unitTotal = tempItem.price + addonsSum;
         document.getElementById('m-total-btn').textContent = formatTL(unitTotal * (tempItem.qty || 1));
     }
@@ -1355,13 +1053,13 @@
         if (!tempItem) return;
         const note = document.getElementById('m-note').value.trim();
         const addons = getSelectedAddons();
-        const addonsSum = addons.reduce((s, a) => s + (a.hidePrice ? 0 : a.price), 0);
+        const addonsSum = addons.reduce((s, a) => s + a.price, 0);
         const unitPrice = tempItem.price + addonsSum;
         const qty = tempItem.qty || 1;
-        const addonSig = `${tempItem.addonMode}:${addons.map(a => a.name).join('|')}`;
-        const existing = cart.find(c => c.name === tempItem.name && c.note === note && `${c.addonMode || 'addon'}:${(c.addons || []).map(a => a.name).join('|')}` === addonSig);
+        const addonSig = addons.map(a => a.name).join('|');
+        const existing = cart.find(c => c.name === tempItem.name && c.note === note && (c.addons || []).map(a => a.name).join('|') === addonSig);
         if (existing) existing.qty += qty;
-        else cart.push({ name: tempItem.name, basePrice: tempItem.price, price: unitPrice, addonMode: tempItem.addonMode, addons, note, qty });
+        else cart.push({ name: tempItem.name, basePrice: tempItem.price, price: unitPrice, addons, note, qty });
         tempItem = null; closeModal('modal-note'); updateCartBar();
     }
 
@@ -1370,6 +1068,7 @@
         document.getElementById('cart-qty').textContent = qty; document.getElementById('cart-total').textContent = formatTL(total);
         bar.style.display = qty > 0 ? 'flex' : 'none';
     }
+
     function openCartModal() {
         renderCartList();
         const modal = document.getElementById('modal-cart');
@@ -1378,12 +1077,13 @@
         modal.style.background = '';
         modal.style.display = 'flex';
     }
+
     function renderCartList() {
         const list = document.getElementById('cart-check-list'); list.innerHTML = ''; let total = 0;
         cart.forEach((item, i) => {
             total += item.price * item.qty;
             const addonsHtml = (item.addons && item.addons.length)
-                ? `<div class="cart-addons">${item.addons.map(a => a.hidePrice ? `↳ Çeşit: ${escapeHtml(a.name)}` : `↳ + ${escapeHtml(a.name)} (${formatTL(a.price)})`).join('<br>')}</div>`
+                ? `<div class="cart-addons">${item.addons.map(a => `↳ + ${escapeHtml(a.name)} (${formatTL(a.price)})`).join('<br>')}</div>`
                 : '';
             const row = document.createElement('div'); row.className = 'cart-row';
             row.innerHTML = `<div><div style="font-weight:700; font-size:14px;">${escapeHtml(item.name)}</div>${addonsHtml}${item.note ? `<div style="font-size:12px; color:#666;">Not: ${escapeHtml(item.note)}</div>` : ''}<div style="font-size:12px; color:var(--primary); font-weight:700; margin-top:3px;">${formatTL(item.price * item.qty)}</div></div><div class="qty-box"><button class="qty-btn" onclick="changeQty(${i}, -1)">-</button><span class="qty-val">${item.qty}</span><button class="qty-btn plus" onclick="changeQty(${i}, 1)">+</button></div>`;
@@ -1391,14 +1091,16 @@
         });
         document.getElementById('final-price').textContent = formatTL(total);
     }
+
     function changeQty(idx, delta) {
         if (!cart[idx]) return; cart[idx].qty += delta;
         if (cart[idx].qty <= 0) cart.splice(idx, 1);
         renderCartList(); updateCartBar(); if (cart.length === 0) closeModal('modal-cart');
     }
+
     function sendToWhatsApp() {
         if (cart.length === 0) return; saveProfile();
-        const lines = ['🍰 *Özsüt QR Sipariş*'];
+        const lines = ['🎳 *Venüs Bowling QR Sipariş*'];
         if (orderMode === 'paket') {
             const name = document.getElementById('customer-name').value.trim();
             const bNo = document.getElementById('customer-building-no').value.trim();
@@ -1419,24 +1121,26 @@
             const lt = item.price * item.qty; total += lt;
             lines.push(`• ${item.qty}x ${item.name} — ${formatTL(lt)}${item.note ? ` _(Not: ${item.note})_` : ''}`);
             if (item.addons && item.addons.length) {
-                item.addons.forEach(a => lines.push(a.hidePrice ? `   ↳ Çeşit: ${a.name}` : `   ↳ + ${a.name} (${formatTL(a.price)})`));
+                item.addons.forEach(a => lines.push(`   ↳ + ${a.name} (${formatTL(a.price)})`));
             }
         });
         lines.push(`\n*Toplam: ${formatTL(total)}*`);
         window.open(`https://wa.me/${TENANT_CONFIG.whatsappPhone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
     }
+
     function handleLogoClick() { logoClickCount++; clearTimeout(logoClickTimer); logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1200); if (logoClickCount >= 5) { logoClickCount = 0; requestAdminUnlock(); } }
+
     function openAdminModal() {
         document.getElementById('admin-logo-url').value = getLogoUrl();
         renderQrList();
         renderAdminCatList();
         renderAdminProductList();
-        renderAdminIceCreamList();
         const modal = document.getElementById('modal-admin');
         const box = modal.querySelector('.modal-box');
         if (box) box.scrollTop = 0;
         modal.style.display = 'flex';
     }
+
     function closeModal(id) {
         const modal = document.getElementById(id);
         if (!modal) return;
@@ -1445,7 +1149,9 @@
         modal.style.background = '';
         modal.style.display = 'none';
     }
+
     function addCategory() { const inp = document.getElementById('admin-new-cat-name'), name = inp.value.trim(); if (!name) return; const id = 'cat_' + Date.now(); menuData.categories.push({ id, name }); menuData.products[id] = []; inp.value = ''; saveMenuToStorage(); renderAdminCatList(); renderAdminProductList(); }
+
     function renderAdminCatList() {
         const wrap = document.getElementById('admin-cat-list'); wrap.innerHTML = '';
         menuData.categories.forEach((cat, idx) => {
@@ -1454,6 +1160,7 @@
             wrap.appendChild(row);
         });
     }
+
     function moveCat(idx, dir) { const t = idx + dir; if (t < 0 || t >= menuData.categories.length) return; [menuData.categories[idx], menuData.categories[t]] = [menuData.categories[t], menuData.categories[idx]]; saveMenuToStorage(); renderAdminCatList(); }
     function renameCat(idx) { const cat = menuData.categories[idx], next = prompt('Yeni kategori adı:', cat.name); if (!next || !next.trim()) return; cat.name = next.trim(); saveMenuToStorage(); renderAdminCatList(); }
     function deleteCat(idx) { const cat = menuData.categories[idx]; if (!confirm(`"${cat.name}" kategorisini silmek istiyor musunuz?`)) return; delete menuData.products[cat.id]; menuData.categories.splice(idx, 1); saveMenuToStorage(); renderAdminCatList(); renderAdminProductList(); }
@@ -1477,33 +1184,17 @@
         const d = document.getElementById('admin-p-desc').value.trim();
         const i = document.getElementById('admin-p-img').value.trim();
 
-        if (!n || !Number.isFinite(p) || p < 0) {
-            alert('Ürün adı ve geçerli bir fiyat girin (Örn: 1350 veya 280,50).');
-            return;
-        }
+        if (!n || !Number.isFinite(p) || p < 0) { alert('Ürün adı ve geçerli bir fiyat girin.'); return; }
         if (!menuData.products[catId]) menuData.products[catId] = [];
 
         const isEditing = Boolean(editCat && editIdxRaw !== '' && Number.isInteger(Number(editIdxRaw)) && Number(editIdxRaw) >= 0);
         const prevItem = isEditing ? menuData.products[editCat]?.[Number(editIdxRaw)] : null;
-        const obj = {
-            n,
-            p,
-            oldP,
-            badge,
-            d,
-            i,
-            iManual: Boolean(i),
-            available: prevItem ? prevItem.available !== false : true
-        };
+        const obj = { n, p, oldP, badge, d, i, available: prevItem ? prevItem.available !== false : true };
 
         if (isEditing && prevItem) {
             const oldArr = menuData.products[editCat] || [];
-            if (editCat === catId) {
-                oldArr[Number(editIdxRaw)] = obj;
-            } else {
-                oldArr.splice(Number(editIdxRaw), 1);
-                menuData.products[catId].push(obj);
-            }
+            if (editCat === catId) oldArr[Number(editIdxRaw)] = obj;
+            else { oldArr.splice(Number(editIdxRaw), 1); menuData.products[catId].push(obj); }
         } else {
             menuData.products[catId].push(obj);
         }
@@ -1526,7 +1217,9 @@
             });
         });
     }
+
     function toggleStock(catId, idx, checked) { if (!menuData.products[catId]?.[idx]) return; menuData.products[catId][idx].available = checked; saveMenuToStorage(); }
+
     function editProduct(catId, idx) {
         const item = menuData.products[catId]?.[idx]; if (!item) return;
         document.getElementById('admin-edit-cat').value = catId; document.getElementById('admin-edit-index').value = idx; document.getElementById('admin-cat-select').value = catId;
@@ -1534,19 +1227,16 @@
         document.getElementById('admin-p-old-price').value = item.oldP || ''; document.getElementById('admin-p-badge').value = item.badge || '';
         document.getElementById('admin-p-desc').value = item.d || ''; document.getElementById('admin-p-img').value = item.i || '';
     }
+
     function deleteProduct(catId, idx) { if (!confirm('Bu ürünü silmek istiyor musunuz?')) return; menuData.products[catId].splice(idx, 1); saveMenuToStorage(); renderAdminProductList(); }
+
     function exportMenuJSON() {
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify({
-            tenant: TENANT_CONFIG,
-            updatedAt: getLocalUpdatedAt(),
-            menu: menuData,
-            iceCreamFlavors: normalizeIceCreamFlavors(iceCreamFlavors),
-            iceCreamStock: normalizeIceCreamStock(iceCreamStock)
-        }, null, 2)], { type: 'application/json' }));
+        a.href = URL.createObjectURL(new Blob([JSON.stringify({ tenant: TENANT_CONFIG, updatedAt: getLocalUpdatedAt(), menu: menuData }, null, 2)], { type: 'application/json' }));
         a.download = `${TENANT_CONFIG.slug}-menu.json`;
         a.click();
     }
+
     function importMenuJSON(event) {
         const file = event.target.files?.[0]; if (!file) return;
         const r = new FileReader(); r.onload = () => {
@@ -1554,49 +1244,37 @@
                 const raw = JSON.parse(r.result);
                 const p = raw.menu && raw.menu.categories ? raw.menu : raw;
                 if (!Array.isArray(p.categories) || !p.products) throw new Error();
-                if (Array.isArray(raw.iceCreamFlavors) && raw.iceCreamFlavors.length > 0) {
-                    iceCreamFlavors = normalizeIceCreamFlavors(raw.iceCreamFlavors);
-                    try { localStorage.setItem(ICE_CREAM_FLAVORS_KEY, JSON.stringify(iceCreamFlavors)); } catch {}
-                }
-                if (raw.iceCreamStock && typeof raw.iceCreamStock === 'object') {
-                    iceCreamStock = normalizeIceCreamStock(raw.iceCreamStock);
-                    try { localStorage.setItem(ICE_CREAM_STOCK_KEY, JSON.stringify(iceCreamStock)); } catch {}
-                }
-                menuData = mergeMissingDefaultProducts(p);
+                menuData = p;
                 saveMenuToStorage();
                 renderAdminCatList();
                 renderAdminProductList();
-                renderAdminIceCreamList();
                 alert('Menü JSON içe aktarıldı.');
             } catch { alert('Geçersiz JSON dosyası.'); }
         }; r.readAsText(file);
     }
+
     function renderQrList() {
         const group = document.getElementById('qr-group-select').value, wrap = document.getElementById('admin-qr-list'), base = window.location.origin + window.location.pathname; wrap.innerHTML = '';
-        const items = group === 'ic' ? Array.from({ length: 10 }, (_, i) => ({ label: `İç Masa ${i + 1}`, url: `${base}?masa=${i + 1}` })) : group === 'balkon' ? Array.from({ length: 14 }, (_, i) => ({ label: `Balkon ${i + 11}`, url: `${base}?masa=${i + 11}` })) : [{ label: 'Ev / Paket QR', url: `${base}?tip=paket` }];
+        const items = group === 'ic' ? Array.from({ length: 15 }, (_, i) => ({ label: `Masa ${i + 1}`, url: `${base}?masa=${i + 1}` })) : group === 'hat' ? Array.from({ length: 10 }, (_, i) => ({ label: `Bowling Hat ${i + 1}`, url: `${base}?masa=Bowling%20Hat%20${i + 1}` })) : [{ label: 'Ev / Paket QR', url: `${base}?tip=paket` }];
         items.forEach(item => {
             const row = document.createElement('div'); row.className = 'admin-item-row';
             row.innerHTML = `<span>${escapeHtml(item.label)}</span><div class="admin-actions"><button class="admin-btn-sm btn-move" onclick="showQrPreview('${escapeHtml(item.label)}', '${encodeURIComponent(item.url)}')">QR</button><button class="admin-btn-sm btn-copy" onclick="copyText('${encodeURIComponent(item.url)}')">Kopyala</button></div>`;
             wrap.appendChild(row);
         });
     }
+
     function showQrPreview(label, encodedUrl) { const url = decodeURIComponent(encodedUrl); document.getElementById('qr-preview-box').style.display = 'block'; document.getElementById('qr-preview-label').textContent = label; document.getElementById('qr-preview-url').textContent = url; document.getElementById('qr-preview-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`; }
     function copyText(encodedUrl) { const text = decodeURIComponent(encodedUrl); if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => alert('Link kopyalandı.'), () => prompt('Linki kopyala:', text)); else prompt('Linki kopyala:', text); }
+
     function resetMenuToDefault() {
-        if (!confirm('Menüyü yerel olarak varsayılan Özsüt listesine sıfırlamak istiyor musunuz? (Bulut kaydı silinmez)')) return;
+        if (!confirm('Menüyü yerel olarak varsayılan Venüs Bowling listesine sıfırlamak istiyor musunuz?')) return;
         clearTimeout(cloudSaveTimer);
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(META_KEY);
-        localStorage.removeItem(ICE_CREAM_FLAVORS_KEY);
-        localStorage.removeItem(ICE_CREAM_STOCK_KEY);
         menuData = cloneDefault();
-        iceCreamFlavors = [...DEFAULT_ICE_CREAM_FLAVORS];
-        iceCreamStock = normalizeIceCreamStock({});
-        applyExternalImages();
         saveMenuToStorage(false);
         renderAdminCatList();
         renderAdminProductList();
-        renderAdminIceCreamList();
     }
 
     function attachSheetSwipeToClose(modalId, handleSelector = '.sheet-handle') {
@@ -1604,61 +1282,25 @@
         const sheet = modal?.querySelector('.modal-box');
         const handle = sheet?.querySelector(handleSelector);
         if (!modal || !sheet) return;
-
-        let startY = 0;
-        let currentDy = 0;
-        let tracking = false;
-        let fromHandle = false;
-
-        function resetSheet() {
-            tracking = false;
-            fromHandle = false;
-            currentDy = 0;
-            sheet.classList.remove('dragging');
-            sheet.style.transform = '';
-            modal.style.background = '';
-        }
-
+        let startY = 0, currentDy = 0, tracking = false, fromHandle = false;
+        function resetSheet() { tracking = false; fromHandle = false; currentDy = 0; sheet.classList.remove('dragging'); sheet.style.transform = ''; modal.style.background = ''; }
         modal.addEventListener('touchstart', (e) => {
             if (modal.style.display !== 'flex' || e.touches.length !== 1) return;
-            const target = e.target;
-            fromHandle = Boolean(handle && (target === handle || handle.contains(target)));
+            fromHandle = Boolean(handle && (e.target === handle || handle.contains(e.target)));
             if (!fromHandle && sheet.scrollTop > 0) return;
-
-            tracking = true;
-            startY = e.touches[0].clientY;
-            currentDy = 0;
-            sheet.classList.add('dragging');
+            tracking = true; startY = e.touches[0].clientY; currentDy = 0; sheet.classList.add('dragging');
         }, { passive: true });
-
         modal.addEventListener('touchmove', (e) => {
             if (!tracking || e.touches.length !== 1) return;
             const dy = e.touches[0].clientY - startY;
-
-            if (!fromHandle && sheet.scrollTop > 0) {
-                resetSheet();
-                return;
-            }
-
+            if (!fromHandle && sheet.scrollTop > 0) { resetSheet(); return; }
             if (dy > 0) {
-                currentDy = dy;
-                sheet.style.transform = `translateY(${dy}px)`;
-                const alpha = Math.max(0.15, 0.6 * (1 - Math.min(dy, 320) / 360));
-                modal.style.background = `rgba(0,0,0,${alpha.toFixed(2)})`;
+                currentDy = dy; sheet.style.transform = `translateY(${dy}px)`;
+                modal.style.background = `rgba(0,0,0,${Math.max(0.15, 0.6 * (1 - Math.min(dy, 320) / 360)).toFixed(2)})`;
                 if (e.cancelable) e.preventDefault();
-            } else if (currentDy > 0) {
-                currentDy = 0;
-                sheet.style.transform = '';
-            }
+            } else if (currentDy > 0) { currentDy = 0; sheet.style.transform = ''; }
         }, { passive: false });
-
-        function finishGesture() {
-            if (!tracking) return;
-            const shouldClose = currentDy > 110;
-            resetSheet();
-            if (shouldClose) closeModal(modalId);
-        }
-
+        function finishGesture() { if (!tracking) return; const shouldClose = currentDy > 110; resetSheet(); if (shouldClose) closeModal(modalId); }
         modal.addEventListener('touchend', finishGesture, { passive: true });
         modal.addEventListener('touchcancel', resetSheet, { passive: true });
     }
